@@ -104,7 +104,7 @@ export function programPhase(p: PhaseInput, now: Date | null): PhaseInfo {
     case "rounds":
       return { phase: "active", text: "Open · round dates on site", long: "Opens in rounds. Check the official site for the current deadline.", tone: "muted", days: null };
     default:
-      return { phase: "active", text: "Rolling · apply anytime", long: "Rolling: apply anytime", tone: "open", days: null };
+      return { phase: "active", text: "No deadline · apply anytime", long: "No deadline: apply anytime", tone: "open", days: null };
   }
 }
 
@@ -130,7 +130,7 @@ export function deadlineLines(p: PhaseInput, now: Date | null): { main: string; 
   }
   if (p.cadence === "batch") return { main: "Runs in batches", sub: "Dates on official site", tone };
   if (p.cadence === "rounds") return { main: "Runs in rounds", sub: "Dates on official site", tone };
-  return { main: "Rolling", sub: "Apply anytime", tone };
+  return { main: "No deadline", sub: "Apply anytime", tone };
 }
 
 /** Sort key: active (soonest deadline first) → upcoming → ended. */

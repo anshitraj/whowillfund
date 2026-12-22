@@ -76,5 +76,5 @@ test("deadline cell shows the date and what is left", () => {
     sub: "in 13 days",
     tone: "upcoming",
   });
-  assert.equal(deadlineLines({ cadence: "rolling", status: "open" }, now).main, "Rolling");
+  assert.equal(deadlineLines({ cadence: "rolling", status: "open" }, now).main, "No deadline");
 });
