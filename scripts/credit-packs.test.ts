@@ -34,13 +34,17 @@ test("plan selection sends the exact product and rejects one billed the wrong wa
     session_id: "cs-test", checkout_url: "https://example.com/pay",
   }));
   for (const pack of PACKS) {
-    await createCheckoutSession(email, null, "http://localhost:3000", pack, undefined, pack.recurring ? "IN" : "US");
+    await createCheckoutSession(email, null, "http://localhost:3000", pack, undefined, "US");
+    const outsideIndia = sessions.mock.calls.at(-1)!.arguments[0] as { billing_address?: unknown; billing_currency?: string };
+    assert.equal(outsideIndia.billing_currency, undefined);
+    assert.equal(outsideIndia.billing_address, undefined);
+    await createCheckoutSession(email, null, "http://localhost:3000", pack, undefined, "IN");
     const body = sessions.mock.calls.at(-1)!.arguments[0] as {
       product_cart: unknown; metadata: unknown; billing_currency?: string; billing_address?: { country: string };
       feature_flags: { allow_currency_selection: boolean; allow_customer_editing_country: boolean };
     };
-    assert.equal(body.billing_currency, undefined);
-    assert.deepEqual(body.billing_address, pack.recurring ? { country: "IN" } : undefined);
+    assert.equal(body.billing_currency, "INR");
+    assert.deepEqual(body.billing_address, { country: "IN" });
     assert.equal(body.feature_flags.allow_currency_selection, true);
     assert.equal(body.feature_flags.allow_customer_editing_country, true);
     assert.deepEqual(body.product_cart, [{ product_id: productId(pack), quantity: 1 }]);
@@ -48,7 +52,7 @@ test("plan selection sends the exact product and rejects one billed the wrong wa
   }
   swapped = true;
   for (const pack of PACKS) await assert.rejects(createCheckoutSession(email, null, "http://localhost:3000", pack));
-  assert.equal(sessions.mock.callCount(), 2);
+  assert.equal(sessions.mock.callCount(), 4);
 });
 
 test("a subscription belongs to the account that paid for the Monthly product", () => {

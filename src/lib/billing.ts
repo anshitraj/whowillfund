@@ -93,9 +93,9 @@ export async function createCheckoutSession(
   const session = await dodo().checkoutSessions.create({
     product_cart: [{ product_id, quantity: 1 }],
     customer: { email, name: name ?? undefined },
-    // Dodo's Adaptive Currency prices the cart from the buyer's billing country.
-    // The India hint comes from the storefront request, never our server's IP.
-    ...(country === "IN" ? { billing_address: { country: "IN" as const } } : {}),
+    // Set both fields for India. The hosted one-time checkout can otherwise
+    // start in USD even when its India price preview reports INR.
+    ...(country === "IN" ? { billing_address: { country: "IN" }, billing_currency: "INR" } as const : {}),
     feature_flags: {
       allow_customer_editing_email: false, allow_discount_code: false,
       allow_currency_selection: true, allow_customer_editing_country: true,
