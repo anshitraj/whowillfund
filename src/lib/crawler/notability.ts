@@ -3,7 +3,7 @@ import { registrableDomain } from "@/lib/analyze/domain";
 import { getDomainRegisteredAt } from "@/lib/analyze/rdap";
 
 /**
- * Quality gate for auto-discovered programs. Who Will Fund Me only lists programs
+ * Quality gate for auto-discovered programs. Who Will Fund only lists programs
  * founders have heard of (or should have): official bodies, established
  * institutions, and funds/accelerators with an independent public footprint.
  * Anything that fails is stored unpublished for manual review, never shown.

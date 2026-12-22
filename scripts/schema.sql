@@ -1,4 +1,4 @@
--- Who Will Fund Me schema (Postgres / Neon). Run with: npm run db:migrate
+-- Who Will Fund schema (Postgres / Neon). Run with: npm run db:migrate
 
 create table if not exists programs (
   slug           text primary key,

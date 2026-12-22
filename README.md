@@ -1,4 +1,4 @@
-# Who Will Fund Me
+# Who Will Fund
 
 Enter a startup domain or idea to find grants, fellowships, accelerators and VC funds that may fit.
 Free to search and prepare the first application. Get 15 more for $4.99 or unlimited applications for life for $19.
@@ -25,7 +25,7 @@ Free to search and prepare the first application. Get 15 more for $4.99 or unlim
 
 Run `npm run check:launch` to see local configuration, recent crawl activity, pending listings and outstanding support requests. It exits with a nonzero status when checks are open. It reads settings and aggregate database counts. It cannot confirm a deployment or provider delivery.
 
-1. Set `NEXT_PUBLIC_SITE_NAME` (defaults to Who Will Fund Me) and `NEXT_PUBLIC_SITE_URL` before building. Review the operator name, privacy disclosures, Lifetime terms and case-by-case refund policy before publishing.
+1. Set `NEXT_PUBLIC_SITE_NAME` (defaults to Who Will Fund) and `NEXT_PUBLIC_SITE_URL` before building. Review the operator name, privacy disclosures, Lifetime terms and case-by-case refund policy before publishing.
 2. Run `npm test`, `npm run typecheck`, `npm run lint` and `npm run build`. Tests use disposable in-memory PostgreSQL and simulated provider responses. Only set `APPLICATION_TEST_DATABASE_URL` to run the draft transaction suite against a dedicated migrated test database.
 3. On the final domain, check email codes, Google sign-in, passkey registration, sign-out and passkey sign-in. Test both purchases and refunds in Dodo test mode.
 4. Have founders compare draft claims with their source materials, correct mistakes, save, reopen and check their credit balance. Use the feedback buttons or report an issue through `/contact`. Verify a scheduled refresh actually runs after deployment.
@@ -48,13 +48,13 @@ With `LOCAL_PROGRAM_REFRESH=1`, the dev server checks up to 25 listings every si
 
 ## Sign-in
 
-Enable Google in Neon Auth and set `NEXT_PUBLIC_SITE_URL` to the exact Who Will Fund Me origin. Use `http://localhost:3000` locally and HTTPS on a public domain. Run `npm run db:migrate` on the same database as Neon Auth.
+Enable Google in Neon Auth and set `NEXT_PUBLIC_SITE_URL` to the exact Who Will Fund origin. Use `http://localhost:3000` locally and HTTPS on a public domain. Run `npm run db:migrate` on the same database as Neon Auth.
 
 Sign in with Google or a six-digit email code. From the dashboard, choose **Add passkey**. Return to the same domain to sign in with a passkey. Managing passkeys requires a verified primary sign-in. Removing all passkeys also invalidates their sessions. The app uses SimpleWebAuthn with user verification and seven-day database sessions linked to the Neon user ID.
 
 ### Transactional email
 
-1. Verify your sending domain in [Resend](https://resend.com/domains). Set server variables `RESEND_API_KEY` and `EMAIL_FROM` (for example `Who Will Fund Me <hello@whowillfund.me>`). Set `NEXT_PUBLIC_SITE_URL` to the actual HTTPS site and deploy.
+1. Verify your sending domain in [Resend](https://resend.com/domains). Set server variables `RESEND_API_KEY` and `EMAIL_FROM` (for example `Who Will Fund <hello@whowillfund.me>`). Set `NEXT_PUBLIC_SITE_URL` to the actual HTTPS site and deploy.
 2. In [Neon Settings → Better Auth → Webhooks](https://neon.com/docs/auth/guides/webhooks) configure the matching branch to send **send.otp** and **user.created** to `https://your-domain/api/webhooks/neon`. Use email OTP for sign-in. Enable the hook after the server can send email. An unreachable or unconfigured handler prevents code delivery. The route checks the signed event against the branch's public keys. Neon generates and verifies the codes, and a verified new account receives a welcome email.
 3. Confirmed live Dodo purchases trigger credit or Lifetime confirmations independently of analytics consent. The existing Pro subscription email uses `subscription.active` when `DODO_PRO_PRODUCT_ID` is configured. Enable that event on the existing billing webhook if you still support Pro. Test purchases never send receipts through Resend. One-time purchases remain available if email delivery fails.
 4. Run `node --import tsx scripts/preview-emails.ts` and open `previews/whowillfund-emails.html` to preview all five messages locally. Tests use synthetic events and mocked delivery. Never log codes or raw auth webhook bodies.
@@ -62,9 +62,9 @@ Sign in with Google or a six-digit email code. From the dashboard, choose **Add 
 ## One-time payments
 
 1. Run `npm run db:migrate` for a fresh database. Existing applications are grandfathered in as legacy records.
-2. Use the Who Will Fund Me brand under your Dodo business. Set `DODO_PAYMENTS_API_KEY` and `DODO_PAYMENTS_ENVIRONMENT=test_mode` in `.env.local`. Set `DODO_BRAND_ID` if the brand name differs from Who Will Fund Me.
+2. Use the Who Will Fund brand under your Dodo business. Set `DODO_PAYMENTS_API_KEY` and `DODO_PAYMENTS_ENVIRONMENT=test_mode` in `.env.local`. Set `DODO_BRAND_ID` if the brand name differs from Who Will Fund.
 3. Run `npm run dodo:setup` to create or reuse the two one-time products and save their IDs locally. For existing products with custom names, provide their IDs first. The 15-credit product costs $4.99 and Lifetime costs $19. Both charge once in USD.
-4. With your public HTTPS Who Will Fund Me deployment set as `NEXT_PUBLIC_SITE_URL`, run `npm run dodo:setup -- --webhook`. This registers or reuses `/api/billing/webhook` for `payment.succeeded`, `refund.succeeded` and `dispute.lost` and saves its signing key locally. Copy the matching server settings to the deployment. Keep test and live credentials, product IDs, webhook endpoints and databases separate.
+4. With your public HTTPS Who Will Fund deployment set as `NEXT_PUBLIC_SITE_URL`, run `npm run dodo:setup -- --webhook`. This registers or reuses `/api/billing/webhook` for `payment.succeeded`, `refund.succeeded` and `dispute.lost` and saves its signing key locally. Copy the matching server settings to the deployment. Keep test and live credentials, product IDs, webhook endpoints and databases separate.
 5. Test both purchases. Only verified webhook delivery grants access. A full refund or lost dispute revokes the purchase. Review partial refunds manually. Lifetime takes precedence over the legacy allowance and keeps unused credits intact.
 6. After website approval, use a separate live configuration with `DODO_PAYMENTS_ENVIRONMENT=live_mode` and run `npm run dodo:setup -- --live --webhook` for the live products and webhook.
 
@@ -107,4 +107,4 @@ npm run typecheck
 ## Notes
 
 - Program terms change. Every listing shows its source and last-verified date; the crawler re-checks listings each run.
-- Who Will Fund Me never submits applications. Users manage status manually. External agents operate independently.
+- Who Will Fund never submits applications. Users manage status manually. External agents operate independently.

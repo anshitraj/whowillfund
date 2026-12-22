@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getIndexStats } from "@/lib/programs";
+import { LOGO, NAME } from "@/lib/brand";
 import { SITE } from "@/lib/site";
 
 export const alt = `${SITE.name} — grants, fellowships and VC funds matched to your startup`;
@@ -29,12 +30,14 @@ export default async function OgImage() {
         fontFamily: "sans-serif",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 34, fontWeight: 600 }}>
-        <svg width="44" height="44" viewBox="0 0 32 32">
-          <path fill="#ed4b18" d="M2 3h29l-5 7H2zm0 10h21l-5 7H2zm0 10h13l-5 7H2z" />
-        </svg>
-        {SITE.name}
-      </div>
+      <svg width={NAME.fullBox[2] * 1.6} height={NAME.fullBox[3] * 1.6} viewBox={NAME.fullBox.join(" ")} fill="none">
+        {NAME.shapes.map(({ d, color = LOGO.ink, stroke = 0, filled, opacity = 1 }) => (
+          <path
+            key={d} d={d} fill={filled ? color : "none"} stroke={color} strokeWidth={stroke}
+            strokeOpacity={opacity} strokeLinecap="round" strokeLinejoin="round"
+          />
+        ))}
+      </svg>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <div style={{ fontSize: 76, lineHeight: 1.04, letterSpacing: -2.5, fontWeight: 600, maxWidth: 960 }}>
           Find the funding your startup qualifies for.

@@ -1,4 +1,4 @@
-const name = process.env.NEXT_PUBLIC_SITE_NAME?.trim() || "Who Will Fund Me";
+const name = process.env.NEXT_PUBLIC_SITE_NAME?.trim() || "Who Will Fund";
 export const SITE = {
   name,
   tagline: "Every grant, fellowship and VC fund — matched to your startup.",

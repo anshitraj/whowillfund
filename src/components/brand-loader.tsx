@@ -1,8 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { SITE } from "@/lib/site";
-import { Mark } from "./wordmark";
+import { Lettering, Mark } from "./wordmark";
 import styles from "./brand-loader.module.css";
 
 export function BrandIntro() {
@@ -22,9 +21,8 @@ export function BrandIntro() {
 
   return (
     <div ref={intro} aria-hidden="true" className={styles.intro}>
-      <div className="inline-flex items-center gap-2.5 font-display text-[40px] font-semibold leading-none tracking-[-0.05em] sm:text-5xl">
-        <Mark className="size-[1.15em]" />
-        <span>{SITE.name}</span>
+      <div>
+        <Lettering className="h-9 sm:h-14" />
       </div>
     </div>
   );

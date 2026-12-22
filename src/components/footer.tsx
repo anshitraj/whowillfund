@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AUTHOR, GITHUB_PATH } from "@/lib/brand";
 import { SITE } from "@/lib/site";
 import { CookieSettingsLink } from "./consent";
 import { Wordmark } from "./wordmark";
@@ -73,6 +74,15 @@ export function Footer() {
           <Link href="/contact" className="hover:text-fg">Contact support</Link>
           <CookieSettingsLink className="transition-colors hover:text-fg" />
         </span>
+      </div>
+      <div className="mx-auto flex max-w-6xl justify-center px-5 pb-8">
+        <a
+          href={AUTHOR.github} target="_blank" rel="noopener"
+          className="inline-flex items-center gap-2 py-2 text-sm text-muted transition-colors hover:text-fg"
+        >
+          <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden><path d={GITHUB_PATH} /></svg>
+          <span>Built by {AUTHOR.name}<span className="sr-only"> on GitHub</span></span>
+        </a>
       </div>
     </footer>
   );

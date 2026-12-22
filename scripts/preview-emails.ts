@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { codeEmail, paymentEmail, subscriptionEmail, welcomeEmail } from "../src/lib/email/templates";
 
 const messages = [
@@ -9,19 +9,23 @@ const messages = [
   subscriptionEmail(),
 ];
 
+// Previews open from disk, so embed the images that real emails load from the site.
+const embed = (html: string) => html.replace(/src="[^"]+(\/brand\/[\w-]+\.png)"/g, (_, path: string) =>
+  `src="data:image/png;base64,${readFileSync("public" + path).toString("base64")}"`);
+
 const html = `<!doctype html>
 <html lang="en"><head>
-<title>Who Will Fund Me email previews</title>
+<title>Who Will Fund email previews</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta charset="utf-8">
 <style>
 body{margin:0;background:#f7f7f5;font:16px/1.4 Arial,sans-serif;color:#151514}
 main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,450px),1fr));max-width:1120px;margin:0 auto}
-iframe{border:0;display:block;width:100%;height:590px}
-@media(max-width:500px){iframe{height:700px}}
+iframe{border:0;display:block;width:100%;height:1560px}
+@media(max-width:500px){iframe{height:1500px}}
 </style></head><body><main>
 ${messages.map(({ subject, html }) =>
-  `<iframe sandbox title="${subject}" srcdoc="${html.replaceAll("&","&amp;").replaceAll('"',"&quot;")}"></iframe>`
+  `<iframe sandbox title="${subject}" srcdoc="${embed(html).replaceAll("&","&amp;").replaceAll('"',"&quot;")}"></iframe>`
 ).join("\n")}
 </main></body></html>`;
 

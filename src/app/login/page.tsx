@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { auth, authConfigured } from "@/auth";
 import { LoginButtons } from "./login-buttons";
-import { Mark } from "@/components/wordmark";
+import { Lettering } from "@/components/wordmark";
 import { SITE } from "@/lib/site";
 import Link from "next/link";
 
@@ -20,7 +20,7 @@ function safeNext(v: string | string[] | undefined) {
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <div className="mx-auto flex max-w-sm flex-col items-center px-5 pt-10 pb-20 text-center sm:pt-16">
-      <Mark className="animate-fade-up size-10" />
+      <Lettering className="animate-fade-up h-8" />
       <h1 className="animate-fade-up mt-6 font-display text-3xl font-medium tracking-tight" style={{ animationDelay: "60ms" }}>
         Sign in to {SITE.name}
       </h1>

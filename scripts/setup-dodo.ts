@@ -5,7 +5,7 @@ import { PACKS } from "../src/lib/credit-packs";
 
 config({ path: [".env.local", ".env"], quiet: true });
 const file = ".env.local";
-const siteName = process.env.NEXT_PUBLIC_SITE_NAME?.trim() || "Who Will Fund Me";
+const siteName = process.env.NEXT_PUBLIC_SITE_NAME?.trim() || "Who Will Fund";
 const events = ["payment.succeeded", "refund.succeeded", "dispute.lost",
   ...(process.env.DODO_PRO_PRODUCT_ID ? ["subscription.active" as const] : [])] as const;
 
@@ -78,7 +78,7 @@ async function main() {
   for await (const hook of client.webhooks.list()) if (hook.url === url) hooks.push(hook);
   if (hooks.length > 1 || hooks[0]?.disabled || (hooks[0]?.filter_types?.length &&
       events.some((event) => !hooks[0].filter_types?.includes(event))))
-    throw new SetupError("Check the existing Who Will Fund Me webhook for duplicate endpoints, disabled delivery or missing events.");
+    throw new SetupError("Check the existing Who Will Fund webhook for duplicate endpoints, disabled delivery or missing events.");
   const hook = hooks[0] ?? await client.webhooks.create({
     url, description: `${siteName} purchases`, filter_types: [...events],
   }, { maxRetries: 0 });

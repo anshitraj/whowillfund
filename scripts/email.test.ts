@@ -1,17 +1,29 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
+import { existsSync } from "node:fs";
 import { CompactSign, exportJWK, generateKeyPair } from "jose";
 import { POST } from "../src/app/api/webhooks/neon/route";
+import { SITE } from "../src/lib/site";
 import { codeEmail, paymentEmail, subscriptionEmail, welcomeEmail } from "../src/lib/email/templates";
 
-test("messages work without remote images or HTML and distinguish the products", () => {
+test("messages read well without images or HTML and distinguish the products", () => {
   const code = codeEmail("001927", new Date("2030-01-01T14:18Z"), "sign-in");
   const credits = paymentEmail(15, 499);
   const lifetime = paymentEmail(null, 1900);
   for (const mail of [code, welcomeEmail(), subscriptionEmail(), credits, lifetime]) {
     assert.match(mail.html, /<h1/);
-    assert.doesNotMatch(mail.html, /<img|<script/);
+    assert.doesNotMatch(mail.html, /<script/);
+    // Only our own images. The GitHub icon is decorative; the rest say what they show.
+    const images = mail.html.match(/<img[^>]+>/g) ?? [];
+    assert.equal(images.length, mail.subject.startsWith("Welcome") ? 5 : 2);
+    for (const tag of images) {
+      const { origin, pathname } = new URL(/src="([^"]+)"/.exec(tag)![1]);
+      assert.equal(origin, new URL(SITE.url).origin);
+      assert.ok(existsSync("public" + pathname), pathname);
+      assert.match(tag, pathname === "/brand/email-github.png" ? /alt=""/ : /alt="[^"]{8,}"/);
+    }
+    assert.match(mail.text, /Built by Anshit Raj {2}https:\/\/github\.com\/anshitraj/);
     assert.match(mail.text, /\/contact/);
   }
   assert.match(code.text, /14:18 UTC/);
@@ -26,7 +38,7 @@ test("messages work without remote images or HTML and distinguish the products",
 test("signed Neon deliveries send codes and verified welcomes only, with stable retry keys", async (t) => {
   const base = "https://auth.example.invalid/auth";
   const email = "founder@example.invalid";
-  Object.assign(process.env, { NEON_AUTH_BASE_URL: base, RESEND_API_KEY: "fake", EMAIL_FROM: "Who Will Fund Me <hello@example.invalid>" });
+  Object.assign(process.env, { NEON_AUTH_BASE_URL: base, RESEND_API_KEY: "fake", EMAIL_FROM: "Who Will Fund <hello@example.invalid>" });
   const { publicKey, privateKey } = await generateKeyPair("EdDSA");
   const jwk = { ...await exportJWK(publicKey), kid: "fixture", alg: "EdDSA", use: "sig" };
   const sent: { key: string | null; to: string[]; text: string }[] = [];
