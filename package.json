@@ -53,5 +53,10 @@
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@neondatabase/auth": {
+      "better-auth": "1.7.31"
+    }
   }
 }
