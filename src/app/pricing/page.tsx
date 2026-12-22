@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { BROWSER_AGENTS } from "@/lib/browser-agents";
-import { BellIcon, MailIcon, PhoneIcon, WhatsAppIcon, XIcon } from "@/components/channel-icons";
+import { BellIcon, BookIcon, MailIcon, PhoneIcon, WhatsAppIcon, XIcon } from "@/components/channel-icons";
 import { FREE_MONTHLY, LIFETIME, MONTHLY, PACKS } from "@/lib/credit-packs";
 import { PricingNotice } from "./notice";
 import { PlanPictures, SoonTag } from "./pictures";
@@ -171,6 +171,14 @@ function Benefits({ items, plan }: { items: ReactNode[]; plan?: "monthly" | "lif
         <BellIcon className="mt-1 size-4 shrink-0 text-fg max-sm:mt-0.5" />
         <span>{plan ? "Email alerts for new matches and deadlines" : "Weekly email alerts for matches and deadlines"}</span>
       </li>
+      {!plan && (
+        <li className="flex gap-2.5">
+          <BookIcon className="mt-1 size-4 shrink-0 text-fg max-sm:mt-0.5" />
+          <span>
+            <Link href="/playbook" className="font-medium text-fg underline underline-offset-4">Free VC ebook</Link>: how founders got into YC and a16z
+          </span>
+        </li>
+      )}
       {plan === "lifetime" && (
         <li className="flex gap-2.5">
           <WhatsAppIcon className="mt-1 size-4 shrink-0 max-sm:mt-0.5" />

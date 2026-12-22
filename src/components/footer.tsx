@@ -46,6 +46,18 @@ export function Footer() {
           <p className="max-w-xs text-sm leading-relaxed text-muted">
             Startup funding by sector, stage and location.
           </p>
+          <a
+            href={`mailto:${SITE.supportEmail}`}
+            className="inline-flex items-center gap-2 py-1 text-sm text-fg underline-offset-4 hover:underline"
+          >
+            <svg
+              viewBox="0 0 24 24" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8"
+              strokeLinecap="round" strokeLinejoin="round" aria-hidden
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" />
+            </svg>
+            <span><span className="sr-only">Email us: </span>{SITE.supportEmail}</span>
+          </a>
         </div>
         {COLS.map((c) => (
           <div key={c.title}>
@@ -76,18 +88,6 @@ export function Footer() {
         </span>
       </div>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-1 px-5 pb-8 max-sm:gap-x-5 max-sm:pb-4">
-        <a
-          href={`mailto:${SITE.supportEmail}`}
-          className="inline-flex items-center gap-2 py-2 text-sm text-muted max-sm:text-[13px] transition-colors hover:text-fg"
-        >
-          <svg
-            viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8"
-            strokeLinecap="round" strokeLinejoin="round" aria-hidden
-          >
-            <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" />
-          </svg>
-          <span><span className="sr-only">Email support: </span>{SITE.supportEmail}</span>
-        </a>
         <a
           href={AUTHOR.github} target="_blank" rel="noopener"
           className="inline-flex items-center gap-2 py-2 text-sm text-muted max-sm:text-[13px] transition-colors hover:text-fg"

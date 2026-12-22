@@ -53,3 +53,6 @@ next-env.d.ts
 
 # Growth plan and outreach drafts
 /marketing/
+
+# The ebook. Pages live in the database because this repository is public.
+/research/playbook/

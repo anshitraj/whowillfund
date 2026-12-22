@@ -15,6 +15,7 @@ import { CompanyProfile, PaymentRefresh } from "@/components/company-profile";
 import { getCompanyProfile } from "@/lib/company-profile";
 import { PasskeySettings } from "@/components/passkeys";
 import { AlertSettings } from "@/components/alert-settings";
+import { PlaybookCard } from "@/components/playbook-card";
 import { alertPreference } from "@/lib/alerts";
 
 export const metadata: Metadata = { title: "Dashboard", robots: { index: false } };
@@ -144,6 +145,7 @@ async function Dashboard({ searchParams }: Pick<PageProps<"/dashboard">, "search
         </div>
       </div>
 
+      <PlaybookCard />
       <div className="mt-5">
         <CompanyProfile key={email + String(paid)} account={{ email, name: session.user.name }}
           initial={company} openInitially={paid && !company} />

@@ -160,3 +160,11 @@ create table if not exists alert_log (
   sent_at      timestamptz not null default now(),
   primary key (user_email, program_slug, kind)
 );
+
+-- Pages of the free ebook, read online by signed-in users. Loaded with scripts/playbook.ts.
+create table if not exists playbook_pages (
+  page    int primary key check (page > 0),
+  image   bytea not null,
+  links   jsonb not null default '[]',
+  content text not null default ''
+);
