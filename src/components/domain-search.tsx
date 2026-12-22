@@ -8,6 +8,8 @@ import { normalizeDomain } from "@/lib/analyze/domain";
 import { track } from "@/lib/analytics";
 import { SITE } from "@/lib/site";
 
+const secondaryAction = "inline-flex h-13 items-center justify-center rounded-[10px] max-sm:rounded-xl border border-[#cfd6df] bg-white text-base max-sm:h-12 max-sm:text-sm font-medium text-[#0e1011] transition-colors hover:border-fg sm:h-[55px] sm:text-lg";
+
 function agentPrompt(domain: string | null, idea: string) {
   const startup = domain ? `my startup at https://${domain}` : idea ? `this startup idea: ${idea}` : "my startup";
   return `Find funding for ${startup}. Use the public website or project README to identify the product, sector, stage and location. Ask only for missing details that affect eligibility.
@@ -89,7 +91,7 @@ export function DomainSearch({
             e.preventDefault();
             go();
           }}
-          className={`flex min-w-0 items-center rounded-xl border border-line-strong bg-bg p-1 transition-colors focus-within:border-fg ${big ? "h-14 pl-4 max-sm:h-[54px] max-sm:pl-3.5" : "h-12 pl-3 max-sm:h-[54px]"}`}
+          className={`flex min-w-0 items-center rounded-xl border border-line-strong bg-bg p-1 transition-colors focus-within:border-fg focus-within:ring-1 focus-within:ring-fg ${big ? "h-14 pl-4 max-sm:h-[54px] max-sm:pl-3.5" : "h-12 pl-3 max-sm:h-[54px]"}`}
         >
           <svg
             viewBox="0 0 24 24"
@@ -131,7 +133,7 @@ export function DomainSearch({
             inputMode={idea ? "text" : "url"}
             enterKeyHint="search"
             placeholder={idea ? "Describe your idea" : "Enter your domain"}
-            className="min-w-0 flex-1 bg-transparent px-3 text-base outline-none placeholder:text-subtle focus-visible:outline-none"
+            className="min-w-0 flex-1 bg-transparent px-3 text-base outline-none placeholder:text-subtle focus-visible:outline-none!"
           />
           <button
             type="submit"
@@ -173,7 +175,7 @@ export function DomainSearch({
             </button>
             <Link
               href="/programs"
-              className="inline-flex h-13 items-center justify-center rounded-[10px] max-sm:rounded-xl border border-[#cfd6df] bg-white text-base max-sm:h-12 max-sm:text-sm font-medium text-[#0e1011] transition-colors hover:border-fg sm:h-[55px] sm:text-lg"
+              className={secondaryAction}
             >
               See all {programCount} programs
             </Link>
@@ -216,14 +218,14 @@ export function DomainSearch({
           <button
             type="button"
             disabled={busy}
-            className="mt-3 max-sm:mt-1 max-sm:min-h-11 py-1 font-medium text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
+            className={`${secondaryAction} mt-4 w-full px-4 sm:w-auto sm:min-w-60 sm:px-6`}
             onClick={() => {
               setIdea(!idea);
               reset();
               inputRef.current?.focus();
             }}
           >
-            {idea ? "Use your domain" : "No website yet? Describe your idea"}
+            {idea ? "Use your domain" : "Describe your idea"}
           </button>
         </div>
       )}

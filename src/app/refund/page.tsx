@@ -30,7 +30,7 @@ export default function RefundPage() {
       </p>
       <h2>Cancel a subscription</h2>
       <p>
-        Monthly renews until you cancel. Open Manage billing on your{" "}
+        Pro renews monthly until you cancel. Open Manage billing on your{" "}
         <Link className="underline" href="/dashboard">dashboard</Link> or contact us using the form above.
         You keep access until the end of the month you paid for. Lifetime is one payment and never renews.
         Cancelling future renewals and requesting a refund are separate actions.

@@ -88,7 +88,7 @@ export default async function Home() {
         <h2 className="section-title mb-6 max-sm:mb-4">Featured programs</h2>
         <div className="program-grid">
           {featured.map((card) => (
-            <ProgramCard card={card} key={card.slug} />
+            <ProgramCard card={card} key={card.slug} showContacts={false} />
           ))}
         </div>
         <div className="mt-7 max-sm:mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-4">

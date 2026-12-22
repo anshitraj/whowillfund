@@ -14,7 +14,7 @@ export async function POST(req: Request) {
   const pack = findPack(form?.get("pack"));
   if (!portal && !pack) return NextResponse.json({ error: "Choose a plan." }, { status: 400 });
   if (!email) {
-    const next = portal ? "/dashboard" : "/pricing";
+    const next = portal || !pack ? "/dashboard" : `/pricing#plan-${pack.id}`;
     return NextResponse.redirect(`${origin}/login?next=${encodeURIComponent(next)}`, 303);
   }
   try {

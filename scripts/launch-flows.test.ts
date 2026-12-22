@@ -88,6 +88,23 @@ test("support, draft edits, checkout and signed payment events on an isolated da
   });
 
   const { POST: checkout } = await import("../src/app/api/billing/checkout/route");
+  await t.test("signed-out checkout returns founders to the selected plan after sign-in", async () => {
+    account = "";
+    try {
+      for (const plan of [MONTHLY, LIFETIME]) {
+        const response = await checkout(new Request(site + "/api/billing/checkout", {
+          method: "POST", body: new URLSearchParams({ pack: plan.id }),
+        }));
+        assert.equal(response.status, 303);
+        const location = new URL(response.headers.get("location")!);
+        assert.equal(location.pathname, "/login");
+        assert.equal(location.searchParams.get("next"), "/pricing#plan-" + plan.id);
+      }
+    } finally {
+      account = email;
+    }
+  });
+
   const { POST: webhook } = await import("../src/app/api/billing/webhook/route");
   const signer = new Webhook(process.env.DODO_PAYMENTS_WEBHOOK_KEY!);
   const send = async (type: string, data: object) => {

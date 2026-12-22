@@ -1,7 +1,7 @@
 export const FREE_MONTHLY = 5;
 
 /** `monthly` is how many new applications the plan includes in any 30 days. */
-export const MONTHLY = { id: "monthly", name: "Monthly", recurring: true, monthly: 30, credits: null, price: "$4.99", cents: 499, listPrice: "$20", discount: 75, productKey: "DODO_MONTHLY_PRODUCT_ID" } as const;
+export const MONTHLY = { id: "monthly", name: "Pro", recurring: true, monthly: 30, credits: null, price: "$4.99", cents: 499, listPrice: "$20", discount: 75, productKey: "DODO_MONTHLY_PRODUCT_ID" } as const;
 export const LIFETIME = { id: "lifetime", name: "Lifetime", recurring: false, monthly: 100, credits: null, price: "$19", cents: 1900, listPrice: "$199", discount: 90, productKey: "DODO_LIFETIME_PRODUCT_ID" } as const;
 
 // Retired products can still receive delayed payment confirmations and refunds.

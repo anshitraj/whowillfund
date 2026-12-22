@@ -30,9 +30,9 @@ export default function TermsPage() {
         External sites and agents have their own terms. Do not impersonate others, send spam, interfere with
         the service or bypass usage limits. We may restrict accounts that misuse the service.
       </p>
-      <h2>Monthly and Lifetime plans</h2>
+      <h2>Pro and Lifetime plans</h2>
       <p>
-        Free includes {FREE_MONTHLY} new program drafts in any 30 days. Monthly includes {MONTHLY.monthly} new programs in any 30 days and renews
+        Free includes {FREE_MONTHLY} new program drafts in any 30 days. Pro includes {MONTHLY.monthly} new programs in any 30 days and renews
         every month until you cancel. Lifetime is one payment and includes {LIFETIME.monthly} new programs in any 30 days
         for one account, for the operating life of {SITE.name}. Revisions of a saved draft don’t count, and unused
         applications don’t carry over. Credits bought earlier don’t expire. Short-term rate limits apply to all plans.

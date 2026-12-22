@@ -24,11 +24,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How much does it cost?",
-    a: `You get ${FREE_MONTHLY} free applications every month. Monthly is ${MONTHLY.price} a month for ${MONTHLY.monthly} applications. Lifetime is ${LIFETIME.price} once for ${LIFETIME.monthly} applications a month. Revisions are always free.`,
+    a: `You get ${FREE_MONTHLY} free applications every month. Pro is ${MONTHLY.price} a month for ${MONTHLY.monthly} applications. Lifetime is ${LIFETIME.price} once for ${LIFETIME.monthly} applications a month. Revisions are always free.`,
   },
   {
     q: "I don't have a website yet. Can I still use it?",
-    a: "Yes. Choose “No website yet” and describe your idea. We suggest a profile and match it to programs. You can edit the details at any time.",
+    a: "Yes. Choose “Describe your idea” and tell us what you’re building. We suggest a profile and match it to programs. You can edit the details at any time.",
   },
   {
     q: "Do you take a cut of the money I raise?",

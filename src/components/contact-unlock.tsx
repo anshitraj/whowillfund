@@ -2,12 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { PACKS } from "@/lib/credit-packs";
+import { CheckoutForm } from "./checkout-form";
+import { Logo } from "./program-logo";
 import type { ProgramCard } from "@/lib/types";
 import type { ProgramContacts } from "@/lib/program-contacts";
 import { MailIcon, PhoneIcon, XIcon } from "./channel-icons";
 import { PitchContact } from "./pitch-contact";
 
-type Listing = Pick<ProgramCard, "slug" | "type" | "name" | "contactOptions" | "applyUrl">;
+type Listing = Pick<ProgramCard, "slug" | "type" | "name" | "contactOptions" | "applyUrl" | "website">;
 
 function Lock() {
   return <svg viewBox="0 0 20 20" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
@@ -34,7 +38,7 @@ export function ContactUnlock({ program, compact = false }: { program: Listing; 
           {available ? <Lock /> : <MailIcon className="size-4" />}{label}
         </span>
       </button>
-      {open && <ContactDialog program={program} onClose={() => setOpen(false)} />}
+      {open && createPortal(<ContactDialog program={program} onClose={() => setOpen(false)} />, document.body)}
     </>
   );
 }
@@ -42,7 +46,7 @@ export function ContactUnlock({ program, compact = false }: { program: Listing; 
 function ContactDialog({ program, onClose }: { program: Listing; onClose: () => void }) {
   const title = useId();
   const ref = useRef<HTMLDialogElement>(null);
-  const [result, setResult] = useState<ProgramContacts | "signin" | "error">();
+  const [result, setResult] = useState<{ contacts?: ProgramContacts; availablePacks: string[] } | "error">();
   const [attempt, setAttempt] = useState(0);
   const { name, slug, contactOptions: options } = program;
   const email = options?.email;
@@ -67,31 +71,42 @@ function ContactDialog({ program, onClose }: { program: Listing; onClose: () => 
       const res = await fetch("/api/programs/" + encodeURIComponent(slug) + "/contacts", {
         cache: "no-store", signal: controller.signal,
       });
-      if (res.status === 401) return setResult("signin");
-      if (res.status === 403) return setResult({ tier: "free" });
-      if (!res.ok) throw new Error();
-      setResult(await res.json());
+      if (!res.ok && res.status !== 401 && res.status !== 403) throw new Error();
+      const { availablePacks, ...contacts } = await res.json();
+      if (!controller.signal.aborted) {
+        setResult({
+          availablePacks: availablePacks ?? [],
+          contacts: res.status === 401 ? undefined : res.status === 403 ? { tier: "free" } : contacts,
+        });
+      }
     }
     load().catch(() => { if (!controller.signal.aborted) setResult("error"); });
     return () => controller.abort();
   }, [slug, available, attempt]);
 
-  const data = typeof result === "object" ? result : undefined;
+  const loaded = typeof result === "object" ? result : undefined;
+  const data = loaded?.contacts;
   const locked = !data || data.tier === "free";
-  const showPlans = available && (result === "signin" || data?.tier === "free" || (data?.tier === "monthly" && direct));
+  const showPlans = available && (locked || (data.tier === "monthly" && direct));
+  const showPro = locked && email;
+  const offers = PACKS.filter((pack) => !pack.recurring || showPro);
   return (
     <dialog ref={ref} aria-labelledby={title} onCancel={onClose} onClick={(e) => { if (e.target === ref.current) onClose(); }}
-      className="m-auto max-h-[85dvh] w-[min(27rem,calc(100%-2rem))] rounded-xl border border-line bg-bg p-0 text-sm leading-relaxed text-fg shadow-xl backdrop:bg-black/30 backdrop:backdrop-blur-sm">
-      <div className="p-5 sm:p-6">
-        <div className="flex items-start justify-between gap-2 border-b border-line pb-4">
-          <div>
-            <p className="mb-1 text-xs text-subtle">Program contacts</p>
-            <h2 id={title} className="font-display text-xl leading-tight font-semibold tracking-tight">{name}</h2>
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(29rem,calc(100%-2rem))] overscroll-contain rounded-2xl border border-line bg-bg p-0 text-sm leading-relaxed text-fg shadow-xl backdrop:bg-black/30 backdrop:backdrop-blur-sm">
+      <div className="p-4 sm:p-6">
+        <div className="flex items-center gap-3 border-b border-line pb-5">
+          <Logo slug={slug} name={name} url={program.website} size={48} />
+          <div className="min-w-0 flex-1">
+            <p className="mb-0.5 text-xs text-subtle">Program contacts</p>
+            <h2 id={title} className="font-display text-xl leading-tight font-semibold tracking-tight sm:text-[22px]">{name}</h2>
           </div>
-          <button type="button" aria-label="Close contacts" onClick={onClose} className="-mt-2 -mr-2 size-11 shrink-0 rounded-lg text-2xl hover:bg-surface-2">×</button>
+          <button type="button" aria-label="Close contacts" onClick={onClose} className="-mr-2 grid size-11 shrink-0 place-items-center rounded-xl text-muted hover:bg-surface-2 hover:text-fg">
+            <svg viewBox="0 0 24 24" aria-hidden className="size-5" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
         </div>
-        {email && locked && <p className="mt-4 text-muted">{options?.purpose ?? "Pitch enquiries"} · Check the program’s instructions before sending a deck.</p>}
-        {!email && <p className="mt-4 text-muted">No confirmed {program.type === "venture" ? "pitch " : ""}email. Check the official application instructions before reaching out.</p>}
+        {!email && <p className="mt-4 text-muted">No confirmed {program.type === "venture" ? "pitch " : ""}email. Use the official application page to apply.</p>}
         {available && !result && <p className="my-4 text-muted" role="status">Checking your access…</p>}
         {result === "error" && <p className="my-4" role="alert">Couldn’t load contacts. <button className="underline" onClick={() => { setResult(undefined); setAttempt(attempt + 1); }}>Try again</button></p>}
         {data?.inbox && <div className="my-4 space-y-1">
@@ -109,16 +124,51 @@ function ContactDialog({ program, onClose }: { program: Listing; onClose: () => 
             <div><Evidence href={channel.source} /></div>
           </div>
         ))}
-        {showPlans && (
-          <div className="mt-4 space-y-3">
-            {email && locked && <p className="flex items-center gap-2"><MailIcon className="size-4 shrink-0" />Email · Monthly or Lifetime</p>}
-            {options?.call && <p className="flex items-center gap-2"><PhoneIcon className="size-4 shrink-0" />Office phone or call booking · Lifetime</p>}
-            {options?.x && <p className="flex items-center gap-2"><XIcon className="size-4 shrink-0" />Official X profile · Lifetime</p>}
-            {result === "signin" && <Link className="action action-dark w-full" href={"/login?next=" + encodeURIComponent("/p/" + slug + "#contact")}>Sign in to unlock</Link>}
-            <Link href="/pricing" className="action w-full">{data?.tier === "monthly" || !email ? "View Lifetime" : "View plans"}</Link>
+        {loaded && showPlans && (
+          <div>
+            <ul className="space-y-4 border-b border-line py-5">
+              {showPro && (
+                <li className="flex items-start gap-2.5">
+                  <MailIcon className="mt-0.5 size-[18px] shrink-0" />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium">{program.type === "venture" ? "Pitch email" : "Email"}</p>
+                    {options?.purpose && <p className="text-[13px] leading-snug text-muted">{options.purpose}</p>}
+                  </div>
+                  <span className="mt-0.5 text-xs text-muted">Pro or Lifetime</span>
+                </li>
+              )}
+              {options?.call && (
+                <li className="flex items-center gap-2.5">
+                  <PhoneIcon className="size-[18px] shrink-0" />
+                  <span className="flex-1 font-medium">Office phone or call booking</span>
+                  <span className="text-xs text-muted">Lifetime</span>
+                </li>
+              )}
+              {options?.x && (
+                <li className="flex items-center gap-2.5">
+                  <XIcon className="size-[18px] shrink-0" />
+                  <span className="flex-1 font-medium">Official X profile</span>
+                  <span className="text-xs text-muted">Lifetime</span>
+                </li>
+              )}
+            </ul>
+            <div className={showPro ? "grid grid-cols-2 gap-2 pt-5 sm:gap-3" : "pt-5"}>
+              {offers.map((pack) => (
+                <div key={pack.id} className="min-w-0">
+                  <p className="mb-2 flex flex-wrap items-baseline justify-center gap-x-1 text-xs text-muted sm:text-sm">
+                    <span className="font-display text-xl leading-tight font-semibold tracking-tight text-fg sm:text-2xl">{pack.price}</span>
+                    {pack.recurring ? "a month" : "once"}
+                  </p>
+                  <CheckoutForm pack={pack} ready={loaded.availablePacks.includes(pack.id)} />
+                </div>
+              ))}
+            </div>
           </div>
         )}
-        <a className="mt-5 inline-block text-muted underline underline-offset-4" target="_blank" rel="noreferrer" href={program.applyUrl}>Official application page ↗</a>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 text-[13px] text-muted">
+          <a className="py-1 hover:text-fg hover:underline" target="_blank" rel="noreferrer" href={program.applyUrl}>Official application page ↗</a>
+          {loaded && !data && <Link className="py-1 font-medium text-fg hover:underline" href={"/login?next=" + encodeURIComponent("/p/" + slug + "#contact")}>Sign in to unlock</Link>}
+        </div>
       </div>
     </dialog>
   );

@@ -12,7 +12,7 @@ import { CheckoutForm } from "@/components/checkout-form";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    `${FREE_MONTHLY} free applications every month. Monthly is ${MONTHLY.price} for ${MONTHLY.monthly} applications a month. Lifetime is ${LIFETIME.price} once for ${LIFETIME.monthly} a month.`,
+    `${FREE_MONTHLY} free applications every month. Pro is ${MONTHLY.price} for ${MONTHLY.monthly} applications a month. Lifetime is ${LIFETIME.price} once for ${LIFETIME.monthly} a month.`,
 };
 
 export default function PricingPage() {
@@ -49,7 +49,8 @@ export default function PricingPage() {
         {PACKS.map((pack) => (
           <section
             key={pack.id}
-            className={`flex min-w-0 flex-col rounded-xl border p-4 lg:p-6 ${pack.id === "lifetime" ? "border-fg" : "border-line-strong"}`}
+            id={`plan-${pack.id}`}
+            className={`flex min-w-0 scroll-mt-20 flex-col rounded-xl border p-4 lg:p-6 ${pack.id === "lifetime" ? "border-fg" : "border-line-strong"}`}
           >
             <div className="flex min-h-7 flex-wrap items-center justify-between gap-2">
               <h2 className="font-display text-xl max-sm:text-lg font-semibold">{pack.name}</h2>
@@ -102,7 +103,7 @@ export default function PricingPage() {
           ],
           [
             "Can I cancel or switch?",
-            `Cancel Monthly from your dashboard and keep it until the month ends. If you buy Lifetime for ${LIFETIME.price}, we stop your Monthly renewal.`,
+            `Cancel Pro from your dashboard and keep it until the month ends. If you buy Lifetime for ${LIFETIME.price}, we stop your monthly renewal.`,
           ],
         ].map(([q, a]) => (
           <div key={q}>

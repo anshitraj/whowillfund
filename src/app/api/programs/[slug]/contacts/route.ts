@@ -1,11 +1,14 @@
 import { auth } from "@/auth";
+import { checkoutReady } from "@/lib/billing";
+import { PACKS } from "@/lib/credit-packs";
 import { getApplicationAccess } from "@/lib/application-access";
 import { contactsFor, contactTier } from "@/lib/program-contacts";
 import { getProgram } from "@/lib/programs";
 import { rateLimit } from "@/lib/rate-limit";
 
 function reply(body: object, status = 200) {
-  return Response.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
+  const availablePacks = PACKS.filter(checkoutReady).map((pack) => pack.id);
+  return Response.json({ ...body, availablePacks }, { status, headers: { "Cache-Control": "private, no-store" } });
 }
 
 export async function GET(_request: Request, { params }: RouteContext<"/api/programs/[slug]/contacts">) {

@@ -149,10 +149,10 @@ export function subscriptionEmail() {
 
 export function monthlyEmail() {
   return compose({
-    subject: `Your ${SITE.name} Monthly plan is active`,
-    title: "Your Monthly plan is active",
+    subject: `Your ${SITE.name} Pro plan is active`,
+    title: "Your Pro plan is active",
     intro: "Your payment went through. Save your pitch profile so we can tailor your drafts and email you new matches.",
-    rows: [["Plan", "Monthly"], ["Applications", `${MONTHLY.monthly} new programs a month`], ["Price", `${MONTHLY.price} USD a month`]],
+    rows: [["Plan", "Pro (monthly)"], ["Applications", `${MONTHLY.monthly} new programs a month`], ["Price", `${MONTHLY.price} USD a month`]],
     action: { label: "Open my dashboard", path: "/dashboard" },
     note: "Your plan renews every month until you cancel. You can cancel from Manage billing on your dashboard.",
   });

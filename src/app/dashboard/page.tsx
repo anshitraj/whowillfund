@@ -61,7 +61,7 @@ async function Dashboard({ searchParams }: Pick<PageProps<"/dashboard">, "search
   const twiceWeekly = access.lifetime || access.monthly;
   const alertsOn = alerts ? alerts.enabled && (twiceWeekly || alerts.optedIn) : twiceWeekly;
   const needsPlan = access.available && !access.allowed && !access.limit;
-  const plan = access.lifetime ? "Lifetime" : access.pro ? "Legacy Pro" : access.monthly ? "Monthly" : null;
+  const plan = access.lifetime ? "Lifetime" : access.pro ? "Legacy Pro" : access.monthly ? "Pro (monthly)" : null;
 
   return (
     <div className="mx-auto max-w-5xl px-5 pt-12 pb-24">

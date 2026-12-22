@@ -51,7 +51,8 @@ async function main() {
     products.push(product);
   }
   for (const pack of PACKS) {
-    const name = `${siteName} — ${pack.name}`;
+    // Keep the original Dodo catalog name for the monthly product sold as Pro.
+    const name = `${siteName} — ${pack.recurring ? "Monthly" : pack.name}`;
     const existing = products.filter((p) => productId(pack)
       ? p.product_id === productId(pack)
       : p.metadata?.fundscout_pack === pack.id || p.name === name);
