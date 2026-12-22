@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { MatchLoader } from "@/components/brand-loader";
 import { ResultsView } from "@/components/results-view";
-import { getProgramCards } from "@/lib/programs";
+import { getIndexStats } from "@/lib/programs";
 
 export const metadata: Metadata = {
   title: "Your funding matches",
@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default async function ResultsPage() {
-  const cards = await getProgramCards();
+  const { total } = await getIndexStats();
   return (
-    <Suspense fallback={<MatchLoader total={cards.length} />}>
-      <ResultsView cards={cards} />
+    <Suspense fallback={<MatchLoader total={total} />}>
+      <ResultsView total={total} />
     </Suspense>
   );
 }

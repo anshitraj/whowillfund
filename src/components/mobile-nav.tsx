@@ -37,7 +37,7 @@ export function MobileNav({ links }: { links: { href: string; label: string }[] 
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="grid size-10 place-items-center rounded-lg border border-line-strong text-fg"
+        className="grid size-10 max-sm:size-9 place-items-center rounded-lg border border-line-strong text-fg"
       >
         <span className="relative block h-3 w-4">
           <span
@@ -54,16 +54,16 @@ export function MobileNav({ links }: { links: { href: string; label: string }[] 
       <div
         inert={!open}
         onClick={() => setOpen(false)}
-        className={`fixed inset-x-0 top-16 bottom-0 z-50 overflow-y-auto bg-bg transition-all duration-300 ${
+        className={`fixed inset-x-0 top-16 max-sm:top-14 bottom-0 z-50 overflow-y-auto bg-bg transition-all duration-300 ${
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
-        <nav className="flex flex-col px-5 pt-4">
+        <nav className="flex flex-col px-5 pt-4 max-sm:pt-1">
           {links.map((l, i) => (
             <Link
               key={l.href}
               href={l.href}
-              className={`border-b border-line py-4 font-display text-2xl tracking-tight transition-all duration-500 ${
+              className={`border-b border-line py-4 font-display text-2xl max-sm:py-3 max-sm:text-lg tracking-tight transition-all duration-500 ${
                 open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
               }`}
               style={{ transitionDelay: open ? `${60 + i * 45}ms` : "0ms" }}

@@ -73,25 +73,25 @@ export default async function Home() {
           },
         ]}
       />
-      <section className="mx-auto max-w-6xl px-5 pt-16 pb-16 text-center sm:pt-22 sm:pb-23 lg:pt-26">
+      <section className="mx-auto max-w-6xl px-5 pt-9 pb-9 text-center sm:pt-22 sm:pb-23 lg:pt-26">
         <FundingHeadline programs={highlights} />
-        <p className="mx-auto mt-7 max-w-[660px] text-[17px] leading-[1.45] tracking-[-.02em] text-balance text-muted sm:mt-9 sm:text-[21px]">
+        <p className="mx-auto mt-4 max-w-[660px] text-[15px] leading-[1.45] tracking-[-.02em] text-balance text-muted sm:mt-9 sm:text-[21px]">
           Find grants, fellowships, accelerators and VC funds that fit your startup. Search {stats.total} programs for
           free, no sign-up needed.
         </p>
-        <div className="mx-auto mt-8 max-w-[564px] sm:mt-10">
+        <div className="mx-auto mt-6 max-w-[564px] sm:mt-10">
           <DomainSearch programCount={stats.total} />
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-20">
-        <h2 className="section-title mb-6">Featured programs</h2>
+      <section className="mx-auto max-w-6xl px-5 pb-20 max-sm:pb-10">
+        <h2 className="section-title mb-6 max-sm:mb-3.5">Featured programs</h2>
         <div className="program-grid">
           {featured.map((card) => (
             <ProgramCard card={card} key={card.slug} />
           ))}
         </div>
-        <div className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-4">
+        <div className="mt-7 max-sm:mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-4">
           {(
             [
               ["Grants", stats.grants, "grant"],
@@ -103,7 +103,7 @@ export default async function Home() {
             <Link
               key={type}
               href={`/funding/${TYPE_TOPIC[type]}`}
-              className="flex flex-wrap items-center justify-between gap-1 bg-bg p-4 text-sm hover:bg-surface-2 sm:px-6 sm:text-base"
+              className="flex flex-wrap items-center justify-between gap-1 bg-bg px-3.5 py-2.5 text-sm hover:bg-surface-2 sm:px-6 sm:py-4 sm:text-base"
             >
               {label} <span className="font-mono text-sm text-muted">{n} ↗</span>
             </Link>
@@ -112,7 +112,7 @@ export default async function Home() {
       </section>
       <HowItWorks programs={demoPrograms} />
       <section id="faq" className="scroll-mt-16 border-t border-line">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-[1fr_2fr] md:py-22">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 max-sm:gap-4 max-sm:py-10 md:grid-cols-[1fr_2fr] md:py-22">
           <h2 className="section-title">Common questions</h2>
           <Faq />
         </div>

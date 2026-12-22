@@ -62,8 +62,8 @@ export function HowItWorks({ programs }: { programs: DemoProgram[] }) {
 
   return (
     <section id="how" className="scroll-mt-16 border-t border-line">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-        <div className="mb-7 flex items-center justify-between">
+      <div className="mx-auto max-w-6xl px-5 py-10 sm:py-20">
+        <div className="mb-7 max-sm:mb-3 flex items-center justify-between">
           <h2 className="section-title">How it works</h2>
           <button
             type="button"
@@ -77,7 +77,7 @@ export function HowItWorks({ programs }: { programs: DemoProgram[] }) {
             <span className="sr-only"> animation</span>
           </button>
         </div>
-        <ol ref={list} className="grid gap-12 lg:grid-cols-3 lg:gap-6">
+        <ol ref={list} className="grid gap-12 max-sm:gap-7 lg:grid-cols-3 lg:gap-6">
           {steps.map(([title, body], index) => {
             const active = playing.step === index;
             const playback: Playback = {
@@ -93,7 +93,7 @@ export function HowItWorks({ programs }: { programs: DemoProgram[] }) {
                   {index === 2 && <ApplyScene programs={programs} playback={playback} />}
                 </div>
                 <div>
-                  <h3 className="font-display text-xl font-semibold tracking-tight">
+                  <h3 className="font-display text-xl max-sm:text-[17px] font-semibold tracking-tight">
                     <button
                       type="button"
                       className="flex items-baseline gap-3 text-left motion-reduce:pointer-events-none"
@@ -106,7 +106,7 @@ export function HowItWorks({ programs }: { programs: DemoProgram[] }) {
                       {title}
                     </button>
                   </h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{body}</p>
+                  <p className="mt-2 max-sm:mt-1 text-[15px] max-sm:text-sm leading-relaxed text-muted">{body}</p>
                 </div>
               </Reveal>
             );

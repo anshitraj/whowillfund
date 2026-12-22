@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 export default async function AllProgramsPage() {
   const cards = await getProgramCards();
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-12 pb-24">
-      <h1 className="font-display text-[34px] font-medium tracking-tight sm:text-[42px]">All programs, A to Z</h1>
-      <p className="mt-2 max-w-2xl text-muted">
+    <div className="mx-auto max-w-6xl px-5 pt-7 pb-14 sm:pt-12 sm:pb-24">
+      <h1 className="font-display text-[26px] leading-tight sm:leading-normal font-medium tracking-tight sm:text-[42px]">All programs, A to Z</h1>
+      <p className="mt-2 max-w-2xl text-muted max-sm:text-[15px]">
         {cards.length} programs. To filter by sector, stage or country, use the{" "}
         <Link href="/programs" className="underline underline-offset-4 hover:text-fg">program search</Link>.
       </p>

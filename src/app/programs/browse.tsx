@@ -3,9 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { COUNTRIES, COUNTRY_OPTIONS, reach } from "@/lib/countries";
 import { fitsMandate } from "@/lib/match";
-import { ProgramCard } from "@/components/program-card";
+import { ProgramCard, ProgramCardSkeleton } from "@/components/program-card";
 import { PHASE_STYLE } from "@/components/program-phase";
 import { PHASE_LABEL, phaseRank, programPhase, type Phase, type PhaseInfo } from "@/lib/deadline";
+import { inScope, type Scope } from "@/lib/scope";
+import { useAllCards } from "@/lib/use-all-cards";
 import { useToday } from "@/lib/use-today";
 import {
   PROGRAM_TYPES,
@@ -75,8 +77,28 @@ function writeUrl(f: Filters) {
   window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
 }
 
-/** `scoped`: the cards already belong to one country, so the location filters are hidden. */
-export function Browse({ cards, scoped = false }: { cards: Card[]; scoped?: boolean }) {
+const ALL: Scope = {};
+
+/** Shows the first page at once and loads the rest of the index in the background for search and filters. */
+export function Browse({
+  first,
+  total,
+  counts,
+  scope = ALL,
+}: {
+  first: Card[];
+  total: number;
+  counts: Record<ProgramType, number>;
+  scope?: Scope;
+}) {
+  const { country, topic } = scope;
+  const complete = first.length >= total;
+  const { cards: index, failed, retry } = useAllCards(!complete);
+  const loaded = complete || !!index;
+  const cards = useMemo(
+    () => (complete || !index ? first : inScope(index, { country, topic })),
+    [complete, index, first, country, topic],
+  );
   const [f, setF] = useState<Filters>(EMPTY);
   const [expanded, setExpanded] = useState(false);
   const [limit, setLimit] = useState(24);
@@ -149,10 +171,15 @@ export function Browse({ cards, scoped = false }: { cards: Card[]; scoped?: bool
   }, [cards, f, phases]);
 
   const active = f.type || f.sector || f.stage || f.region || f.country || f.nd || f.q || f.phase;
+  const narrowed = !!active || f.sort !== "relevance";
+  /** Filters need every program, so their results have to wait for the full list. */
+  const waiting = narrowed && !loaded;
+  const count = loaded ? results.length : total;
+
 
   return (
     <div>
-      <div className="z-20 border-b border-line bg-bg pb-5 lg:sticky lg:top-16 lg:pt-3">
+      <div className="z-20 border-b border-line bg-bg pb-5 max-sm:pb-3 lg:sticky lg:top-16 lg:pt-3">
         <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
           <div className="relative min-w-0 flex-1">
             <svg
@@ -193,7 +220,7 @@ export function Browse({ cards, scoped = false }: { cards: Card[]; scoped?: bool
               label="Stage"
               options={STAGES.map((s) => [s, STAGE_LABEL[s]])}
             />
-            {!scoped && (
+            {!country && (
               <>
                 <Select
                   value={f.region}
@@ -226,7 +253,7 @@ export function Browse({ cards, scoped = false }: { cards: Card[]; scoped?: bool
         </div>
         <div className={`${expanded ? "flex" : "hidden"} mt-3 flex-wrap items-center gap-2 md:flex`}>
           {(["", ...PROGRAM_TYPES] as const).map((t) => {
-            const n = t ? cards.filter((c) => c.type === t).length : cards.length;
+            const n = t ? counts[t] : total;
             return (
               <button
                 key={t || "all"}
@@ -256,7 +283,7 @@ export function Browse({ cards, scoped = false }: { cards: Card[]; scoped?: bool
               >
                 <span className={`size-1.5 rounded-full ${PHASE_STYLE[p].dot}`} />
                 {PHASE_LABEL[p]}
-                {phases.size > 0 && <span className="font-mono text-xs opacity-80">{phaseCounts[p]}</span>}
+                {loaded && phases.size > 0 && <span className="font-mono text-xs opacity-80">{phaseCounts[p]}</span>}
               </button>
             );
           })}
@@ -283,24 +310,39 @@ export function Browse({ cards, scoped = false }: { cards: Card[]; scoped?: bool
         </div>
       </div>
 
-      <p className="mt-5 text-sm text-subtle">
-        <span className="font-mono text-muted">{results.length}</span> {results.length === 1 ? "program" : "programs"}
+      <p className="mt-5 max-sm:mt-3 text-sm text-subtle" role="status">
+        {waiting ? (
+          failed ? "" : "Loading programs…"
+        ) : (
+          <>
+            <span className="font-mono text-muted">{count}</span> {count === 1 ? "program" : "programs"}
+          </>
+        )}
       </p>
       <div className="mt-3 program-grid">
-        {results.slice(0, limit).map((c) => (
-          <div key={c.slug} className="min-w-0 [content-visibility:auto] [contain-intrinsic-size:auto_575px]">
+        {waiting && !failed && [0, 1, 2].map((i) => <ProgramCardSkeleton key={i} />)}
+        {!waiting && results.slice(0, limit).map((c) => (
+          <div key={c.slug} className="min-w-0 [content-visibility:auto] [contain-intrinsic-size:auto_575px] max-sm:[contain-intrinsic-size:auto_220px]">
             <ProgramCard card={c} />
           </div>
         ))}
       </div>
-      {results.length > limit && (
-        <div className="mt-10 text-center">
+      {!waiting && count > limit && (
+        <div className="mt-10 max-sm:mt-6 text-center">
           <button className="action" onClick={() => setLimit(limit + 24)}>
             Show more programs ↓
           </button>
         </div>
       )}
-      {results.length === 0 && (
+      {failed && !loaded && (waiting || limit > first.length) && (
+        <div className="py-20 text-center text-muted" role="alert">
+          Couldn’t load the full list.{" "}
+          <button className="underline underline-offset-4 hover:text-fg" onClick={retry}>
+            Try again
+          </button>
+        </div>
+      )}
+      {!waiting && results.length === 0 && (
         <div className="py-20 text-center text-muted">
           Nothing matches those filters.{" "}
           <button className="underline underline-offset-4 hover:text-fg" onClick={() => set(EMPTY)}>

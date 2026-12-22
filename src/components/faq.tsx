@@ -46,15 +46,15 @@ export function Faq() {
       {FAQS.map((f, i) => (
         <Reveal key={f.q} delay={i * 40}>
           <details className="group py-1">
-            <summary className="flex cursor-pointer items-center justify-between gap-6 py-4 text-left">
-              <span className="font-display text-[17px] tracking-tight text-fg">{f.q}</span>
+            <summary className="flex cursor-pointer items-center justify-between gap-6 py-4 max-sm:gap-3 max-sm:py-2 text-left">
+              <span className="font-display text-[17px] max-sm:text-[15px] tracking-tight text-fg">{f.q}</span>
               <span className="faq-icon grid size-7 shrink-0 place-items-center  text-muted transition-transform duration-300">
                 <svg viewBox="0 0 16 16" className="size-3" aria-hidden>
                   <path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                 </svg>
               </span>
             </summary>
-            <p className="faq-body max-w-2xl pb-5 text-[15px] leading-relaxed text-muted">{f.a}</p>
+            <p className="faq-body max-w-2xl pb-5 text-[15px] max-sm:pb-3 max-sm:text-sm leading-relaxed text-muted">{f.a}</p>
           </details>
         </Reveal>
       ))}

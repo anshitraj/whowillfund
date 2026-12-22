@@ -100,8 +100,10 @@ export function Clip<S extends object>({
         if (!target) return;
         const from = box.getBoundingClientRect();
         const to = target.getBoundingClientRect();
-        const nextX = to.left - from.left + to.width * fx;
-        const nextY = to.top - from.top + to.height * fy;
+        // Phones show the stage zoomed out, and the pointer moves in the stage's own pixels.
+        const zoom = from.width / box.offsetWidth || 1;
+        const nextX = (to.left - from.left + to.width * fx) / zoom;
+        const nextY = (to.top - from.top + to.height * fy) / zoom;
         const travel = Math.min(720, 320 + Math.hypot(nextX - x, nextY - y) * 1.5);
         x = nextX;
         y = nextY;

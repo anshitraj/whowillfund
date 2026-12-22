@@ -89,45 +89,45 @@ export function ProgramCard({ card, match }: { card: Card; match?: Match }) {
   return (
     <article className="program-card group relative flex h-full min-w-0 flex-col rounded-2xl border border-line bg-bg transition-colors hover:border-line-strong">
       <ProgramBand card={card} />
-      <div className="flex flex-1 flex-col px-5 pb-5 xl:px-6 xl:pb-6">
-        <div className="relative -mt-8 w-fit rounded-2xl bg-bg p-1">
+      <div className="program-card-body flex flex-1 flex-col px-5 pb-5 xl:px-6 xl:pb-6">
+        <div className="relative -mt-8 w-fit rounded-2xl bg-bg p-1 max-sm:row-span-2 max-sm:mt-0 max-sm:p-0 max-sm:[zoom:.74]">
           <Logo slug={card.slug} name={card.name} url={card.website} size={54} />
         </div>
-        <h3 className="mt-4 font-display text-[22px] leading-[1.2] font-semibold tracking-[-.035em]">{card.name}</h3>
-        <p className="mt-1.5 font-mono text-xs leading-5 text-subtle">{TYPE_LABEL[card.type]}</p>
-        <p className="mt-4 mb-5 line-clamp-3 text-[15px] leading-[1.6] text-muted">{card.summary}</p>
-        <dl className="mt-auto grid grid-cols-2 gap-x-3 gap-y-4 border-y border-line py-4">
+        <h3 className="mt-4 font-display text-[22px] leading-[1.2] font-semibold tracking-[-.035em] max-sm:mt-0 max-sm:pr-7 max-sm:text-[17px] max-sm:tracking-[-.025em]">{card.name}</h3>
+        <p className="mt-1.5 font-mono text-xs leading-5 text-subtle max-sm:mt-0 max-sm:text-[11px] max-sm:leading-4">{TYPE_LABEL[card.type]}</p>
+        <p className="mt-4 mb-5 line-clamp-3 text-[15px] leading-[1.6] text-muted max-sm:mt-2.5 max-sm:mb-3 max-sm:line-clamp-2 max-sm:text-sm max-sm:leading-[1.45]">{card.summary}</p>
+        <dl className="mt-auto grid grid-cols-2 gap-x-3 gap-y-4 border-y border-line py-4 max-sm:gap-y-2 max-sm:border-b-0 max-sm:pt-2.5 max-sm:pb-0">
           {[
             ["Funding", card.amount],
             ["Stage", stageRange(card.stages)],
           ].map(([label, value]) => (
-            <div key={label} className="flex min-w-0 flex-col gap-1">
+            <div key={label} className="flex min-w-0 flex-col gap-1 max-sm:gap-0">
               <dt className="eyebrow">{label}</dt>
               <dd
-                className={`font-mono font-medium tracking-tight ${value.length > 22 ? "text-[13px]" : "text-sm xl:text-[15px]"}`}
+                className={`font-mono font-medium tracking-tight max-sm:line-clamp-2 ${value.length > 22 ? "text-[13px] max-sm:text-xs" : "text-sm max-sm:text-[13px] xl:text-[15px]"}`}
               >
                 {value}
               </dd>
             </div>
           ))}
-          <div className="flex min-w-0 flex-col gap-1">
+          <div className="flex min-w-0 flex-col gap-1 max-sm:gap-0">
             <dt className="eyebrow">Who can apply</dt>
-            <dd className="text-sm leading-5 font-medium">
+            <dd className="text-sm leading-5 font-medium max-sm:text-[13px]">
               <WhoCanApply p={card} />
             </dd>
           </div>
-          <div className="flex min-w-0 flex-col gap-1">
+          <div className="flex min-w-0 flex-col gap-1 max-sm:gap-0">
             <dt className="eyebrow">Deadline</dt>
-            <dd className="text-sm leading-5 font-medium">
+            <dd className="text-sm leading-5 font-medium max-sm:text-[13px]">
               <DeadlineValue p={card} />
             </dd>
           </div>
         </dl>
-        <div className="my-4">
+        <div className="my-4 max-sm:hidden">
           <ProgramTags card={card} />
         </div>
         {match && (
-          <div className="mb-4 text-[13px] leading-5 text-muted">
+          <div className="mb-4 text-[13px] leading-5 text-muted max-sm:mt-2.5 max-sm:mb-0">
             {match.warnings.map((w) => (
               <p key={w} className="mb-1 text-fellowship">
                 {w}
@@ -154,7 +154,7 @@ export function ProgramCard({ card, match }: { card: Card; match?: Match }) {
           aria-label={`View program – ${card.name}`}
           className="action after:absolute after:inset-0"
         >
-          View program <span aria-hidden>→</span>
+          <span className="max-sm:sr-only">View program</span> <span aria-hidden>→</span>
         </Link>
       </div>
     </article>
@@ -163,11 +163,11 @@ export function ProgramCard({ card, match }: { card: Card; match?: Match }) {
 
 export function ProgramCardSkeleton() {
   return (
-    <div className="rounded-2xl border border-line p-5" aria-hidden>
-      <div className="skeleton h-28 rounded-lg" />
-      <div className="skeleton mt-5 h-6 w-2/3" />
-      <div className="skeleton mt-4 h-20" />
-      <div className="skeleton mt-6 h-12 rounded-lg" />
+    <div className="rounded-2xl border border-line p-5 max-sm:p-3.5" aria-hidden>
+      <div className="skeleton h-28 rounded-lg max-sm:h-10 max-sm:w-10" />
+      <div className="skeleton mt-5 h-6 w-2/3 max-sm:mt-3 max-sm:h-4" />
+      <div className="skeleton mt-4 h-20 max-sm:mt-3" />
+      <div className="skeleton mt-6 h-12 rounded-lg max-sm:hidden" />
     </div>
   );
 }

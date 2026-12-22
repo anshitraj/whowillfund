@@ -6,7 +6,7 @@
   place-items: center;
   background: var(--color-bg);
   pointer-events: none;
-  animation: exit 1.45s ease-in-out forwards;
+  animation: exit 600ms ease-in-out forwards;
 }
 
 /* The logo turns into place, then the name appears. */
@@ -16,7 +16,7 @@
 }
 
 .intro [data-mark] {
-  animation: turn 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: turn 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 /* While matching, it moves on by one stroke at a time. */
@@ -25,11 +25,11 @@
 }
 
 .intro [data-word] {
-  animation: appear 280ms 300ms ease-out both;
+  animation: appear 180ms 100ms ease-out both;
 }
 
 .intro > div {
-  animation: lift 200ms 1000ms ease-in both;
+  animation: lift 120ms 430ms ease-in both;
 }
 
 @keyframes lift {

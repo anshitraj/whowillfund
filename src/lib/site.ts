@@ -8,6 +8,7 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.NEXT_PUBLIC_VERCEL_ENV === "production" ? "https://whowillfund.me" : "http://localhost:3000"),
   x: "https://x.com",
+  supportEmail: "team@whowillfund.me",
   // Legacy subscribers retain their monthly allowance.
   proMonthlyApplications: 40,
 };

@@ -72,7 +72,7 @@ export function ConsentManager() {
   if (consent === null && !settings) {
     return (
       <aside aria-label="Privacy choices" className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-bg">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-3 text-[13px] text-muted md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-3 text-[13px] max-sm:gap-1.5 max-sm:py-2.5 max-sm:text-xs text-muted md:flex-row md:items-center md:justify-between">
           <p>
             We save your profile on this device. Allow analytics to help us improve searches and applications?{" "}
             <Link href="/privacy" className="underline underline-offset-2">
@@ -85,13 +85,13 @@ export function ConsentManager() {
             </button>
             <button
               onClick={() => choose(false)}
-              className="h-10 rounded-lg border border-line-strong px-3 font-medium text-fg hover:bg-surface-2"
+              className="h-10 max-sm:h-9 rounded-lg border border-line-strong px-3 font-medium text-fg hover:bg-surface-2"
             >
               Reject all
             </button>
             <button
               onClick={() => choose(true)}
-              className="h-10 rounded-lg bg-fg px-3 font-medium text-bg hover:opacity-85"
+              className="h-10 max-sm:h-9 rounded-lg bg-fg px-3 font-medium text-bg hover:opacity-85"
             >
               Accept all
             </button>

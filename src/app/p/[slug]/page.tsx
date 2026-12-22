@@ -77,7 +77,7 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
         ])}
       />
       <ProgramBand card={p}>
-        <nav className="mx-auto flex min-h-34 max-w-6xl flex-wrap items-start gap-x-3 px-5 pt-6 pb-14 text-sm font-medium text-white sm:min-h-40">
+        <nav className="mx-auto flex min-h-34 max-w-6xl flex-wrap items-start gap-x-3 px-5 pt-6 pb-14 text-sm max-sm:min-h-0 max-sm:gap-x-2 max-sm:pt-3.5 max-sm:pb-11 max-sm:text-[13px] font-medium text-white sm:min-h-40">
           <Link href="/" className="hover:underline">
             Home
           </Link>{" "}
@@ -93,35 +93,35 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
       </ProgramBand>
       <div className="mx-auto max-w-6xl px-5">
         <div className="flex items-start justify-between gap-5">
-          <div className="relative -mt-10 rounded-2xl bg-bg p-1">
+          <div className="relative -mt-10 rounded-2xl bg-bg p-1 max-sm:-mt-12 max-sm:[zoom:.68]">
             <Logo {...logo} size={88} />
           </div>
-          <div className="mt-5 max-w-[65%] text-right">
+          <div className="mt-5 max-sm:mt-2.5 max-w-[65%] text-right">
             <p
-              className={`font-mono font-semibold tracking-tighter ${p.amount.length > 24 ? "text-base sm:text-xl" : "text-xl sm:text-4xl"}`}
+              className={`font-mono font-semibold tracking-tighter ${p.amount.length > 24 ? "text-sm sm:text-xl" : "text-lg sm:text-4xl"}`}
             >
               {p.amount}
             </p>
             <span className="eyebrow">{p.equity === "None" ? "Non-dilutive funding" : "Funding"}</span>
           </div>
         </div>
-        <header className="mt-6 max-w-4xl pb-9">
+        <header className="mt-6 max-sm:mt-3 max-w-4xl pb-9 max-sm:pb-5">
           <a href={p.website} target="_blank" rel="noopener noreferrer" className="eyebrow hover:underline">
             {p.org === p.name ? hostOf(p.website) : p.org} ↗
           </a>
-          <h1 className="mt-3 font-display text-[clamp(2rem,4vw,3.7rem)] leading-[1.07] font-semibold tracking-[-.045em]">
+          <h1 className="mt-3 max-sm:mt-1 font-display text-[clamp(2rem,4vw,3.7rem)] max-sm:text-[26px] leading-[1.07] font-semibold tracking-[-.045em]">
             {p.name}
           </h1>
-          <p className="mt-4 mb-5 max-w-3xl text-lg leading-relaxed text-muted">{p.summary}</p>
+          <p className="mt-4 mb-5 max-w-3xl text-lg leading-relaxed max-sm:mt-2 max-sm:mb-3.5 max-sm:text-[15px] max-sm:leading-normal text-muted">{p.summary}</p>
           <ProgramTags card={p} full />
-          <div className="mt-6">
+          <div className="mt-6 max-sm:mt-4">
             <RailActions {...actions} compact />
           </div>
         </header>
       </div>
 
       <div className="border-y border-line">
-        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-6 md:grid-cols-5">
+        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-6 max-sm:gap-x-3 max-sm:gap-y-2.5 px-5 py-6 max-sm:py-3.5 md:grid-cols-5">
           <Stat label="Type">{TYPE_LABEL[p.type]}</Stat>
           <Stat label="Stage">{stageRange(p.stages)}</Stat>
           <Stat label="Who can apply">
@@ -134,20 +134,20 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
         </dl>
       </div>
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 lg:grid-cols-[1fr_340px] lg:gap-20 lg:py-16">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 max-sm:gap-7 max-sm:py-7 lg:grid-cols-[1fr_340px] lg:gap-20 lg:py-16">
         <div className="min-w-0 divide-y divide-line">
           {sections.map(({ id, label, title, items }, i) => (
-            <section key={id} id={id} className="scroll-mt-20 py-9 first:pt-0 last:pb-0">
-              <p className="mb-3 font-mono text-sm text-muted">
+            <section key={id} id={id} className="scroll-mt-20 py-9 max-sm:py-6 first:pt-0 last:pb-0">
+              <p className="mb-3 max-sm:mb-1 font-mono text-sm max-sm:text-xs text-muted">
                 0{i + 1} — {label}
               </p>
-              <h2 className="section-title mb-5">{title}</h2>
+              <h2 className="section-title mb-5 max-sm:mb-3">{title}</h2>
               {items.length > 0 && (
-                <ul className="space-y-3 text-base leading-relaxed text-muted sm:text-lg">
+                <ul className="space-y-3 max-sm:space-y-2 text-[15px] leading-relaxed max-sm:leading-normal text-muted sm:text-lg">
                   {items.map((item) => (
                     <li key={item} className="flex items-start gap-3">
                       {id === "benefits" ? (
-                        <svg className="mt-1 size-5 shrink-0 text-emerald-600" viewBox="0 0 20 20" aria-hidden>
+                        <svg className="mt-1 max-sm:mt-0.5 size-5 max-sm:size-4.5 shrink-0 text-emerald-600" viewBox="0 0 20 20" aria-hidden>
                           <circle cx="10" cy="10" r="10" fill="currentColor" />
                           <path
                             d="m5.5 10 3 3 6-6"
@@ -160,7 +160,7 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
                         </svg>
                       ) : id === "trade-offs" ? (
                         <svg
-                          className="mt-1 size-5 shrink-0 text-amber-700"
+                          className="mt-1 max-sm:mt-0.5 size-5 max-sm:size-4.5 shrink-0 text-amber-700"
                           viewBox="0 0 20 20"
                           fill="none"
                           stroke="currentColor"
@@ -179,9 +179,9 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
                 </ul>
               )}
               {id === "benefits" && offers.providers.length > 0 && (
-                <div className="mt-8">
-                  <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-xl font-semibold tracking-tight">Partner perks</h3>
+                <div className="mt-8 max-sm:mt-5">
+                  <div className="mb-4 max-sm:mb-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-display text-xl max-sm:text-lg font-semibold tracking-tight">Partner perks</h3>
                     <a
                       href={offers.url}
                       target="_blank"
@@ -236,11 +236,11 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
                 </a>
               )}
               {id === "benefits" && p.notability && !p.notability.startsWith("Found by crawler") && (
-                <p className="mt-5 leading-relaxed text-muted">{p.notability}</p>
+                <p className="mt-5 max-sm:mt-3 max-sm:text-[15px] leading-relaxed text-muted">{p.notability}</p>
               )}
               {id === "eligibility" && (
                 <>
-                  <p className="text-base leading-relaxed text-muted sm:text-lg">
+                  <p className="text-[15px] leading-relaxed text-muted sm:text-lg">
                     {p.eligibilityNote ||
                       `Stage: ${stageRange(p.stages)}. Open to: ${placesOf(p).map(placeName).join(", ")}.`}
                   </p>
@@ -292,7 +292,7 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
           ))}
         </div>
         <aside className="min-w-0 space-y-5 lg:sticky lg:top-22 lg:self-start">
-          <div className="rounded-2xl border border-line p-6">
+          <div className="rounded-2xl border border-line p-6 max-sm:hidden">
             <div className="mb-5 flex items-center gap-4">
               <Logo {...logo} size={44} />
               <div>
@@ -311,15 +311,15 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
               </a>
             ))}
           </nav>
-          <div className="rounded-2xl border border-line p-6">
-            <p className="mb-4 font-medium">Find your matches</p>
+          <div className="rounded-2xl border border-line p-6 max-sm:p-4">
+            <p className="mb-4 max-sm:mb-2.5 font-medium">Find your matches</p>
             <DomainSearch size="md" />
           </div>
         </aside>
       </div>
       {similar.length > 0 && (
-        <section className="mx-auto max-w-6xl px-5 pb-20">
-          <h2 className="section-title mb-6">Similar programs</h2>
+        <section className="mx-auto max-w-6xl px-5 pb-20 max-sm:pb-12">
+          <h2 className="section-title mb-6 max-sm:mb-3.5">Similar programs</h2>
           <div className="program-grid">
             {similar.map((o) => (
               <ProgramCard key={o.slug} card={toCard(o)} />
@@ -335,7 +335,7 @@ function Stat({ label, children }: { label: string; children: React.ReactNode })
   return (
     <div>
       <dt className="eyebrow">{label}</dt>
-      <dd className="mt-1 font-mono text-sm font-medium">{children}</dd>
+      <dd className="mt-1 max-sm:mt-0 font-mono text-sm max-sm:text-[13px] font-medium">{children}</dd>
     </div>
   );
 }

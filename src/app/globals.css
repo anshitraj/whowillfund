@@ -345,6 +345,52 @@ details[open] .faq-body {
   border-radius: 9px 9px 0 0;
   margin: -1px -1px 0;
 }
+/* Phones: smaller controls, and program cards short enough to compare a few at once. */
+@media (max-width: 639.98px) {
+  .action {
+    min-height: 42px;
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+  .section-title {
+    font-size: 1.3rem;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  .program-grid {
+    gap: 10px;
+  }
+  .program-card .program-band {
+    display: none;
+  }
+  .program-card .program-card-body {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    column-gap: 12px;
+    padding: 14px;
+  }
+  .program-card .program-card-body > :nth-child(n + 4) {
+    grid-column: 1 / -1;
+  }
+  .program-card .action,
+  .program-card:hover .action {
+    position: static;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    color: var(--color-subtle);
+    background: none;
+  }
+  .program-card .action > [aria-hidden] {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 16px;
+  }
+}
 @media (max-width: 640px) {
   .hero-title {
     font-size: clamp(1.45rem, 7.8vw, 3rem);
