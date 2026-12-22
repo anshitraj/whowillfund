@@ -20,7 +20,7 @@ export async function GET(req: Request) {
     const profile = await matchDomain(domain);
     return NextResponse.json(
       { profile },
-      { headers: { "cache-control": "public, s-maxage=3600, stale-while-revalidate=86400" } },
+      { headers: { "cache-control": profile.ranked ? "public, s-maxage=3600, stale-while-revalidate=86400" : "no-store" } },
     );
   } catch (err) {
     console.error("[api/analyze]", err);

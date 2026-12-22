@@ -2,6 +2,7 @@ import { generateText, Output } from "ai";
 import { cacheLife } from "next/cache";
 import { z } from "zod";
 import { getModel } from "@/lib/ai";
+import { getExa } from "@/lib/crawler/exa";
 import { REGIONS, SECTORS, STAGES, type Audience, type StartupProfile } from "@/lib/types";
 import { extractSignals, type SiteSignals } from "./extract";
 import { capStage, detectAudience, detectRegion, detectSectors, detectStage, stageCapForAge } from "./heuristics";
@@ -50,13 +51,28 @@ async function readCompanyPage(origin: string, path: string) {
   }
 }
 
+/** Reads a search engine's copy of a homepage that needs a browser or turns automated visitors away. */
+async function fetchSavedCopy(domain: string): Promise<SiteSignals | null> {
+  const exa = getExa();
+  if (!exa) return null;
+  const read = exa.read(`https://${domain}`).then(({ results }) => results[0]).catch(() => undefined);
+  const page = await Promise.race([read, new Promise<undefined>((done) => setTimeout(done, 9000))]);
+  const text = page?.text?.replace(/\s+/g, " ").trim() ?? "";
+  if (!page || text.length < 60 || CHALLENGE.test(page.title ?? "")) return null;
+  return { ...extractSignals(""), title: page.title ?? "", text };
+}
+
+const CHALLENGE = /^(just a moment|access denied|attention required|checking your browser|verify you are human|security check|captcha|client challenge)\b/i;
+
 async function fetchSite(domain: string): Promise<SiteSignals | null> {
+  let answered = false;
   for (const url of [`https://${domain}`, `https://www.${domain}`]) {
     try {
       const page = await safeFetchPage(url, { maxBytes: 1_600_000 });
+      answered = true;
       if (page.status !== 200 || !page.html) continue;
       const site = extractSignals(page.html);
-      if (/^(just a moment|access denied|attention required|checking your browser|verify you are human|security check|captcha)\b/i.test(site.title)) continue;
+      if (CHALLENGE.test(site.title)) continue;
       if (site.description || site.headings.length || site.text.trim().length >= 60) {
         site.companyContext = await companyContext(page.url, site);
         return site;
@@ -65,7 +81,7 @@ async function fetchSite(domain: string): Promise<SiteSignals | null> {
       // try next variant
     }
   }
-  return null;
+  return answered ? fetchSavedCopy(domain) : null;
 }
 
 function titleCaseFromDomain(domain: string) {
@@ -117,7 +133,6 @@ async function classifyWithAI(domain: string | null, s: SiteSignals, hints: Part
  */
 export async function analyzeDomain(domain: string): Promise<StartupProfile> {
   "use cache";
-  cacheLife("hours");
 
   const [signals, registeredAt] = await Promise.all([fetchSite(domain), getDomainRegisteredAt(domain)]);
   const ageDays = registeredAt
@@ -143,10 +158,13 @@ export async function analyzeDomain(domain: string): Promise<StartupProfile> {
     method: "heuristic",
   };
 
-  if (!signals) return heuristic;
-
-  const ai = await classifyWithAI(domain, signals, heuristic);
-  if (!ai) return heuristic;
+  const ai = signals && (await classifyWithAI(domain, signals, heuristic));
+  if (!ai) {
+    // Try again soon instead of keeping a failed read.
+    cacheLife("minutes");
+    return heuristic;
+  }
+  cacheLife("hours");
 
   const aiAudience: Audience[] = [];
   if (ai.isNonprofit) aiAudience.push("nonprofit");

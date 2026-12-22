@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { SEED_PROGRAMS } from "../src/data/programs";
 import { mergeProgram, programId, uniquePrograms } from "../src/lib/program-identity";
-import { matchPrograms, topPicks, fitsMandate } from "../src/lib/match";
+import { matchPrograms, splitMatches, topPicks, fitsMandate } from "../src/lib/match";
 import { programPhase } from "../src/lib/deadline";
 import { detectAudience, detectSectors } from "../src/lib/analyze/heuristics";
 import { extractSignals } from "../src/lib/analyze/extract";
@@ -150,4 +150,31 @@ test("incidental words, broad consumer tags and a company's own program are insu
   assert.equal(fitsMandate(games, ["edtech", "consumer"]), false);
   assert.equal(fitsMandate(games, ["gaming"]), true);
   assert.equal(matchPrograms(tally, [{ ...yc, website: "https://www.tallythis.xyz/fund" }]).length, 0);
+});
+
+test("Y Combinator is never buried or lost behind specialists", () => {
+  const cards = uniquePrograms(SEED_PROGRAMS);
+  for (const [stage, region] of [["pre-seed", "india"], ["seed", "us"], ["seed", "global"]] as const) {
+    const all = matchPrograms({ ...tally, stage, region }, cards, today);
+    assert.ok(all.findIndex((m) => m.card.slug === "y-combinator") <= 9, `${stage} ${region}`);
+  }
+  assert.ok(!matchPrograms({ ...tally, stage: "series-a" }, cards, today).some((m) => m.card.slug === "y-combinator"));
+});
+
+test("programs left out of a ranking stay available as looser fits", () => {
+  const cards = uniquePrograms(SEED_PROGRAMS);
+  const all = matchPrograms(tally, cards, today).map((m) => m.card.slug);
+  const { matches, useful } = splitMatches({ ...tally, ranked: ["y-combinator", "accel-atoms"] }, cards, today);
+  assert.deepEqual(matches.map((m) => m.card.slug), ["y-combinator", "accel-atoms"]);
+  assert.deepEqual([...matches, ...useful].map((m) => m.card.slug).sort(), [...all].sort());
+  const open = splitMatches({ ...tally, region: "global" }, cards, today);
+  assert.ok(open.matches.every((m) => !m.warnings.length));
+  assert.ok(open.useful.length > 0 && open.useful.every((m) => m.warnings.length));
+});
+
+test("a program that needs a move abroad is never a top pick", () => {
+  const abroad = { ...yc, slug: "abroad", eligibilityNote: "Requires setting up operations in Qatar." };
+  const all = matchPrograms(tally, [abroad, yc], today);
+  assert.deepEqual(all.find((m) => m.card.slug === "abroad")?.warnings, ["Requires moving or setting up locally"]);
+  assert.deepEqual(topPicks(all).map((m) => m.card.slug), ["y-combinator"]);
 });

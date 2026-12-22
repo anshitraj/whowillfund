@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { readJson } from "@/lib/read-json";
-import { matchPrograms, topPicks } from "@/lib/match";
+import { splitMatches, topPicks, type Match } from "@/lib/match";
 import { useAllCards } from "@/lib/use-all-cards";
 import { useToday } from "@/lib/use-today";
 import {
@@ -174,31 +174,36 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
   const [nonDilutive, setNonDilutive] = useState(false);
   const [perksOnly, setPerksOnly] = useState(false);
   const [limit, setLimit] = useState(PAGE);
+  const [usefulOpen, setUsefulOpen] = useState(false);
+  const [usefulLimit, setUsefulLimit] = useState(PAGE);
   function resetMoreFilters() {
     setLimit(PAGE);
+    setUsefulLimit(PAGE);
     setType("all");
     setSector(null);
   }
 
   const today = useToday();
   const todayKey = today?.toISOString().slice(0, 10) ?? "";
-  const eligible = useMemo(
+  const found = useMemo(
     () =>
-      profile.sectors.length ? matchPrograms(profile, cards, todayKey ? new Date(`${todayKey}T12:00:00Z`) : null) : [],
+      profile.sectors.length
+        ? splitMatches(profile, cards, todayKey ? new Date(`${todayKey}T12:00:00Z`) : null)
+        : { matches: [], useful: [] },
     [profile, cards, todayKey],
   );
-  const matches = useMemo(
-    () =>
-      eligible.filter(({ card }) => (!nonDilutive || card.equity === "None") && (!perksOnly || card.hasPartnerPerks)),
-    [eligible, nonDilutive, perksOnly],
-  );
+  const { matches, useful } = useMemo(() => {
+    const wanted = ({ card }: Match) => (!nonDilutive || card.equity === "None") && (!perksOnly || card.hasPartnerPerks);
+    return { matches: found.matches.filter(wanted), useful: found.useful.filter(wanted) };
+  }, [found, nonDilutive, perksOnly]);
+  const eligibleCount = found.matches.length + found.useful.length;
   const picks = useMemo(() => topPicks(matches), [matches]);
   const reported = useRef(false);
   useEffect(() => {
     if (reported.current || !todayKey) return;
     reported.current = true;
-    track("matches_viewed", { match_count: eligible.length, method: initial.method });
-  }, [todayKey, eligible.length, initial.method]);
+    track("matches_viewed", { match_count: found.matches.length, method: initial.method });
+  }, [todayKey, found.matches.length, initial.method]);
   const more = useMemo(() => matches.filter((m) => !picks.includes(m)), [matches, picks]);
 
   useEffect(() => {
@@ -304,7 +309,7 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
         </div>
       </section>
 
-      {eligible.length > 0 && (
+      {eligibleCount > 0 && (
         <div role="group" aria-label="Benefits" className="mt-3 max-sm:mt-1 flex flex-wrap items-center gap-x-6 text-sm">
           <label className="flex min-h-10 max-md:min-h-11 cursor-pointer items-center gap-2">
             <input
@@ -332,7 +337,7 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
           </label>
         </div>
       )}
-      {eligible.length > 0 && !matches.length ? (
+      {eligibleCount > 0 && !matches.length && !useful.length ? (
         <div className="my-16 text-center">
           <p className="text-muted">No matches with these benefits.</p>
           <button
@@ -349,8 +354,10 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
         <div className="mt-16 text-center">
           <p className="text-muted">
             {profile.sectors.length
-              ? "No matches yet. Check the stage, region and sectors in your profile."
-              : "Choose a sector above so we can find relevant programs."}
+              ? "No close matches yet. Check the stage, region and sectors in your profile."
+              : profile.domain && initial.method === "heuristic"
+                ? `We couldn’t read ${profile.domain}. Choose a sector above so we can find relevant programs.`
+                : "Choose a sector above so we can find relevant programs."}
           </p>
           <button
             onClick={() => setEditing(true)}
@@ -436,6 +443,38 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
             </section>
           )}
         </>
+      )}
+      {useful.length > 0 && (
+        <section className="mt-14 border-t border-line pt-8 max-sm:mt-9 max-sm:pt-6">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+            <div>
+              <h2 className="section-title">Might be useful</h2>
+              <p className="mt-2 text-muted max-sm:mt-1 max-sm:text-sm">
+                {useful.length} looser {useful.length === 1 ? "fit" : "fits"}. Check who can apply before you start.
+              </p>
+            </div>
+            <button type="button" className="action max-sm:w-full" aria-expanded={usefulOpen} aria-controls="might-be-useful"
+              onClick={() => setUsefulOpen(!usefulOpen)}>
+              {usefulOpen ? "Hide" : `Show ${useful.length === 1 ? "it" : `these ${useful.length}`}`}
+            </button>
+          </div>
+          <div id="might-be-useful" hidden={!usefulOpen}>
+            {usefulOpen && (
+              <div className="program-grid mt-6 max-sm:mt-4">
+                {useful.slice(0, usefulLimit).map((m) => (
+                  <ProgramCard key={m.card.slug} card={m.card} match={m} />
+                ))}
+              </div>
+            )}
+            {useful.length > usefulLimit && (
+              <div className="mt-10 text-center">
+                <button type="button" className="action" onClick={() => setUsefulLimit(usefulLimit + 24)}>
+                  Show more ↓
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
       )}
     </div>
   );

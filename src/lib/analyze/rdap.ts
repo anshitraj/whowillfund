@@ -13,7 +13,8 @@ export async function getDomainRegisteredAt(domain: string): Promise<string | nu
   const name = registrableDomain(domain);
   try {
     const res = await fetch(`https://rdap.org/domain/${encodeURIComponent(name)}`, {
-      headers: { accept: "application/rdap+json, application/json" },
+      // The service refuses requests that don't name their client.
+      headers: { accept: "application/rdap+json, application/json", "user-agent": "ProgramDirectoryBot/1.0" },
       redirect: "follow",
       signal: AbortSignal.timeout(4500),
     });

@@ -29,6 +29,13 @@ const RESTRICTIVE: Audience[] = [
   "open-source",
 ];
 
+/** Accelerators that take any sector from any country. Founders expect to see them whenever their stage fits. */
+export const OPEN_TO_ALL = ["y-combinator", "techstars", "500-global-accelerator", "antler"];
+/** General programs score below specialists, so they start no lower than this place. */
+const OPEN_TO_ALL_PLACE = 6;
+
+const MOVE = /\brelocat(?:e|ing)\b|\bsetting up operations in\b|\bmust incorporate a company in\b/i;
+
 // A sector tag may describe one use case of a program with a narrower mandate.
 export function fitsMandate(card: ProgramCard, sectors: StartupProfile["sectors"]) {
   if (card.sectors.length && !card.sectors.some((s) => sectors.includes(s))) return false;
@@ -79,6 +86,7 @@ export function matchPrograms(profile: StartupProfile, cards: ProgramCard[], now
       warnings.push("Requires an AI-native product");
     if (card.slug === "microsoft-foss-fund") warnings.push("Requires a Microsoft employee nomination");
     if (card.slug === "sovereign-tech-fund") warnings.push("For open digital infrastructure maintenance");
+    if (MOVE.test([card.eligibilityNote, ...(card.requirements ?? [])].join(" "))) warnings.push("Requires moving or setting up locally");
     let score = 40;
 
     // Sector — sector-specific programs must overlap.
@@ -146,12 +154,33 @@ export function matchPrograms(profile: StartupProfile, cards: ProgramCard[], now
   if (rank) out.sort((a, b) => rank.get(programId(a.card.slug))! - rank.get(programId(b.card.slug))!);
   else out.sort((a, b) => b.score - a.score || a.card.name.localeCompare(b.card.name));
   const seen = new Set<string>();
-  return out.filter(({ card }) => {
+  const unique = out.filter(({ card }) => {
     const key = programId(card.slug);
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
   });
+  const late = unique
+    .slice(OPEN_TO_ALL_PLACE)
+    .filter((m) => OPEN_TO_ALL.includes(programId(m.card.slug)) && !m.warnings.length)
+    .sort((a, b) => OPEN_TO_ALL.indexOf(programId(a.card.slug)) - OPEN_TO_ALL.indexOf(programId(b.card.slug)));
+  const rest = unique.filter((m) => !late.includes(m));
+  return [...rest.slice(0, OPEN_TO_ALL_PLACE), ...late, ...rest.slice(OPEN_TO_ALL_PLACE)];
+}
+
+/**
+ * Splits everything the startup may apply to into matches and looser fits: programs left out of its
+ * ranking or, when it has none, programs with a warning.
+ */
+export function splitMatches(profile: StartupProfile, cards: ProgramCard[], now: Date | null = null) {
+  const all = matchPrograms({ ...profile, ranked: undefined }, cards, now);
+  if (!profile.ranked) {
+    const clear = all.filter((m) => !m.warnings.length);
+    return clear.length ? { matches: clear, useful: all.filter((m) => m.warnings.length) } : { matches: all, useful: [] };
+  }
+  const matches = matchPrograms(profile, cards, now);
+  const shown = new Set(matches.map((m) => programId(m.card.slug)));
+  return { matches, useful: all.filter((m) => !shown.has(programId(m.card.slug))) };
 }
 
 export function topPicks(matches: Match[], n = 3): Match[] {
