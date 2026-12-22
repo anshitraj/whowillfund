@@ -5,6 +5,7 @@ import { Faq, FAQS } from "@/components/faq";
 import { ProgramCard } from "@/components/program-card";
 import { FundingHeadline } from "@/components/funding-headline";
 import { HowItWorks } from "@/components/how-it-works";
+import { DEMO_PROGRAMS } from "@/components/how-it-works/demo-programs";
 import { JsonLd } from "@/components/json-ld";
 import { absoluteUrl } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -32,6 +33,13 @@ export default async function Home() {
     if (!card) return [];
     const { name, amount, website } = card;
     return [{ slug, name, amount, website }];
+  });
+
+  const demoPrograms = DEMO_PROGRAMS.flatMap((slug) => {
+    const card = cards.find((c) => c.slug === slug);
+    if (!card) return [];
+    const { name, amount, website, deadline, opensAt, cadence, status } = card;
+    return [{ slug, name, amount, website, deadline, opensAt, cadence, status }];
   });
 
   return (
@@ -102,7 +110,7 @@ export default async function Home() {
           ))}
         </div>
       </section>
-      <HowItWorks />
+      <HowItWorks programs={demoPrograms} />
       <section id="faq" className="scroll-mt-16 border-t border-line">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-[1fr_2fr] md:py-22">
           <h2 className="section-title">Common questions</h2>
