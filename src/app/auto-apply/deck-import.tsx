@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import type { Company } from "@/lib/auto-apply";
+import { readJson } from "@/lib/read-json";
 import { track } from "@/lib/analytics";
 
 export function DeckImport({ onImport, busy, setBusy }: {
@@ -22,7 +23,7 @@ export function DeckImport({ onImport, busy, setBusy }: {
       const res = await fetch("/api/auto-apply/deck", {
         method: "POST", body: file, headers: { "Content-Type": "application/pdf" },
       });
-      const data = await res.json();
+      const data = await readJson(res);
       if (!res.ok || !data.patch) throw new Error(data.error || "Couldn’t read this deck.");
       onImport(data.patch);
       track("deck_imported", {});

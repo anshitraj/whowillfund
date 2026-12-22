@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
+import { readJson } from "@/lib/read-json";
 import { matchPrograms, topPicks } from "@/lib/match";
 import { useAllCards } from "@/lib/use-all-cards";
 import { useToday } from "@/lib/use-today";
@@ -73,7 +74,7 @@ function fetchProfile(domain: string) {
   if (existing) return existing;
   const lookup = fetch(`/api/analyze?domain=${encodeURIComponent(domain)}`)
     .then(async (r) => {
-      const data = await r.json();
+      const data = await readJson(r);
       if (!r.ok) throw new Error(data.error ?? "Something went wrong.");
       return data.profile as StartupProfile;
     })

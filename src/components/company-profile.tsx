@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import type { Company } from "@/lib/auto-apply";
+import { readJson } from "@/lib/read-json";
 import { normalizeDomain } from "@/lib/analyze/domain";
 import { DeckImport } from "@/app/auto-apply/deck-import";
 import { STAGES, STAGE_LABEL, REGIONS, REGION_LABEL, SECTORS, SECTOR_LABEL } from "@/lib/types";
@@ -108,7 +109,7 @@ function ProfileDialog({ initial, account, onSaved, fallback, close }: Props & {
       const response = await fetch("/api/company", {
         method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(company),
       });
-      const data = await response.json();
+      const data = await readJson(response);
       if (!response.ok) throw new Error(data.error);
       onSaved?.(data.company);
       close();

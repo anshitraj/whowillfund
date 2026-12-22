@@ -7,6 +7,7 @@ import { Logo, TypeBadge } from "@/components/program-card";
 import { CompanyProfile } from "@/components/company-profile";
 import { PitchContact } from "@/components/pitch-contact";
 import type { Company, Draft } from "@/lib/auto-apply";
+import { readJson } from "@/lib/read-json";
 import { PACKS } from "@/lib/credit-packs";
 import type { ApplicationAccess } from "@/lib/application-access";
 import { DraftView } from "./draft-view";
@@ -59,7 +60,7 @@ export function Workspace({
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ slug: program.slug, company, spendCredit }),
       });
-      const data = await res.json();
+      const data = await readJson(res);
       if (!res.ok) throw new Error(data.error ?? "Something went wrong.");
       track("draft_saved", event);
       setResult({ draft: data.draft, status: data.status, profile: company });
