@@ -83,13 +83,13 @@ export function DomainSearch({
 
   return (
     <div className="w-full">
-      <div className="flex flex-col gap-3 sm:gap-[15px]">
+      <div className="flex flex-col gap-3 max-sm:gap-2.5 sm:gap-[15px]">
         <form
           onSubmit={(e) => {
             e.preventDefault();
             go();
           }}
-          className={`flex min-w-0 items-center rounded-xl border border-line-strong bg-bg p-1 transition-colors focus-within:border-fg ${big ? "h-14 pl-4" : "h-12 pl-3"}`}
+          className={`flex min-w-0 items-center rounded-xl border border-line-strong bg-bg p-1 transition-colors focus-within:border-fg ${big ? "h-14 pl-4 max-sm:h-12 max-sm:pl-3.5" : "h-12 pl-3"}`}
         >
           <svg
             viewBox="0 0 24 24"
@@ -146,15 +146,15 @@ export function DomainSearch({
           </button>
         </form>
         {big && (
-          <div className="grid gap-3 sm:grid-cols-[1.21fr_1fr] sm:gap-[15px]">
+          <div className="grid gap-3 max-sm:gap-2.5 min-[370px]:max-sm:grid-cols-2 sm:grid-cols-[1.21fr_1fr] sm:gap-[15px]">
             <button
               type="button"
               onClick={copy}
-              className="inline-flex h-13 items-center justify-center gap-2.5 rounded-[10px] bg-[#0e1011] text-base font-medium text-white transition-colors hover:bg-[#292c2e] sm:h-[55px] sm:text-lg"
+              className="inline-flex h-13 items-center justify-center gap-2.5 rounded-[10px] bg-[#0e1011] text-base max-sm:h-11 max-sm:gap-2 max-sm:text-sm font-medium text-white transition-colors hover:bg-[#292c2e] sm:h-[55px] sm:text-lg"
             >
               <svg
                 viewBox="0 0 20 20"
-                className="size-[19px]"
+                className="size-[19px] max-sm:size-4"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.6"
@@ -173,7 +173,7 @@ export function DomainSearch({
             </button>
             <Link
               href="/programs"
-              className="inline-flex h-13 items-center justify-center rounded-[10px] border border-[#cfd6df] bg-white text-base font-medium text-[#0e1011] transition-colors hover:border-fg sm:h-[55px] sm:text-lg"
+              className="inline-flex h-13 items-center justify-center rounded-[10px] border border-[#cfd6df] bg-white text-base max-sm:h-11 max-sm:text-sm font-medium text-[#0e1011] transition-colors hover:border-fg sm:h-[55px] sm:text-lg"
             >
               See all {programCount} programs
             </Link>
@@ -207,8 +207,8 @@ export function DomainSearch({
         </label>
       )}
       {big && (
-        <div className="mt-5 text-center text-sm leading-relaxed text-muted">
-          <p className="mx-auto max-w-[470px] text-[15px] leading-[1.56] sm:text-base sm:leading-[1.56]">
+        <div className="mt-5 max-sm:mt-4 text-center text-sm leading-relaxed text-muted">
+          <p className="mx-auto max-w-[470px] text-[13px] leading-[1.5] sm:text-base sm:leading-[1.56]">
             Paste the prompt into Cursor, Claude Code or Codex. It finds programs you qualify for and drafts your
             application. You approve before anything is sent.
           </p>
@@ -216,7 +216,7 @@ export function DomainSearch({
           <button
             type="button"
             disabled={busy}
-            className="mt-3 py-1 font-medium text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
+            className="mt-3 max-sm:mt-1.5 py-1 font-medium text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
             onClick={() => {
               setIdea(!idea);
               reset();

@@ -4,8 +4,10 @@ import { withPitchRoute } from "@/data/venture-intake";
 import { COUNTRIES, placesOf, programsIn, reach } from "./countries";
 import { hasPartnerPerks } from "./program-details";
 import { getSql } from "@/lib/db";
+import { programPhase } from "./deadline";
 import { mergeProgram, programId, uniquePrograms } from "./program-identity";
-import type { Program, ProgramCard } from "@/lib/types";
+import { inScope, type Scope } from "./scope";
+import { PROGRAM_TYPES, type Program, type ProgramCard, type ProgramType } from "@/lib/types";
 
 export const PROGRAMS_TAG = "programs";
 
@@ -90,6 +92,23 @@ export async function getProgramCards(): Promise<ProgramCard[]> {
   cacheLife("hours");
   cacheTag(PROGRAMS_TAG);
   return (await getAllPrograms()).map(toCard);
+}
+
+/** The first page of a list and its totals. The browser fetches the rest, so pages stay small. */
+export async function getListPreview(scope: Scope) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(PROGRAMS_TAG);
+  const cards = inScope(await getProgramCards(), scope);
+  const now = new Date();
+  const ended = (c: ProgramCard) => Number(programPhase(c, now).phase === "ended");
+  return {
+    first: [...cards].sort((a, b) => ended(a) - ended(b)).slice(0, 24),
+    total: cards.length,
+    counts: Object.fromEntries(
+      PROGRAM_TYPES.map((type) => [type, cards.filter((c) => c.type === type).length]),
+    ) as Record<ProgramType, number>,
+  };
 }
 
 /** Countries with a program of their own or their region's. Those with the most of their own come first. */

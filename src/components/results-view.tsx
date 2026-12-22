@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { matchPrograms, topPicks } from "@/lib/match";
+import { useAllCards } from "@/lib/use-all-cards";
 import { useToday } from "@/lib/use-today";
 import {
   PROGRAM_TYPES,
@@ -60,6 +61,8 @@ function profileFromParams(sp: URLSearchParams): StartupProfile | null {
   };
 }
 
+const PAGE = 12;
+
 type State = { kind: "loading" } | { kind: "error"; message: string } | { kind: "ready"; profile: StartupProfile };
 
 // Share only requests currently in flight, including React's development remount.
@@ -79,7 +82,9 @@ function fetchProfile(domain: string) {
   return lookup;
 }
 
-export function ResultsView({ cards }: { cards: Card[] }) {
+export function ResultsView({ total }: { total: number }) {
+  // Loads alongside the profile, which takes longer.
+  const { cards, failed, retry } = useAllCards();
   const sp = useSearchParams();
   const domain = sp.get("d");
   const idea = sp.get("idea");
@@ -132,7 +137,6 @@ export function ResultsView({ cards }: { cards: Card[] }) {
         ? fetched.state
         : { kind: "loading" };
 
-  if (state.kind === "loading") return <MatchLoader domain={domain} total={cards.length} />;
   if (state.kind === "error")
     return (
       <div className="mx-auto max-w-2xl px-5 py-24 text-center">
@@ -147,6 +151,17 @@ export function ResultsView({ cards }: { cards: Card[] }) {
       </div>
     );
 
+  if (failed)
+    return (
+      <div className="mx-auto max-w-2xl px-5 py-24 text-center" role="alert">
+        <p className="text-muted">Couldn’t load the programs. Check your connection.</p>
+        <button className="action mt-6" onClick={retry}>
+          Try again
+        </button>
+      </div>
+    );
+  if (state.kind === "loading" || !cards) return <MatchLoader domain={domain} total={total} />;
+
   return <Matches key={idea || state.profile.domain || sp.toString()} initial={state.profile} cards={cards} />;
 }
 
@@ -157,7 +172,9 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
   const [sector, setSector] = useState<Sector | null>(null);
   const [nonDilutive, setNonDilutive] = useState(false);
   const [perksOnly, setPerksOnly] = useState(false);
+  const [limit, setLimit] = useState(PAGE);
   function resetMoreFilters() {
+    setLimit(PAGE);
     setType("all");
     setSector(null);
   }
@@ -209,7 +226,7 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-10 pb-20">
+    <div className="mx-auto max-w-6xl px-5 pt-10 pb-20 max-sm:pt-5 max-sm:pb-12">
       {/* Profile summary */}
       <section className="animate-fade-up border-b border-line pb-5">
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -233,7 +250,7 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
             )}
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 max-sm:pr-24">
-                <h1 className="font-display text-2xl font-semibold tracking-tight wrap-anywhere sm:text-3xl">
+                <h1 className="font-display text-2xl max-sm:text-xl font-semibold tracking-tight wrap-anywhere sm:text-3xl">
                   {profile.name}
                 </h1>
                 {profile.domain && (
@@ -247,7 +264,7 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
                   </a>
                 )}
               </div>
-              {profile.oneLiner && <p className="mt-1 max-w-2xl text-[15px] text-muted">{profile.oneLiner}</p>}
+              {profile.oneLiner && <p className="mt-1 max-w-2xl text-[15px] text-muted max-sm:text-sm">{profile.oneLiner}</p>}
               <div className="mt-3 flex flex-wrap gap-1.5">
                 <Pill strong>{STAGE_LABEL[profile.stage]}{profile.method === "manual" ? "" : " (estimated)"}</Pill>
                 {profile.sectors.map((s) => (
@@ -287,7 +304,7 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
       </section>
 
       {eligible.length > 0 && (
-        <div role="group" aria-label="Benefits" className="mt-3 flex flex-wrap items-center gap-x-6 text-sm">
+        <div role="group" aria-label="Benefits" className="mt-3 max-sm:mt-1 flex flex-wrap items-center gap-x-6 text-sm">
           <label className="flex min-h-10 cursor-pointer items-center gap-2">
             <input
               type="checkbox"
@@ -346,12 +363,12 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
           {picks.length > 0 && (
             <section className="mt-6">
               <h2 className="section-title">{profile.compareOnly ? "Sector matches" : "Best matches"}</h2>
-              <p className="mt-2 text-muted">
+              <p className="mt-2 text-muted max-sm:mt-1 max-sm:text-sm">
                 {profile.compareOnly
                   ? "These programs back startups in similar sectors. Public companies may not qualify."
                   : `${matches.length} potential ${matches.length === 1 ? "match" : "matches"} across ${cards.length} programs.`}
               </p>
-              <div className="program-grid mt-6">
+              <div className="program-grid mt-6 max-sm:mt-4">
                 {picks.map((m) => (
                   <ProgramCard card={m.card} match={m} key={m.card.slug} />
                 ))}
@@ -359,16 +376,19 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
             </section>
           )}
           {more.length > 0 && (
-            <section className="mt-14">
+            <section className="mt-14 max-sm:mt-9">
               <h2 className="section-title">{!picks.length ? "All matches" : "More matches"}</h2>
-              <div className="sticky top-16 z-20 -mx-5 mt-4 border-b border-line bg-bg/85 px-5 py-3 backdrop-blur-xl">
+              <div className="sticky top-16 max-sm:top-14 z-20 -mx-5 mt-4 border-b border-line bg-bg/85 px-5 py-3 max-sm:py-2 backdrop-blur-xl">
                 <div className="scrollbar-none flex gap-1 overflow-x-auto">
                   {(["all", ...PROGRAM_TYPES] as const).map((t) => (
                     <button
                       key={t}
                       type="button"
                       aria-pressed={type === t}
-                      onClick={() => setType(t)}
+                      onClick={() => {
+                        setLimit(PAGE);
+                        setType(t);
+                      }}
                       className={`shrink-0 rounded-md px-3.5 py-1.5 text-sm transition-colors ${
                         type === t ? "bg-fg font-medium text-bg" : "text-muted hover:bg-surface-3 hover:text-fg"
                       }`}
@@ -384,9 +404,12 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
                       <button
                         key={s}
                         type="button"
-                        onClick={() => setSector(sector === s ? null : s)}
+                        onClick={() => {
+                          setLimit(PAGE);
+                          setSector(sector === s ? null : s);
+                        }}
                         aria-pressed={sector === s}
-                        className={`shrink-0 rounded-md border px-3 py-2 text-xs transition-colors ${
+                        className={`shrink-0 rounded-md border px-3 py-2 max-sm:px-2.5 max-sm:py-1.5 text-xs transition-colors ${
                           sector === s ? "border-fg text-fg" : "border-line text-subtle hover:text-muted"
                         }`}
                       >
@@ -396,11 +419,18 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
                   </div>
                 )}
               </div>
-              <div className="mt-6 program-grid">
-                {filtered.map((m) => (
+              <div className="mt-6 max-sm:mt-4 program-grid">
+                {filtered.slice(0, limit).map((m) => (
                   <ProgramCard key={m.card.slug} card={m.card} match={m} />
                 ))}
               </div>
+              {filtered.length > limit && (
+                <div className="mt-10 text-center">
+                  <button className="action" onClick={() => setLimit(limit + 24)}>
+                    Show more matches ↓
+                  </button>
+                </div>
+              )}
               {filtered.length === 0 && <p className="py-16 text-center text-muted">Nothing for this filter.</p>}
             </section>
           )}

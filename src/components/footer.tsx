@@ -40,8 +40,8 @@ const COLS = [
 export function Footer() {
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div className="col-span-2 space-y-3 md:col-span-1">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 max-sm:grid-cols-[auto_auto_auto] gap-8 px-5 py-14 max-sm:gap-x-6 max-sm:gap-y-7 max-sm:py-8 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="col-span-2 max-sm:col-span-3 space-y-3 md:col-span-1">
           <Wordmark />
           <p className="max-w-xs text-sm leading-relaxed text-muted">
             Startup funding by sector, stage and location.
@@ -49,11 +49,11 @@ export function Footer() {
         </div>
         {COLS.map((c) => (
           <div key={c.title}>
-            <h3 className="mb-3 text-sm font-medium text-fg">{c.title}</h3>
-            <ul className="space-y-2">
+            <h3 className="mb-3 text-sm font-medium max-sm:mb-1.5 text-fg">{c.title}</h3>
+            <ul className="space-y-2 max-sm:space-y-0">
               {c.links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-sm text-muted transition-colors hover:text-fg">
+                  <Link href={l.href} className="text-sm text-muted transition-colors hover:text-fg max-sm:inline-block max-sm:py-1 max-sm:text-[13px]">
                     {l.label}
                   </Link>
                 </li>
@@ -62,7 +62,7 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 border-t border-line px-5 py-6 text-xs text-subtle sm:flex-row sm:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-2 border-t border-line px-5 py-6 text-xs max-sm:py-4 text-subtle sm:flex-row sm:justify-between">
         <span>
           © {SITE.name}. Program details change — always confirm on the official site before applying.
         </span>
@@ -75,10 +75,22 @@ export function Footer() {
           <CookieSettingsLink className="transition-colors hover:text-fg" />
         </span>
       </div>
-      <div className="mx-auto flex max-w-6xl justify-center px-5 pb-8">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-1 px-5 pb-8 max-sm:gap-x-5 max-sm:pb-4">
+        <a
+          href={`mailto:${SITE.supportEmail}`}
+          className="inline-flex items-center gap-2 py-2 text-sm text-muted max-sm:text-[13px] transition-colors hover:text-fg"
+        >
+          <svg
+            viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8"
+            strokeLinecap="round" strokeLinejoin="round" aria-hidden
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" />
+          </svg>
+          <span><span className="sr-only">Email support: </span>{SITE.supportEmail}</span>
+        </a>
         <a
           href={AUTHOR.github} target="_blank" rel="noopener"
-          className="inline-flex items-center gap-2 py-2 text-sm text-muted transition-colors hover:text-fg"
+          className="inline-flex items-center gap-2 py-2 text-sm text-muted max-sm:text-[13px] transition-colors hover:text-fg"
         >
           <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden><path d={GITHUB_PATH} /></svg>
           <span>Built by {AUTHOR.name}<span className="sr-only"> on GitHub</span></span>

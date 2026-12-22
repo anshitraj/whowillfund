@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/json-ld";
 import { ProgramCardSkeleton } from "@/components/program-card";
 import { SEED_PROGRAMS } from "@/data/programs";
 import { COUNTRIES, countryFromSlug, countrySlug, inSentence, programsIn } from "@/lib/countries";
-import { getCountryStats, getProgramCards } from "@/lib/programs";
+import { getCountryStats, getListPreview, getProgramCards } from "@/lib/programs";
 import { breadcrumbs, itemList } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/countries/[countr
 
 export default function CountryPage({ params }: PageProps<"/countries/[country]">) {
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-12 pb-24">
+    <div className="mx-auto max-w-6xl px-5 pt-7 pb-14 sm:pt-12 sm:pb-24">
       <Suspense
         fallback={
           <div className="program-grid">
@@ -48,7 +48,11 @@ export default function CountryPage({ params }: PageProps<"/countries/[country]"
 async function Country({ params }: { params: Promise<{ country: string }> }) {
   const code = countryFromSlug((await params).country);
   if (!code) notFound();
-  const [all, { worldwide }] = await Promise.all([getProgramCards(), getCountryStats()]);
+  const [all, { worldwide }, list] = await Promise.all([
+    getProgramCards(),
+    getCountryStats(),
+    getListPreview({ country: code }),
+  ]);
   const cards = programsIn(all, code);
   if (!cards.length) notFound();
   return (
@@ -62,18 +66,18 @@ async function Country({ params }: { params: Promise<{ country: string }> }) {
       <Link href="/countries" className="text-sm text-muted hover:text-fg">
         ← All countries
       </Link>
-      <h1 className="mt-4 flex items-center gap-4 font-display text-[34px] font-medium tracking-tight sm:text-[42px]">
+      <h1 className="mt-4 flex items-center gap-4 max-sm:gap-3 font-display text-[26px] leading-tight sm:leading-normal font-medium tracking-tight sm:text-[42px]">
         <Flag code={code} width={48} /> Startup funding in {inSentence(code)}
       </h1>
-      <p className="mt-2 max-w-2xl text-muted">
+      <p className="mt-2 max-w-2xl text-muted max-sm:text-[15px]">
         {cards.length} {cards.length === 1 ? "program" : "programs"} for founders here, plus{" "}
         <Link href={`/programs?country=${code}`} className="underline underline-offset-4 hover:text-fg">
           {worldwide} open worldwide
         </Link>
         .
       </p>
-      <div className="mt-6">
-        <Browse cards={cards} scoped />
+      <div className="mt-6 max-sm:mt-4">
+        <Browse {...list} scope={{ country: code }} />
       </div>
     </>
   );

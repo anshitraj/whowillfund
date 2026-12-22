@@ -6,7 +6,7 @@ import { Browse } from "@/app/programs/browse";
 import { JsonLd } from "@/components/json-ld";
 import { ProgramCardSkeleton } from "@/components/program-card";
 import { SEED_PROGRAMS } from "@/data/programs";
-import { getProgramCards } from "@/lib/programs";
+import { getListPreview, getProgramCards } from "@/lib/programs";
 import { breadcrumbs, itemList } from "@/lib/seo";
 import { liveTopics, MIN_PROGRAMS, topicBySlug } from "@/lib/topics";
 import { TYPE_PLURAL, type ProgramCard, type ProgramType } from "@/lib/types";
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: PageProps<"/funding/[topic]">
 
 export default function TopicPage({ params }: PageProps<"/funding/[topic]">) {
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-12 pb-24">
+    <div className="mx-auto max-w-6xl px-5 pt-7 pb-14 sm:pt-12 sm:pb-24">
       <Suspense fallback={<div className="program-grid"><ProgramCardSkeleton /></div>}>
         <TopicContent params={params} />
       </Suspense>
@@ -62,6 +62,7 @@ async function TopicContent({ params }: { params: Promise<{ topic: string }> }) 
   const data = await load((await params).topic);
   if (!data) notFound();
   const { topic, cards, related } = data;
+  const list = await getListPreview({ topic: topic.slug });
   return (
     <>
       <JsonLd
@@ -71,12 +72,12 @@ async function TopicContent({ params }: { params: Promise<{ topic: string }> }) 
         ]}
       />
       <Link href="/funding" className="text-sm text-muted hover:text-fg">← All topics</Link>
-      <h1 className="mt-4 font-display text-[34px] font-medium tracking-tight sm:text-[42px]">{topic.title}</h1>
-      <p className="mt-2 max-w-3xl leading-relaxed text-muted">{answer(topic.title, cards)}</p>
-      <div className="mt-6">
-        <Browse cards={cards} />
+      <h1 className="mt-4 font-display text-[26px] leading-tight sm:leading-normal font-medium tracking-tight sm:text-[42px]">{topic.title}</h1>
+      <p className="mt-2 max-w-3xl leading-relaxed text-muted max-sm:text-sm">{answer(topic.title, cards)}</p>
+      <div className="mt-6 max-sm:mt-4">
+        <Browse {...list} scope={{ topic: topic.slug }} />
       </div>
-      <h2 className="section-title mt-16 mb-5">Related topics</h2>
+      <h2 className="section-title mt-16 mb-5 max-sm:mt-10 max-sm:mb-3">Related topics</h2>
       <ul className="flex flex-wrap gap-2">
         {related.map((t) => (
           <li key={t.slug}>
