@@ -73,9 +73,9 @@ export default async function Home() {
           },
         ]}
       />
-      <section className="mx-auto max-w-6xl px-5 pt-9 pb-9 text-center sm:pt-22 sm:pb-23 lg:pt-26">
+      <section className="mx-auto max-w-6xl px-5 pt-11 pb-10 text-center sm:pt-22 sm:pb-23 lg:pt-26">
         <FundingHeadline programs={highlights} />
-        <p className="mx-auto mt-4 max-w-[660px] text-[15px] leading-[1.45] tracking-[-.02em] text-balance text-muted sm:mt-9 sm:text-[21px]">
+        <p className="mx-auto mt-5 max-w-[660px] text-base leading-[1.45] tracking-[-.02em] text-balance text-muted sm:mt-9 sm:text-[21px]">
           Find grants, fellowships, accelerators and VC funds that fit your startup. Search {stats.total} programs for
           free, no sign-up needed.
         </p>
@@ -85,7 +85,7 @@ export default async function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pb-20 max-sm:pb-10">
-        <h2 className="section-title mb-6 max-sm:mb-3.5">Featured programs</h2>
+        <h2 className="section-title mb-6 max-sm:mb-4">Featured programs</h2>
         <div className="program-grid">
           {featured.map((card) => (
             <ProgramCard card={card} key={card.slug} />
@@ -103,7 +103,7 @@ export default async function Home() {
             <Link
               key={type}
               href={`/funding/${TYPE_TOPIC[type]}`}
-              className="flex flex-wrap items-center justify-between gap-1 bg-bg px-3.5 py-2.5 text-sm hover:bg-surface-2 sm:px-6 sm:py-4 sm:text-base"
+              className="flex flex-wrap items-center justify-between gap-1 bg-bg px-3 py-3 text-sm hover:bg-surface-2 max-[370px]:flex-col max-[370px]:items-start sm:px-6 sm:py-4 sm:text-base"
             >
               {label} <span className="font-mono text-sm text-muted">{n} ↗</span>
             </Link>

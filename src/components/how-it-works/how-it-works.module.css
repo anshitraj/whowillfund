@@ -14,15 +14,6 @@
   }
 }
 
-@media (max-width: 639.98px) {
-  .step {
-    gap: 12px;
-  }
-  .stage {
-    zoom: 0.8;
-  }
-}
-
 /* Stage */
 .stage {
   position: relative;
@@ -626,5 +617,71 @@
   }
   .fact:nth-child(2) {
     font-size: 14px;
+  }
+}
+
+@media (max-width: 679.98px) {
+  .step {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .stage {
+    --edge: clamp(12px, 4vw, 24px);
+    container-type: inline-size;
+    height: 284px;
+  }
+  .panel, .search, .site, .sheet {
+    inset-inline: var(--edge);
+  }
+  .panel { top: var(--edge); }
+  .siteNav, .fact, .siteFoot { padding-inline: 12px; }
+  .track { margin-top: 10px; }
+  .domain[data-status="idle"] .search { transform: translateY(95px); }
+  .answer p > span { filter: none; }
+  @container (width < 360px) {
+    .fields { padding: 10px 9px 0; gap: 5px; }
+    .fields > div:not(.menu) { padding: 7px 6px; font-size: 11px; }
+    .fields > div > svg { right: 4px; }
+    .fields b, .fact { font-size: 12px; }
+    .menu { left: calc(100% / 3 + 2px); }
+    .sheet { padding-inline: 10px; }
+    .terms { gap: 14px; }
+    .terms dd { font-size: 12px; }
+    .match, .row { padding-inline: 9px; gap: 6px; font-size: 12px; }
+    .match > span:last-child, .row > span:last-child { font-size: 11px; }
+    .siteNav, .fact, .siteFoot { padding-inline: 9px; }
+    .fact:nth-child(2) { font-size: 14px; }
+    .fact > b { padding-inline: 6px; }
+    .search { padding-left: 10px; }
+    .input { padding-inline: 7px; font-size: 14px; }
+    .draftButton, .applyButton { font-size: 12px; }
+  }
+  @container (width < 305px) {
+    .fact, .fact > b { font-size: 11px; }
+    .fact:nth-child(2) { font-size: 13px; }
+    .fields b { font-size: 11px; }
+    .answer { font-size: 12px; }
+  }
+}
+
+/* Use a tap marker instead of a desktop cursor in the mobile demos. */
+@media (max-width: 767.98px) {
+  .pointer svg { display: none; }
+  .pointer > div::before {
+    content: "";
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin: -11px;
+    border: 2px solid white;
+    background: #15151480;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px #15151430;
+    transition: transform .16s var(--out);
+  }
+  .pointer[data-pressed] > div::before {
+    transform: scale(.74);
+    background: var(--color-accent);
   }
 }

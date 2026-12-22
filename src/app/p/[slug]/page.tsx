@@ -77,7 +77,7 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
         ])}
       />
       <ProgramBand card={p}>
-        <nav className="mx-auto flex min-h-34 max-w-6xl flex-wrap items-start gap-x-3 px-5 pt-6 pb-14 text-sm max-sm:min-h-0 max-sm:gap-x-2 max-sm:pt-3.5 max-sm:pb-11 max-sm:text-[13px] font-medium text-white sm:min-h-40">
+        <nav className="mx-auto flex min-h-34 max-w-6xl flex-wrap items-start gap-x-3 px-5 pt-6 pb-14 text-sm max-sm:min-h-0 max-sm:gap-x-2 max-sm:pt-4 max-sm:pb-14 max-sm:text-[13px] font-medium text-white sm:min-h-40">
           <Link href="/" className="hover:underline">
             Home
           </Link>{" "}
@@ -93,7 +93,7 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
       </ProgramBand>
       <div className="mx-auto max-w-6xl px-5">
         <div className="flex items-start justify-between gap-5">
-          <div className="relative -mt-10 rounded-2xl bg-bg p-1 max-sm:-mt-12 max-sm:[zoom:.68]">
+          <div className="relative -mt-10 rounded-2xl bg-bg p-1 max-sm:-mt-8 max-sm:[&>span]:size-[60px]! max-sm:[&_svg]:size-full max-sm:[&_img]:h-auto">
             <Logo {...logo} size={88} />
           </div>
           <div className="mt-5 max-sm:mt-2.5 max-w-[65%] text-right">
@@ -121,7 +121,7 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
       </div>
 
       <div className="border-y border-line">
-        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-6 max-sm:gap-x-3 max-sm:gap-y-2.5 px-5 py-6 max-sm:py-3.5 md:grid-cols-5">
+        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-6 max-sm:gap-x-3 max-sm:gap-y-4 px-5 py-6 max-sm:py-5 max-md:[&>div:last-child]:col-span-2 md:grid-cols-5">
           <Stat label="Type">{TYPE_LABEL[p.type]}</Stat>
           <Stat label="Stage">{stageRange(p.stages)}</Stat>
           <Stat label="Who can apply">

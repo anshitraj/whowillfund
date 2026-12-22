@@ -195,11 +195,11 @@ export function Browse({
               onChange={(e) => set({ q: e.target.value })}
               placeholder="Search programs…"
               aria-label="Search programs"
-              className="h-10 w-full rounded-lg border border-line-strong bg-surface pr-3 pl-9 text-sm outline-none placeholder:text-subtle focus:border-[#555]"
+              className="h-10 max-md:h-12 w-full rounded-lg border border-line-strong bg-surface pr-3 pl-9 text-sm outline-none placeholder:text-subtle focus:border-[#555]"
             />
           </div>
           <button
-            className="h-10 rounded-lg border border-line-strong px-3 text-sm md:hidden"
+            className="h-10 max-md:h-12 rounded-lg border border-line-strong px-3 text-sm md:hidden"
             type="button"
             aria-expanded={expanded}
             onClick={() => setExpanded(!expanded)}
@@ -260,7 +260,7 @@ export function Browse({
                 type="button"
                 aria-pressed={f.type === t}
                 onClick={() => set({ type: t })}
-                className={`shrink-0 rounded-md px-2.5 py-2 text-[13px] transition-colors ${
+                className={`shrink-0 max-md:min-h-11 rounded-md px-2.5 py-2 text-[13px] transition-colors ${
                   f.type === t ? "bg-fg font-medium text-bg" : "text-muted hover:bg-surface-3 hover:text-fg"
                 }`}
               >
@@ -277,7 +277,7 @@ export function Browse({
                 type="button"
                 onClick={() => set({ phase: on ? "" : p })}
                 aria-pressed={on}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-2 text-[13px] transition-colors ${
+                className={`inline-flex shrink-0 items-center gap-1.5 max-md:min-h-11 rounded-md border px-2.5 py-2 text-[13px] transition-colors ${
                   on ? PHASE_STYLE[p].pill : "border-line text-muted hover:text-fg"
                 }`}
               >
@@ -322,7 +322,7 @@ export function Browse({
       <div className="mt-3 program-grid">
         {waiting && !failed && [0, 1, 2].map((i) => <ProgramCardSkeleton key={i} />)}
         {!waiting && results.slice(0, limit).map((c) => (
-          <div key={c.slug} className="min-w-0 [content-visibility:auto] [contain-intrinsic-size:auto_575px] max-sm:[contain-intrinsic-size:auto_220px]">
+          <div key={c.slug} className="min-w-0 [content-visibility:auto] [contain-intrinsic-size:auto_575px] max-md:[contain-intrinsic-size:auto_510px]">
             <ProgramCard card={c} />
           </div>
         ))}
@@ -373,7 +373,7 @@ function Select({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`h-10 w-full appearance-none rounded-lg border bg-surface pr-8 pl-3 text-sm outline-none focus:border-[#555] ${
+        className={`h-10 max-md:h-12 w-full appearance-none rounded-lg border bg-surface pr-8 pl-3 text-sm outline-none focus:border-[#555] ${
           value && !hideEmpty ? "border-fg/60 text-fg" : "border-line-strong text-muted"
         }`}
       >

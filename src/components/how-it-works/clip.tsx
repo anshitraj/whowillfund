@@ -49,8 +49,13 @@ export function Clip<S extends object>({
   const stage = useRef<HTMLDivElement>(null);
   const pointer = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
+  const resume = useRef<(() => void) | null>(null);
   const isPaused = useEffectEvent(() => paused);
   const end = useEffectEvent(onEnd);
+
+  useEffect(() => {
+    if (!paused) resume.current?.();
+  }, [paused]);
 
   useEffect(() => {
     const box = stage.current;
@@ -64,7 +69,11 @@ export function Clip<S extends object>({
     let frame = 0;
     let waiting: { at: number; resume: () => void }[] = [];
     const tick = (now: number) => {
-      if (last && !isPaused()) clock += Math.min(now - last, 250);
+      if (isPaused()) {
+        last = frame = 0;
+        return;
+      }
+      if (last) clock += Math.min(now - last, 250);
       last = now;
       fill.style.transform = `scaleX(${Math.min(clock / duration, 1)})`;
       const due = waiting.filter((w) => w.at <= clock);
@@ -72,7 +81,10 @@ export function Clip<S extends object>({
       due.forEach((w) => w.resume());
       frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
+    resume.current = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    resume.current();
 
     const wait = (ms: number) => new Promise<void>((resume) => waiting.push({ at: clock + ms, resume }));
     const set = (patch: Partial<S>) => setState((s) => ({ ...s, ...patch }));
@@ -100,7 +112,7 @@ export function Clip<S extends object>({
         if (!target) return;
         const from = box.getBoundingClientRect();
         const to = target.getBoundingClientRect();
-        // Phones show the stage zoomed out, and the pointer moves in the stage's own pixels.
+        // Use local coordinates even when a parent is scaled.
         const zoom = from.width / box.offsetWidth || 1;
         const nextX = (to.left - from.left + to.width * fx) / zoom;
         const nextY = (to.top - from.top + to.height * fy) / zoom;
@@ -136,6 +148,7 @@ export function Clip<S extends object>({
 
     return () => {
       cancelAnimationFrame(frame);
+      resume.current = null;
       waiting = [];
       delete hand.dataset.shown;
       delete hand.dataset.pressed;

@@ -26,7 +26,7 @@ export function UserMenu() {
     return (
       <Link
         href="/login"
-        className="inline-flex h-10 items-center gap-2 rounded-lg border border-fg px-4 text-sm font-medium transition-colors hover:bg-fg hover:text-bg max-sm:h-9 max-sm:px-3 max-sm:text-[13px]"
+        className="inline-flex h-10 items-center gap-2 rounded-lg border border-fg px-4 text-sm font-medium transition-colors hover:bg-fg hover:text-bg max-md:h-11 max-sm:px-3"
       >
         Sign in <span aria-hidden>↗</span>
       </Link>
@@ -36,7 +36,7 @@ export function UserMenu() {
   return (
     <Link
       href="/dashboard"
-      className="flex items-center gap-2 rounded-lg border border-line-strong py-1 pr-3 pl-1 text-sm text-muted transition-colors hover:text-fg"
+      className="flex items-center gap-2 rounded-lg border border-line-strong py-1 pr-3 pl-1 text-sm text-muted transition-colors hover:text-fg max-md:min-h-11 max-sm:size-11 max-sm:justify-center max-sm:p-0"
     >
       <LoginCompleted provider={user.method} />
       {user.image ? (

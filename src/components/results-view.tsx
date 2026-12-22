@@ -230,8 +230,8 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
     <div className="mx-auto max-w-6xl px-5 pt-10 pb-20 max-sm:pt-5 max-sm:pb-12">
       {/* Profile summary */}
       <section className="animate-fade-up border-b border-line pb-5">
-        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex min-w-0 gap-4">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 sm:flex sm:items-start sm:justify-between sm:gap-4">
+          <div className="contents sm:flex sm:min-w-0 sm:gap-4">
             {profile.domain ? (
               <Logo url={`https://${profile.domain}`} size={48} />
             ) : (
@@ -249,8 +249,8 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
                 </svg>
               </span>
             )}
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2 max-sm:pr-24">
+            <div className="max-sm:contents sm:min-w-0">
+              <div className="flex min-w-0 flex-wrap items-center gap-2 max-sm:gap-y-0.5">
                 <h1 className="font-display text-2xl max-sm:text-xl font-semibold tracking-tight wrap-anywhere sm:text-3xl">
                   {profile.name}
                 </h1>
@@ -265,8 +265,8 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
                   </a>
                 )}
               </div>
-              {profile.oneLiner && <p className="mt-1 max-w-2xl text-[15px] text-muted max-sm:text-sm">{profile.oneLiner}</p>}
-              <div className="mt-3 flex flex-wrap gap-1.5">
+              {profile.oneLiner && <p className="col-span-full max-w-2xl text-[15px] leading-relaxed text-muted sm:mt-1">{profile.oneLiner}</p>}
+              <div className="col-span-full flex flex-wrap gap-1.5 sm:mt-3">
                 <Pill strong>{STAGE_LABEL[profile.stage]}{profile.method === "manual" ? "" : " (estimated)"}</Pill>
                 {profile.sectors.map((s) => (
                   <Pill key={s}>{SECTOR_LABEL[s]}</Pill>
@@ -282,7 +282,7 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
             type="button"
             aria-expanded={editing}
             onClick={() => setEditing((v) => !v)}
-            className="shrink-0 self-start rounded-md border border-line-strong px-3 py-2 text-sm text-muted transition-colors hover:text-fg max-sm:absolute max-sm:right-0 max-sm:top-0 max-sm:px-2"
+            className="shrink-0 self-start rounded-md border border-line-strong px-3 py-2 text-sm text-muted transition-colors hover:text-fg col-start-3 row-start-1 max-sm:self-center max-md:min-h-11 max-sm:px-2"
           >
             {editing ? "Done" : "Edit profile"}
           </button>
@@ -306,7 +306,7 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
 
       {eligible.length > 0 && (
         <div role="group" aria-label="Benefits" className="mt-3 max-sm:mt-1 flex flex-wrap items-center gap-x-6 text-sm">
-          <label className="flex min-h-10 cursor-pointer items-center gap-2">
+          <label className="flex min-h-10 max-md:min-h-11 cursor-pointer items-center gap-2">
             <input
               type="checkbox"
               className="size-4 accent-fg"
@@ -318,7 +318,7 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
             />
             No equity
           </label>
-          <label className="flex min-h-10 cursor-pointer items-center gap-2">
+          <label className="flex min-h-10 max-md:min-h-11 cursor-pointer items-center gap-2">
             <input
               type="checkbox"
               className="size-4 accent-fg"
@@ -390,7 +390,7 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
                         setLimit(PAGE);
                         setType(t);
                       }}
-                      className={`shrink-0 rounded-md px-3.5 py-1.5 text-sm transition-colors ${
+                      className={`shrink-0 max-md:min-h-11 rounded-md px-3.5 py-1.5 text-sm transition-colors ${
                         type === t ? "bg-fg font-medium text-bg" : "text-muted hover:bg-surface-3 hover:text-fg"
                       }`}
                     >
@@ -410,7 +410,7 @@ function Matches({ initial, cards }: { initial: StartupProfile; cards: Card[] })
                           setSector(sector === s ? null : s);
                         }}
                         aria-pressed={sector === s}
-                        className={`shrink-0 rounded-md border px-3 py-2 max-sm:px-2.5 max-sm:py-1.5 text-xs transition-colors ${
+                        className={`shrink-0 rounded-md border px-3 py-2 max-sm:px-2.5 max-sm:py-1.5 max-md:min-h-11 text-xs transition-colors ${
                           sector === s ? "border-fg text-fg" : "border-line text-subtle hover:text-muted"
                         }`}
                       >

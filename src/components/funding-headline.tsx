@@ -47,7 +47,8 @@ export function FundingHeadline({ programs }: { programs: Highlight[] }) {
   const provider = useRef<HTMLAnchorElement>(null);
   const previous = useRef(0);
 
-  // Animate between the intrinsic widths so "from" glides with the logo.
+  // Use a transform on narrow screens so the rolling digits never compete
+  // with a second layout animation while the provider changes.
   useLayoutEffect(() => {
     const link = provider.current;
     if (!link) return;
@@ -55,20 +56,46 @@ export function FundingHeadline({ programs }: { programs: Highlight[] }) {
     const after = link.children[index % count];
     previous.current = index % count;
     if (!before || before === after || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const transition = link.animate(
-      [{ width: `${before.getBoundingClientRect().width}px` }, { width: `${after.getBoundingClientRect().width}px` }],
-      { duration: 240, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
-    );
+    const oldWidth = before.getBoundingClientRect().width;
+    const newWidth = after.getBoundingClientRect().width;
+    const mobile = window.matchMedia("(max-width: 767.98px)").matches;
+    const easing = "cubic-bezier(0.23, 1, 0.32, 1)";
+    if (mobile) {
+      const transitions = [link.previousElementSibling, link].map((element) => element?.animate(
+        [{ transform: `translateX(${(newWidth - oldWidth) / 2}px)` }, { transform: "none" }],
+        { duration: 300, easing },
+      ));
+      return () => transitions.forEach((t) => t?.cancel());
+    }
+    const transition = link.animate([{ width: `${oldWidth}px` }, { width: `${newWidth}px` }], { duration: 240, easing });
     return () => transition.cancel();
   }, [count, index]);
 
   useEffect(() => {
     if (count < 2 || hovered || focused) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const timer = window.setInterval(() => {
-      if (!document.hidden && !motion.matches) setIndex((i) => (i + 1) % count);
-    }, 3000);
-    return () => window.clearInterval(timer);
+    const link = provider.current;
+    if (!link) return;
+    let timer: number | undefined;
+    let visible = false;
+    const sync = () => {
+      window.clearInterval(timer);
+      if (visible && !document.hidden && !motion.matches)
+        timer = window.setInterval(() => setIndex((i) => (i + 1) % count), 3000);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(link);
+    motion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.clearInterval(timer);
+      observer.disconnect();
+      motion.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
   }, [count, hovered, focused]);
 
   if (!count) return <h1 className="hero-title font-display">Find funding for your startup</h1>;

@@ -26,30 +26,51 @@ export function HowItWorks({ programs }: { programs: DemoProgram[] }) {
   const play = (step: number) => setPlaying(({ run }) => ({ step, run: run + 1 }));
 
   useEffect(() => {
-    if (!list.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!list.current) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const wide = window.matchMedia(SIDE_BY_SIDE);
-    const items = Array.from(list.current.children);
+    // Observe just the demo, so a narrow landscape viewport can trigger it
+    // without having to fit the description and the sticky header as well.
+    const items = Array.from(list.current.querySelectorAll("[data-demo]"));
     const ratios = items.map(() => 0);
     const queue = waiting.current;
     const io = new IntersectionObserver(
       (entries) => {
+        if (motion.matches) return;
+        const required = wide.matches ? 0.7 : 0.55;
         for (const entry of entries) {
           const step = items.indexOf(entry.target);
-          if (entry.intersectionRatio < 0.7) queue.delete(step);
-          else if (ratios[step] < 0.7) queue.add(step);
+          if (entry.intersectionRatio < required) queue.delete(step);
+          else if (ratios[step] < required) queue.add(step);
           ratios[step] = entry.intersectionRatio;
         }
         const next = wide.matches ? 0 : Math.min(...queue);
         setPlaying((now) => {
-          const busy = now.step >= 0 && (wide.matches || ratios[now.step] >= 0.7);
+          const busy = now.step >= 0 && (wide.matches || ratios[now.step] >= required);
           return busy || !queue.size ? now : { step: next, run: now.run + 1 };
         });
         setVisible(ratios.some((ratio) => ratio > 0.2));
       },
-      { threshold: [0, 0.2, 0.7] },
+      { threshold: [0, 0.2, 0.55, 0.7], rootMargin: "-56px 0px 0px 0px" },
     );
-    items.forEach((item) => io.observe(item));
-    return () => io.disconnect();
+    const observe = () => {
+      io.disconnect();
+      queue.clear();
+      ratios.fill(0);
+      if (!motion.matches) items.forEach((item) => io.observe(item));
+    };
+    const reset = () => {
+      setPlaying(({ run }) => ({ step: -1, run }));
+      observe();
+    };
+    observe();
+    motion.addEventListener("change", reset);
+    wide.addEventListener("change", reset);
+    return () => {
+      io.disconnect();
+      motion.removeEventListener("change", reset);
+      wide.removeEventListener("change", reset);
+    };
   }, []);
 
   const end = (step: number) => {
@@ -67,7 +88,7 @@ export function HowItWorks({ programs }: { programs: DemoProgram[] }) {
           <h2 className="section-title">How it works</h2>
           <button
             type="button"
-            className="flex items-center gap-2 py-2 text-sm text-muted hover:text-fg motion-reduce:hidden"
+            className="flex max-md:min-h-11 items-center gap-2 py-2 text-sm text-muted hover:text-fg motion-reduce:hidden"
             onClick={() => setPaused(!paused)}
           >
             <svg viewBox="0 0 16 16" className="size-3.5" fill="currentColor" aria-hidden>
@@ -87,16 +108,16 @@ export function HowItWorks({ programs }: { programs: DemoProgram[] }) {
             };
             return (
               <Reveal key={title} as="li" className={styles.step}>
-                <div>
+                <div data-demo="">
                   {index === 0 && <DomainScene playback={playback} />}
                   {index === 1 && <ProfileScene programs={programs} playback={playback} />}
                   {index === 2 && <ApplyScene programs={programs} playback={playback} />}
                 </div>
                 <div>
-                  <h3 className="font-display text-xl max-sm:text-[17px] font-semibold tracking-tight">
+                  <h3 className="font-display text-xl max-sm:text-[19px] font-semibold tracking-tight">
                     <button
                       type="button"
-                      className="flex items-baseline gap-3 text-left motion-reduce:pointer-events-none"
+                      className="flex items-baseline gap-3 text-left max-md:min-h-11 max-md:items-center motion-reduce:hidden"
                       onClick={() => {
                         setPaused(false);
                         play(index);
@@ -105,8 +126,9 @@ export function HowItWorks({ programs }: { programs: DemoProgram[] }) {
                       <span className="font-mono text-sm font-normal text-accent-dark">0{index + 1}</span>
                       {title}
                     </button>
+                    <span className="hidden motion-reduce:block">0{index + 1} · {title}</span>
                   </h3>
-                  <p className="mt-2 max-sm:mt-1 text-[15px] max-sm:text-sm leading-relaxed text-muted">{body}</p>
+                  <p className="mt-2 max-md:mt-0 text-[15px] leading-relaxed text-muted">{body}</p>
                 </div>
               </Reveal>
             );

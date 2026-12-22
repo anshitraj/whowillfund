@@ -40,7 +40,7 @@ export function RailActions({
 }) {
   const { phase, long } = usePhase(p);
   return (
-    <div className={compact ? "flex flex-wrap gap-3" : "grid gap-3 border-t border-line pt-5"}>
+    <div className={compact ? "flex flex-wrap gap-3 max-sm:grid max-sm:grid-cols-2 max-sm:gap-2 max-sm:[&_.action]:px-2 max-sm:[&_.action]:text-sm" : "grid gap-3 border-t border-line pt-5"}>
       {!compact && (
         <p className="mb-1 text-sm leading-relaxed text-muted">
           {phase && <strong className="font-medium text-fg">{PHASE_LABEL[phase]} · </strong>}

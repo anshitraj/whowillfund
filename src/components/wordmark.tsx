@@ -30,7 +30,7 @@ export function Lettering({ className = "h-6" }: { className?: string }) {
 
 export function Wordmark() {
   return (
-    <Link href="/" className="inline-flex w-fit shrink-0 py-1" aria-label={SITE.name}>
+    <Link href="/" className="inline-flex w-fit shrink-0 items-center py-1 max-md:min-h-11" aria-label={SITE.name}>
       <Lettering className="h-[23px] sm:h-[26px]" />
     </Link>
   );

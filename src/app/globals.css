@@ -104,7 +104,7 @@ li {
   gap: clamp(18px, 2vw, 28px);
   grid-template-columns: minmax(0, 1fr);
 }
-@media (min-width: 680px) {
+@media (min-width: 36rem) {
   .program-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -132,11 +132,16 @@ li {
     background 0.18s,
     border-color 0.18s;
 }
-.action-dark,
-.action:hover,
-.program-card:hover .action {
+.action-dark, .action:active {
   color: var(--color-bg);
   background: var(--color-fg);
+}
+@media (hover: hover) {
+  .action:hover,
+  .program-card:hover .action {
+    color: var(--color-bg);
+    background: var(--color-fg);
+  }
 }
 .action-primary {
   background: #d13c0c;
@@ -345,62 +350,91 @@ details[open] .faq-body {
   border-radius: 9px 9px 0 0;
   margin: -1px -1px 0;
 }
-/* Phones: smaller controls, and program cards short enough to compare a few at once. */
-@media (max-width: 639.98px) {
+/* Keep the same content and hierarchy as the three-column cards on desktop. */
+@media (width < 48rem) {
   .action {
-    min-height: 42px;
-    padding: 8px 16px;
-    font-size: 14px;
+    min-height: 46px;
+    padding: 10px 14px;
+    font-size: 15px;
   }
   .section-title {
-    font-size: 1.3rem;
+    font-size: clamp(1.45rem, 6.25vw, 1.75rem);
   }
   .eyebrow {
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.08em;
   }
   .program-grid {
-    gap: 10px;
+    gap: 20px 14px;
+  }
+  .program-card {
+    container-type: inline-size;
   }
   .program-card .program-band {
-    display: none;
+    height: clamp(58px, 20cqw, 86px);
+    background-size: 14px 14px;
   }
   .program-card .program-card-body {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-content: start;
-    column-gap: 12px;
-    padding: 14px;
+    --inset: clamp(14px, 5cqw, 22px);
+    padding: 0 var(--inset) var(--inset);
   }
-  .program-card .program-card-body > :nth-child(n + 4) {
-    grid-column: 1 / -1;
+  .program-card .program-logo {
+    --logo: clamp(42px, 13.5cqw, 52px);
+    margin-top: calc(var(--logo) * -0.5 - 4px);
   }
-  .program-card .action,
-  .program-card:hover .action {
-    position: static;
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    color: var(--color-subtle);
-    background: none;
+  .program-logo > span {
+    width: var(--logo) !important;
+    height: var(--logo) !important;
+    font-size: calc(var(--logo) * .48) !important;
   }
-  .program-card .action > [aria-hidden] {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    font-size: 16px;
+  .program-logo > span > :is(img, svg) {
+    max-width: 100%;
+    height: auto;
+  }
+  .program-card .action:active {
+    background: var(--color-fg);
+    color: var(--color-bg);
+  }
+  @container (width < 315px) {
+    .program-card h3 { font-size: 18px; }
+    .program-card .line-clamp-3 { font-size: 14px; }
+    .program-card dd { font-size: 13px; }
+    .program-card dd img { width: 16px; }
+    .program-card .eyebrow { font-size: 10px; }
   }
 }
-@media (max-width: 640px) {
+@media (36rem <= width < 48rem) {
+  /* Leave space for two lines of funding in side-by-side cards. */
+  .program-card dl > div:nth-child(-n + 2) { min-height: 3.625rem; }
+}
+@media (width < 40rem) {
+  :root { --gutter: clamp(16px, 4.5vw, 20px); }
+  :is(body > header, main, footer) .max-w-6xl.px-5 {
+    padding-inline: var(--gutter);
+  }
+  .max-w-6xl > .-mx-5, .max-w-6xl.px-5 .sticky.-mx-5 {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+}
+@media (width < 48rem) {
   .hero-title {
-    font-size: clamp(1.45rem, 7.8vw, 3rem);
+    font-size: clamp(1.4rem, 8.55vw, 3.65rem);
+    line-height: 1.12;
+  }
+  .hero-provider-line {
+    margin-top: .12em;
+  }
+  .hero-provider-item[aria-hidden="false"] {
+    animation-duration: 320ms;
+  }
+  .hero-logo {
+    width: .91em;
+    height: .91em;
   }
 }
 
 @media (max-width: 359px) {
-  body > header > div {
-    padding-inline: 12px;
-  }
   body > header a[href="/login"] {
     padding-inline: 10px;
   }
