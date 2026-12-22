@@ -1,0 +1,77 @@
+import Link from "next/link";
+import { SITE } from "@/lib/site";
+import { CookieSettingsLink } from "./consent";
+import { Wordmark } from "./wordmark";
+
+const COLS = [
+  {
+    title: "Funding",
+    links: [
+      { href: "/programs?type=grant", label: "Grants" },
+      { href: "/programs?type=fellowship", label: "Fellowships" },
+      { href: "/programs?type=accelerator", label: "Accelerators" },
+      { href: "/programs?type=venture", label: "VC funds" },
+      { href: "/countries", label: "Countries" },
+    ],
+  },
+  {
+    title: "Product",
+    links: [
+      { href: "/", label: "Match my startup" },
+      { href: "/idea", label: "No website yet" },
+      { href: "/pricing", label: "Auto-apply" },
+      { href: "/#faq", label: "FAQ" },
+    ],
+  },
+  {
+    title: "Sectors",
+    links: [
+      { href: "/programs?sector=ai", label: "AI" },
+      { href: "/programs?sector=web3", label: "Web3" },
+      { href: "/programs?sector=climate", label: "Climate" },
+      { href: "/programs?sector=open-source", label: "Open source" },
+    ],
+  },
+];
+
+export function Footer() {
+  return (
+    <footer className="border-t border-line">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="col-span-2 space-y-3 md:col-span-1">
+          <Wordmark />
+          <p className="max-w-xs text-sm leading-relaxed text-muted">
+            Startup funding by sector, stage and location.
+          </p>
+        </div>
+        {COLS.map((c) => (
+          <div key={c.title}>
+            <h3 className="mb-3 text-sm font-medium text-fg">{c.title}</h3>
+            <ul className="space-y-2">
+              {c.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-sm text-muted transition-colors hover:text-fg">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="mx-auto flex max-w-6xl flex-col gap-2 border-t border-line px-5 py-6 text-xs text-subtle sm:flex-row sm:justify-between">
+        <span>
+          © {SITE.name}. Program details change — always confirm on the official site before applying.
+        </span>
+        <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span>Not affiliated with the programs listed.</span>
+          <Link href="/terms" className="hover:text-fg">Terms</Link>
+          <Link href="/privacy" className="hover:text-fg">Privacy</Link>
+          <Link href="/refund" className="hover:text-fg">Refunds</Link>
+          <Link href="/contact" className="hover:text-fg">Contact support</Link>
+          <CookieSettingsLink className="transition-colors hover:text-fg" />
+        </span>
+      </div>
+    </footer>
+  );
+}

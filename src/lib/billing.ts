@@ -1,0 +1,144 @@
+import DodoPayments from "dodopayments";
+import { analyticsId } from "./posthog";
+
+import { RECEIPT_PRODUCTS, type CreditPack, type ReceiptProduct } from "./credit-packs";
+import type { Payment } from "dodopayments/resources/payments";
+import type { Product } from "dodopayments/resources/products";
+
+// Keep existing subscribers' access and portal, but sell only one-time packs.
+export const billingConfigured = () => Boolean(process.env.DODO_PAYMENTS_API_KEY && process.env.DODO_PRO_PRODUCT_ID);
+
+let client: DodoPayments | null = null;
+export function dodo() {
+  client ??= new DodoPayments({
+    bearerToken: process.env.DODO_PAYMENTS_API_KEY,
+    environment: process.env.DODO_PAYMENTS_ENVIRONMENT === "live_mode" ? "live_mode" : "test_mode",
+    timeout: 10_000,
+    maxRetries: 1,
+  });
+  return client;
+}
+
+const planCache = new Map<string, { pro: boolean; customerId?: string; until: number }>();
+
+/** Plan for an email: Pro when any of its Dodo customers has an active subscription (cached 60s). */
+export async function getPlan(email: string): Promise<{ pro: boolean; customerId?: string }> {
+  const allow = (process.env.PRO_EMAILS ?? "")
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+  if (allow.includes(email.toLowerCase())) return { pro: true };
+  if (!billingConfigured()) return { pro: false };
+
+  const hit = planCache.get(email);
+  if (hit && hit.until > Date.now()) return { pro: hit.pro, customerId: hit.customerId };
+
+  let pro = false;
+  let customerId: string | undefined;
+  try {
+    const customers = await dodo().customers.list({ email, page_size: 10 });
+    for (const c of customers.items) {
+      customerId ??= c.customer_id;
+      const subs = await dodo().subscriptions.list({ customer_id: c.customer_id, status: "active", page_size: 10 });
+      const active = subs.items.some((s) => s.product_id === process.env.DODO_PRO_PRODUCT_ID);
+      if (active) {
+        pro = true;
+        customerId = c.customer_id;
+        break;
+      }
+    }
+  } catch (err) {
+    console.error("[billing] Dodo plan lookup failed", err);
+  }
+  planCache.set(email, { pro, customerId, until: Date.now() + 60_000 });
+  return { pro, customerId };
+}
+
+export function productId(pack: ReceiptProduct) {
+  return process.env[pack.productKey]?.trim();
+}
+
+export function checkoutReady(pack: CreditPack) {
+  return Boolean(
+    process.env.DODO_PAYMENTS_API_KEY &&
+    process.env.DODO_PAYMENTS_WEBHOOK_KEY &&
+    process.env.DATABASE_URL &&
+    productId(pack) &&
+    RECEIPT_PRODUCTS.filter((p) => productId(p) === productId(pack)).length === 1,
+  );
+}
+
+export function matchesProduct(pack: CreditPack, { price, brand_id }: Product, brand = process.env.DODO_BRAND_ID) {
+  return (!brand || brand_id === brand) &&
+    price.type === "one_time_price" && price.price === pack.cents && price.currency === "USD" &&
+    !price.pay_what_you_want && !price.discount_bps && !price.discount && !price.purchasing_power_parity;
+}
+
+export async function createCheckoutSession(
+  email: string,
+  name: string | null | undefined,
+  origin: string,
+  pack: CreditPack,
+  visitor?: string,
+) {
+  const product_id = productId(pack);
+  if (!product_id) throw new Error("Missing pack product");
+  if (!matchesProduct(pack, await dodo().products.retrieve(product_id)))
+    throw new Error("Unexpected product brand or price");
+  const session = await dodo().checkoutSessions.create({
+    product_cart: [{ product_id, quantity: 1 }],
+    customer: { email, name: name ?? undefined },
+    feature_flags: { allow_customer_editing_email: false, allow_discount_code: false, allow_currency_selection: false },
+    billing_currency: "USD",
+    return_url: `${origin}/dashboard?checkout=return`,
+    metadata: { app_user_email: email.toLowerCase(), fundscout_pack: pack.id,
+      ...(analyticsId(visitor) ? { fundscout_visitor: visitor! } : {}) },
+  });
+  if (!session.checkout_url) throw new Error("Missing checkout URL");
+  return session.checkout_url;
+}
+
+type Receipt = Pick<
+  Payment,
+  | "payment_id"
+  | "metadata"
+  | "status"
+  | "currency"
+  | "total_amount"
+  | "tax"
+  | "product_cart"
+  | "customer"
+  | "refund_status"
+  | "subscription_id"
+>;
+
+export function packReceipt(payment: Receipt) {
+  const pack = RECEIPT_PRODUCTS.find((p) => p.id === payment.metadata?.fundscout_pack);
+  const owner = payment.metadata?.app_user_email;
+  const email = typeof owner === "string" ? owner.trim().toLowerCase() : "";
+  const item = payment.product_cart?.[0];
+  if (
+    !pack ||
+    !email ||
+    !payment.payment_id ||
+    payment.customer?.email?.toLowerCase() !== email ||
+    payment.status !== "succeeded" ||
+    payment.subscription_id ||
+    payment.currency !== "USD" ||
+    (payment.total_amount !== pack.cents && payment.total_amount - (payment.tax ?? 0) !== pack.cents) ||
+    payment.product_cart?.length !== 1 ||
+    !item ||
+    item.quantity !== 1 ||
+    !productId(pack) ||
+    item.product_id !== productId(pack)
+  )
+    return null;
+  return { paymentId: payment.payment_id, email, credits: pack.credits, refunded: payment.refund_status === "full" };
+}
+
+export async function createPortalSession(email: string) {
+  const { customerId } = await getPlan(email);
+  if (!customerId) return null;
+  const portal = await dodo().customers.customerPortal.create(customerId);
+  return portal.link;
+}

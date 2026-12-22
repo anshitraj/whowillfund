@@ -1,0 +1,34 @@
+ACCEPTED: Academic Grants [grant] — org already in index (ethereum.foundation)
+ACCEPTED: Anthropic AI for Science Program [grant] — org already in index (anthropic.com)
+ACCEPTED: ELEVATE [grant] — official host eitbt.karnataka.gov.in
+ACCEPTED: Frontier I [accelerator] — org already in index (f.inc)
+ACCEPTED: MeitY GENESIS EIR 3.0 [fellowship] — official host mshportal.meity.gov.in
+ACCEPTED: TDB RDI Fund [grant] — official host tdb.gov.in
+ACCEPTED: XRP Ledger Education Month [grant] — 10 independent sources (bitcoin.com, xrpsonar.com, teapawt.org, kucoin.com)
+ACCEPTED: iDEX Defence India Startup Challenge & Open Challenge [grant] — official host idex.gov.in
+ACCEPTED: iDEX Open Challenge [grant] — official host idex.gov.in
+duplicate: AI Grant (accelerator) → ai-grant
+duplicate: BIRAC Biotechnology Ignition Grant (BIG) → biotechnology-ignition-grant-scheme
+duplicate: Base Batches (accelerator) → base-builder-grants
+duplicate: Founders, Inc. – Frontier I → founders-inc-frontier-i
+duplicate: Google for Startups Accelerator: India (AI-first) → google-for-startups-accelerator
+duplicate: Outlier Ventures Base Camp → outlier-ventures-base-camp
+duplicate: Vercel X → vercel-x
+no readable page: Aptos Payment Grants (https://aptosnetwork.com/grants/payments)
+no readable page: Avalanche Retro9000 (https://retro9000.avax.network/)
+no readable page: Coinbase Developer Platform Builder Grants (https://www.coinbase.com/developer-platform/discover/launches)
+no readable page: DEPLOY: AI & Robotics Accelerator (https://deploy.ania.gob.sv)
+no readable page: Emerging Founders Venture Competition 2027 (https://hbsefvc.com)
+no readable page: MeitY GENESIS Pilot 2.0 (https://mybharat.gov.in/vo/pages/event_detail?event_name=GENESIS-PILOT-20-CALL-FOR-APPLICATIONS&key=203228488203)
+no readable page: MeitY SAMRIDH (https://msh.meity.gov.in/schemes/samridh)
+no readable page: National Startup Awards 6.0 (https://startupindia.gov.in)
+no readable page: Optimism Grants Council / Retro Funding (https://gov.optimism.io/t/council-dissolution-proposal-dissolve-the-grants-council/10732)
+no readable page: Startup India Seed Fund Scheme (SISFS) (https://seedfund.startupindia.gov.in/)
+no readable page: Youth Ecopreneur Programme 2026/27 (https://social.yecommunity.com/topics/49027/p…)
+not extracted / low confidence: Claude for Startups program
+not extracted / low confidence: Osaka Fintech & Beyond Accelerator 2026
+not extracted / low confidence: Pioneer
+not extracted / low confidence: Polygon Community Grants
+rejected (not well known): Codebase by Avalanche — only 5 independent sources mention "Avalanche Foundation"
+rejected (not well known): Uniswap Hook Incubator — only 0 independent sources mention "Uniswap Foundation / Atrium Academy"
+rejected (not well known): XRPL Grants Program — only 4 independent sources mention "Ripple"

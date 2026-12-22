@@ -1,0 +1,63 @@
+.intro:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: var(--color-bg);
+  pointer-events: none;
+  animation: exit 1.15s ease-in-out forwards;
+}
+
+.intro path, .pulse path {
+  transform-origin: left center;
+  transform-box: fill-box;
+  animation: draw 390ms cubic-bezier(.18,.84,.26,1) both;
+}
+
+.pulse path {
+  animation: scan 1.55s ease-in-out infinite;
+}
+
+.intro path:nth-child(2), .pulse path:nth-child(2) { animation-delay: 85ms; }
+.intro path:nth-child(3), .pulse path:nth-child(3) { animation-delay: 170ms; }
+
+.intro span {
+  animation: reveal 480ms 175ms cubic-bezier(.18,.84,.26,1) both;
+}
+
+.intro > div {
+  animation: lift 200ms 710ms ease-in both;
+}
+
+@keyframes lift {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes draw {
+  from { opacity: 0; transform: translateX(-14px) scaleX(.25); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes reveal {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-8px); }
+  to { opacity: 1; clip-path: inset(0 -5% 0 0); transform: none; }
+}
+
+@keyframes exit {
+  0%, 75% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes scan {
+  0%, 58%, 100% { opacity: 1; transform: none; }
+  29% { opacity: .38; transform: translateX(3px) scaleX(.78); }
+}
+
+body:focus-within .intro:not([hidden]) { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro:not([hidden]) { display: none; }
+  .pulse path { animation: none; }
+}

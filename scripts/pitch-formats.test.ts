@@ -1,0 +1,75 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { MockLanguageModelV4 } from "ai/test";
+import { applicationFormat, defaultFormat, outreachFormats, renderPitch } from "../src/lib/pitch-formats";
+import { applicationPrompt } from "../src/lib/application-prompt";
+import { SEED_PROGRAMS } from "../src/data/programs";
+import type { ProgramType } from "../src/lib/types";
+
+const result = {
+  answers: Object.fromEntries(Array.from({ length: 10 }, (_, i) => ["answer" + i, i ? null : "Scheduling software"])),
+  fit: "Your work in scheduling software is why I’m writing.",
+  missing: ["Dates"],
+};
+const model = new MockLanguageModelV4({
+  doGenerate: {
+    content: [{ type: "text", text: JSON.stringify(result) }],
+    finishReason: { unified: "stop", raw: "stop" },
+    usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 },
+      outputTokens: { total: 1, text: 1, reasoning: 0 } },
+    warnings: [],
+  },
+});
+require.cache[require.resolve("../src/lib/ai")] = {
+  exports: { getModel: () => model }, loaded: true,
+} as NodeJS.Module;
+
+test("the eight outreach formats use only supplied facts and the selected recipient", async () => {
+  const { CompanySchema } = await import("../src/lib/auto-apply");
+  const company = CompanySchema.parse({ name: "Example", founderName: "Ada", oneLiner: "We schedule appointments.",
+    traction: "200 bookings in May", growth: "10% monthly growth", round: "$120K",
+    website: "https://example.org", deckUrl: "https://example.org/deck", credential: "Built prior scheduling tools" });
+  const program = SEED_PROGRAMS.find(p => p.slug === "menlo-anthology-fund")!;
+  const partner = program.pitchPartners![0];
+  const extra = { sender: "Jay", role: "advisor", ask: "Can you introduce us?", month: "June", next: "July launch",
+    original: "Re: Example", update: "25 new customers" };
+  const examples = outreachFormats.map((_, i) => renderPitch(program, company, i + 1, "", partner, extra));
+  assert.equal(examples.length, 8);
+  for (const { body } of examples) {
+    assert.ok(body.startsWith("Hi " + partner.name.split(" ")[0]));
+    assert.doesNotMatch(body, /\[.*?\]|undefined|null|Mapistry|Talkdesk/);
+  }
+  assert.equal(defaultFormat(company), 1);
+  assert.match(examples[0].body, /200 bookings in May/);
+  assert.doesNotMatch(examples[0].body, /https:\/\/example.org\/deck/);
+  assert.match(renderPitch(program, company, 1).body, /https:\/\/example.org\/deck/);
+  assert.ok(examples[1].subject.startsWith("Built prior scheduling tools"));
+  assert.equal(examples[2].body.split("\n").length, 4);
+  assert.ok(examples[3].body.endsWith("Jay"));
+  assert.ok(examples[4].body.includes(extra.ask));
+  assert.equal(examples[5].subject, "");
+  assert.equal(examples[6].subject, "Re: Example");
+  assert.ok(examples[7].body.includes(extra.next));
+  const sparse = CompanySchema.parse({ name: "Example", oneLiner: "Scheduling software" });
+  assert.equal(defaultFormat(sparse), 2);
+  assert.doesNotMatch(renderPitch(program, sparse, 2).body, /\d+%|raising|\$|customers|undefined/);
+});
+
+test("program type fixes the application layout even when answers are missing", async () => {
+  const { CompanySchema, draftApplication } = await import("../src/lib/auto-apply");
+  const company = CompanySchema.parse({ name: "Example", founderName: "Ada", oneLiner: "We schedule appointments." });
+  for (const [type, id, count] of [["accelerator", 9, 7], ["grant", 10, 10], ["fellowship", 11, 5], ["venture", 1, 5]] as [ProgramType, number, number][]) {
+    const program = SEED_PROGRAMS.find(p => p.type === type)!;
+    const layout = applicationFormat(type);
+    assert.equal(layout.id, id);
+    assert.equal(layout.fields.length, count);
+    const draft = await draftApplication(program, company);
+    assert.ok(draft.email?.body.includes("Ada"));
+    assert.deepEqual(draft.answers.map(a => a.question), layout.fields);
+    assert.equal(draft.answers[1].answer, "Not provided");
+    const prompt = applicationPrompt(program, company, draft);
+    assert.match(prompt, /for approval/);
+    assert.match(prompt, /Never click Submit/);
+    assert.ok(prompt.includes(company.oneLiner) && prompt.includes(program.applyUrl));
+  }
+});

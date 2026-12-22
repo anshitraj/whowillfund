@@ -1,0 +1,48 @@
+import Link from "next/link";
+import { SITE } from "@/lib/site";
+
+export const metadata = { title: "Terms of service" };
+
+export default function TermsPage() {
+  return (
+    <article className="mx-auto max-w-2xl px-5 pt-12 pb-24 text-[15px] leading-relaxed text-muted [&_a]:underline [&_h2]:mt-8 [&_h2]:mb-2 [&_h2]:text-lg [&_h2]:font-medium [&_h2]:text-fg">
+      <h1 className="font-display text-[32px] font-medium tracking-tight text-fg">Terms of service</h1>
+      <p className="mt-2 text-sm text-subtle">Last updated December 21, 2026</p>
+      <h2>Using {SITE.name}</h2>
+      <p>
+        These terms apply when you create an account or buy a plan. You can search and visit official
+        program pages for free. We help you find opportunities and prepare drafts. You decide what to send,
+        where to apply and when to submit. We never submit an application or take a share of your funding.
+      </p>
+      <h2>Check the details before applying</h2>
+      <p>
+        Program requirements, amounts and deadlines change. Matching and AI suggestions can be incomplete or
+        incorrect. Check eligibility, deadlines and questions on the official website. Review every answer,
+        contact and attachment before sharing. Program operators make funding decisions independently.
+        A match or payment does not guarantee eligibility, an introduction or funding.
+      </p>
+      <h2>Accounts and materials</h2>
+      <p>
+        Keep your sign-in methods private and only share information you have permission to use.
+        You keep your rights to your materials and allow us to process them to provide the service.
+        Our <Link href="/privacy">privacy policy</Link> explains storage, AI processing and deletion requests.
+        External sites and agents have their own terms. Do not impersonate others, send spam, interfere with
+        the service or bypass usage limits. We may restrict accounts that misuse the service.
+      </p>
+      <h2>Credits and Lifetime access</h2>
+      <p>
+        Your first program draft is free. Each additional program on a credit plan uses one credit when
+        its first draft is saved. Revisions for the same program are free. Unused credits do not expire.
+        Lifetime provides unlimited drafting for one account for the operating life of {SITE.name}.
+        It preserves existing credits. Short-term rate limits apply to all plans.
+      </p>
+      <h2>Payments and support</h2>
+      <p>
+        The <Link href="/pricing">pricing page</Link> lists one-time prices in USD.
+        Review the final total at checkout. Access starts when Dodo Payments confirms your payment.
+        See our <Link href="/refund">refund and cancellation policy</Link> or{" "}
+        <Link href="/contact">contact support</Link> with any questions.
+      </p>
+    </article>
+  );
+}

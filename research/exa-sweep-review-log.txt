@@ -1,0 +1,989 @@
+DROP fame=1 funding=false official=false [official] EDGE 7th — Obscure Korean expansion program linked via a government portal.
+DROP fame=1 funding=false official=false [trusted] Codex-fond til open source — Credits-only program linked to generic homepage, likely deprecated.
+DROP fame=1 funding=false official=true [corroborated] ABF Fellowship — Event-based ecosystem fellowship without direct startup investment.
+DROP fame=1 funding=false official=true [corroborated] AI Launchpad Startup Grants — Unknown program offering platform credits instead of cash.
+DROP fame=1 funding=false official=true [corroborated] HardTech Project Funding Program — Obscure support program providing no direct cash.
+DROP fame=1 funding=false official=true [corroborated] PyAI for Startups — Virtually unknown program offering product credits rather than cash.
+DROP fame=1 funding=false official=true [corroborated] Seed4Soft Angel Network — Angel network investing personal capital rather than direct fund checks.
+DROP fame=1 funding=false official=true [corroborated] Seed4Soft Investment — Angel network investing personal capital into B2B software.
+DROP fame=1 funding=false official=true [corroborated] pladis Accelerator programme — Niche corporate foodtech pilot program; no clear funding.
+DROP fame=1 funding=true official=false [corroborated] 16VC Founder Grants — Obscure grants listed on a third-party site.
+DROP fame=1 funding=true official=false [corroborated] 28DIGITAL Co-Creation Accelerator — Obscure European program; link is a university news article.
+DROP fame=1 funding=true official=false [corroborated] B Venture Capital — Unknown VC listed on an external opportunities directory site.
+DROP fame=1 funding=true official=false [corroborated] CIPHER Open #1 — Niche EU cyber call; link is a directory.
+DROP fame=1 funding=true official=false [corroborated] Category Ventures — Small venture firm; URL is a directory listing.
+DROP fame=1 funding=true official=false [corroborated] CyberBay Innovation Showcase — Unknown local showcase; link is a press release.
+DROP fame=1 funding=true official=false [corroborated] Edital de Inovação Aberta Acelera Oeste — Niche regional Brazilian program with a third-party link.
+DROP fame=1 funding=true official=false [corroborated] GETAccelerated DeepTech for Impact — Local Nigerian accelerator; link goes to a directory.
+DROP fame=1 funding=true official=false [corroborated] Halcyon Futures Rolling Grants — Niche grant program with a questionable or third-party URL.
+DROP fame=1 funding=true official=false [corroborated] Inuka Capital — Third-party directory link for an obscure early-stage firm.
+DROP fame=1 funding=true official=false [corroborated] Kingo Seoul Springboard Program — Obscure local program linked via a Korean news portal.
+DROP fame=1 funding=true official=false [corroborated] LVL Zero Incubator — Third-party news link for a niche Indian gaming incubator.
+DROP fame=1 funding=true official=false [corroborated] NXT Activate Accelerator — Obscure AEC-focused program, URL is a news article.
+DROP fame=1 funding=true official=false [corroborated] Open Horizons #3 — Link is a regional French news portal, not official program site.
+DROP fame=1 funding=true official=false [corroborated] Orvel Ventures — Obscure Southeast Asian VC; link goes to a directory.
+DROP fame=1 funding=true official=false [corroborated] Purelite Ventures Seed Investments — Obscure healthcare fund; URL points to an event listing.
+DROP fame=1 funding=true official=false [corroborated] The Foundery — Unknown program hosting on an unrelated tech news subdomain.
+DROP fame=1 funding=true official=false [corroborated] Women's Economic Empowerment Programme — Link leads to a third-party aggregator rather than official site.
+DROP fame=1 funding=true official=true [corroborated] 2Pi Ventures — Highly obscure Saudi-based AI venture capital fund.
+DROP fame=1 funding=true official=true [corroborated] 404 Ventures — Extremely obscure European multi-sector venture firm.
+DROP fame=1 funding=true official=true [corroborated] 4K Ventures — Virtually unknown micro-VC targeting solo AI founders.
+DROP fame=1 funding=true official=true [corroborated] 77 Capital — Very obscure early-stage fintech venture fund.
+DROP fame=1 funding=true official=true [corroborated] APOK Invest — Obscure French seed and pre-seed investment firm.
+DROP fame=1 funding=true official=true [corroborated] Achebe Capital — Obscure early-stage venture fund with minimal global footprint.
+DROP fame=1 funding=true official=true [corroborated] Aisenberg Ventures Pre-Seed — Obscure US hardware micro-VC.
+DROP fame=1 funding=true official=true [corroborated] Ampere Accelerator — Highly obscure new accelerator program in Australia.
+DROP fame=1 funding=true official=true [corroborated] Apprecia Capital Deeptech Investment — Obscure European deeptech and spin-off investor.
+DROP fame=1 funding=true official=true [corroborated] Arc180 Fellows — Obscure or very new AI student fellowship in India.
+DROP fame=1 funding=true official=true [corroborated] Arsenal — Niche defense incubator with low global ecosystem recognition.
+DROP fame=1 funding=true official=true [corroborated] Atlas by Coreline — Relatively obscure 3-month seed accelerator program.
+DROP fame=1 funding=true official=true [corroborated] Awakapital Investment — Highly obscure pre-seed investment firm in Africa.
+DROP fame=1 funding=true official=true [corroborated] BEYOND Acceleration — Obscure European accelerator with modest funding.
+DROP fame=1 funding=true official=true [corroborated] Barka Fund — Early-stage climate impact fund for Africa.
+DROP fame=1 funding=true official=true [corroborated] Beacon Space Tech Program — Relatively obscure space tech accelerator offering significant funding.
+DROP fame=1 funding=true official=true [corroborated] Black Flag Venture Funding — Obscure US early-stage venture capital firm.
+DROP fame=1 funding=true official=true [corroborated] Bold Angel Fund — Very obscure African angel/pre-seed fund.
+DROP fame=1 funding=true official=true [corroborated] Cedar Hill Capital Seed & Series A Fund — Virtually unknown early-stage enterprise venture fund.
+DROP fame=1 funding=true official=true [corroborated] Cequire Capital Venture Deals — Obscure venture capital firm focusing on Web3.
+DROP fame=1 funding=true official=true [corroborated] Cequire Venture — Obscure investment fund focusing on digital assets.
+DROP fame=1 funding=true official=true [corroborated] Chief in Tech Capital — Little-known venture fund investing in operator founders.
+DROP fame=1 funding=true official=true [corroborated] Chimera VC Pre-Seed & Seed Funding — Little-known pre-seed consumer and gaming VC.
+DROP fame=1 funding=true official=true [corroborated] Chispa VC Seed Fund — Obscure, operator-led seed fund focusing on AI security.
+DROP fame=1 funding=true official=true [corroborated] Cloud Health EuroVentures — Digital health venture fund in South-Eastern Europe.
+DROP fame=1 funding=true official=true [corroborated] Co-Creation Accelerator - — Unknown agency-run accelerator offering equity funding.
+DROP fame=1 funding=true official=true [corroborated] Comate Ventures — Niche Belgian hardware studio and pre-seed fund.
+DROP fame=1 funding=true official=true [corroborated] Conjunction Capital — Early-stage VC targeting emerging markets, highly obscure.
+DROP fame=1 funding=true official=true [corroborated] Cura Ventures — Niche and largely unknown health and biotech venture firm.
+DROP fame=1 funding=true official=true [corroborated] Datamellon AI Ignite — Highly niche or brand new AI accelerator.
+DROP fame=1 funding=true official=true [corroborated] Daxos Capital Crypto Fund — Obscure cryptocurrency and digital asset venture fund.
+DROP fame=1 funding=true official=true [corroborated] Daxos Capital Robotics Investment — Obscure robotics micro-VC.
+DROP fame=1 funding=true official=true [corroborated] Deep-Space Ventures Program — Obscure space-tech program with very low ecosystem recognition.
+DROP fame=1 funding=true official=true [corroborated] Demand Signal Venture Partners — Obscure venture capital fund for dual-use tech.
+DROP fame=1 funding=true official=true [corroborated] Difference Partners Fund — Extremely niche fund focusing on neurodiversity.
+DROP fame=1 funding=true official=true [corroborated] EarlyBird Venture Lab — Virtually unknown early-stage investor based in Kenya.
+DROP fame=1 funding=true official=true [corroborated] Erebor Capital Investment — Extremely obscure PC and console game investor.
+DROP fame=1 funding=true official=true [corroborated] FirstCheck — Obscure early-stage fund for robotics and drones.
+DROP fame=1 funding=true official=true [corroborated] Futureland Ventures — Small, niche US deeptech venture capital firm.
+DROP fame=1 funding=true official=true [corroborated] GIMIC Ventures Fund — Extremely obscure European venture capital fund.
+DROP fame=1 funding=true official=true [corroborated] GRAIL Genesis Open — Obscure EU-funded robotics grant program.
+DROP fame=1 funding=true official=true [corroborated] Gecko Fund Grants — Little-known grant fund supporting open-source financial infrastructure.
+DROP fame=1 funding=true official=true [corroborated] Headwater Ventures — Early-stage VC fund focusing on digital health software.
+DROP fame=1 funding=true official=true [corroborated] Hersir Ventures Pitch — Obscure European and Nordic pre-seed syndicate.
+DROP fame=1 funding=true official=true [corroborated] Honey Lab Angel Investments — Obscure angel investment entity based in France.
+DROP fame=1 funding=true official=true [corroborated] Horizon Manufacturing Cup — Obscure advanced manufacturing pitch competition with cash prizes.
+DROP fame=1 funding=true official=true [corroborated] Impact Seed Ventures — Very obscure French impact-focused venture capital firm.
+DROP fame=1 funding=true official=true [corroborated] In-Beta — Obscure public safety testing program with non-dilutive funding.
+DROP fame=1 funding=true official=true [corroborated] Ixia Capital Investment — Very obscure gaming and esports micro-VC.
+DROP fame=1 funding=true official=true [corroborated] KAAS Pre-Seed & Seed Fund — Obscure European consumer-focused pre-seed and seed fund.
+DROP fame=1 funding=true official=true [corroborated] LMNT Ventures — Very obscure physical AI and robotics fund.
+DROP fame=1 funding=true official=true [corroborated] Lucero Ventures — Obscure Latin American early-stage Web3 and AI venture fund.
+DROP fame=1 funding=true official=true [corroborated] MTL Defense Accelerator — Local defense technology accelerator in Alabama.
+DROP fame=1 funding=true official=true [corroborated] Meridian 75 — Virtually unknown early-stage LatAm venture fund.
+DROP fame=1 funding=true official=true [corroborated] Mesh Ventures First-Check — Very obscure regional pre-seed fund based in Lyon.
+DROP fame=1 funding=true official=true [corroborated] Neuhauss Capital Pre-Seed — Niche DACH region micro-VC funding digital models.
+DROP fame=1 funding=true official=true [corroborated] Non Sibi Ventures — Obscure pre-seed and seed fund focused on industrial tech.
+DROP fame=1 funding=true official=true [corroborated] Northbound Ventures — Unranked and obscure early-stage venture capital fund.
+DROP fame=1 funding=true official=true [corroborated] Oakvale Invest Pre-Seed — Virtually unknown pre-seed fund for young AI founders.
+DROP fame=1 funding=true official=true [corroborated] OpenCapital.vc — Very niche European venture capital firm for open source.
+DROP fame=1 funding=true official=true [corroborated] Orbit City — Little-known frontier tech and physical AI pre-seed fund.
+DROP fame=1 funding=true official=true [corroborated] Palladium Labs Grants — Obscure Web3 grant program paying out in Canton Coin.
+DROP fame=1 funding=true official=true [corroborated] Phase Two Ventures — Seed venture fund focused on life sciences and AI x Bio.
+DROP fame=1 funding=true official=true [corroborated] Picante Pre-Seed Fund — Obscure Latin American pre-seed and early seed venture fund.
+DROP fame=1 funding=true official=true [corroborated] Pioneer Ventures Early-Stage Investment — Obscure European edtech and healthtech VC.
+DROP fame=1 funding=true official=true [corroborated] Premise Seed & Pre-Seed Fund — Obscure early-stage venture fund investing in AI.
+DROP fame=1 funding=true official=true [corroborated] Project Tailwind — Very niche AI safety philanthropy fund.
+DROP fame=1 funding=true official=true [corroborated] Pula Xcelerator — Niche agritech advisory accelerator, relatively unknown program.
+DROP fame=1 funding=true official=true [corroborated] Qino Cyber Capital — Extremely niche venture fund targeting Israeli cybersecurity founders.
+DROP fame=1 funding=true official=true [corroborated] QuantumSavanna VC — Very obscure DeepTech-focused venture firm in Africa.
+DROP fame=1 funding=true official=true [corroborated] Qubits Ventures — Very niche quantum and deeptech pre-seed VC.
+DROP fame=1 funding=true official=true [corroborated] RNK.VC Funding — Obscure early-stage fund for deep tech and biology.
+DROP fame=1 funding=true official=true [corroborated] Roadster Capital Pitch — Little-known seed investor targeting national security and industrial base.
+DROP fame=1 funding=true official=true [corroborated] Runtime Ventures Investment Program — Obscure pre-seed venture capital firm for cybersecurity.
+DROP fame=1 funding=true official=true [corroborated] Savyon Ventures Seed — Obscure early-stage venture capital firm.
+DROP fame=1 funding=true official=true [corroborated] Schebesta Ventures — Virtually unknown early-stage software venture fund.
+DROP fame=1 funding=true official=true [corroborated] Scion Ventures — Obscure venture builder and pre-seed fund.
+DROP fame=1 funding=true official=true [corroborated] Scrub Capital Investment — Early-stage healthcare venture capital firm.
+DROP fame=1 funding=true official=true [corroborated] Seven Hill Ventures — Extremely obscure early-stage cybersecurity investor.
+DROP fame=1 funding=true official=true [corroborated] Sophon Capital Investment — Obscure angel fund focusing on AI compounding systems.
+DROP fame=1 funding=true official=true [corroborated] Suhail Ventures Fund — Obscure venture capital fund focused on the MENA region.
+DROP fame=1 funding=true official=true [corroborated] Tess Ventures — Little-known boutique VC investing in AI and deep tech.
+DROP fame=1 funding=true official=true [corroborated] The Accelerate Program — Highly obscure and unknown early-stage accelerator program.
+DROP fame=1 funding=true official=true [corroborated] The Explorer Fund — Very niche and obscure pre-seed AI and hardware fund.
+DROP fame=1 funding=true official=true [corroborated] Trampoline Ventures — Obscure impact and deep tech fund.
+DROP fame=1 funding=true official=true [corroborated] Trustee Accelerator Cohorte — Obscure French accelerator with minimal global recognition.
+DROP fame=1 funding=true official=true [corroborated] Twin Track Ventures — Obscure venture fund backing NATO-aligned dual-use deep tech.
+DROP fame=1 funding=true official=true [corroborated] VYTE Investment — Relatively obscure deep tech venture firm.
+DROP fame=1 funding=true official=true [corroborated] Varion Ventures — Relatively unknown VC investing in technical founders.
+DROP fame=1 funding=true official=true [corroborated] Ventures by Startups House - Attliq Program — Obscure local startup program in Saudi Arabia.
+DROP fame=1 funding=true official=true [corroborated] Whiteboard Venture Partners — Very obscure pre-seed cybersecurity venture fund.
+DROP fame=1 funding=true official=true [corroborated] Wolfpack Labs Venture Studio — Early-stage venture studio and fund in India.
+DROP fame=1 funding=true official=true [corroborated] X1 Grant Program — Highly obscure Web3 grant program for X1 EcoChain.
+DROP fame=1 funding=true official=true [corroborated] Zero Shot Fund — Niche and relatively obscure AI venture fund.
+DROP fame=1 funding=true official=true [official] DEFTECH Incubation Program — Niche university-backed defense tech program in Pakistan.
+DROP fame=2 funding=false official=false [corroborated] Acumen Academy Green RISE Africa Fellowship — Leadership program with no direct startup funding; non-official link.
+DROP fame=2 funding=false official=false [corroborated] Capital One Mobility Accelerator — Sponsored news article about niche corporate program.
+DROP fame=2 funding=false official=false [corroborated] IFE Launch — Third-party directory link. No explicit direct funding mentioned.
+DROP fame=2 funding=false official=true [corroborated] 2Gether-International Startup Accelerator — Niche program for founders with disabilities.
+DROP fame=2 funding=false official=true [corroborated] AG1 Residency — Niche residency program offering free housing and coworking.
+DROP fame=2 funding=false official=true [corroborated] AI Ecosystem Accelerator Programme — University-led Irish program without direct financial investment.
+DROP fame=2 funding=false official=true [corroborated] Agtech Accelerator — Niche Canadian agtech program with official link.
+DROP fame=2 funding=false official=true [corroborated] Colectivo Jaguara — Early-stage angel investment syndicate in Latin America.
+DROP fame=2 funding=false official=true [corroborated] DEFINE — Local Estonian healthtech program offering mentorship but no direct funding.
+DROP fame=2 funding=false official=true [corroborated] Defense Angels — Angel club connecting startups with defense investors; no direct funding.
+DROP fame=2 funding=false official=true [corroborated] Emprelatam Accelerate — Equity-free program providing mentorship and perks without direct funding.
+DROP fame=2 funding=false official=true [corroborated] Google for Startups Gemini Founders Forum: Cybersecurity — Google forum focused on mentorship, no direct funding.
+DROP fame=2 funding=false official=true [corroborated] Health Founders Accelerator — Baltic healthtech accelerator focusing on mentorship without direct funding.
+DROP fame=2 funding=false official=true [corroborated] Healthcare Robotics Startup Catalyst — Support and connections, no direct cash funding.
+DROP fame=2 funding=false official=true [corroborated] Kong for Startups — Niche program offering Konnect platform credits, not cash.
+DROP fame=2 funding=false official=true [corroborated] Launchpad Founder Residency — Residency offering workspace and mentorship without guaranteed cash funding.
+DROP fame=2 funding=false official=true [corroborated] Makers Fellowship — Educational community fellowship; does not provide direct financial capital.
+DROP fame=2 funding=false official=true [corroborated] MassRobotics Healthcare Robotics Catalyst Program — Niche accelerator offering mentorship, no direct funding.
+DROP fame=2 funding=false official=true [corroborated] Nebius AI Lift — Emerging AI cloud provider offering infrastructure credits, not cash.
+DROP fame=2 funding=false official=true [corroborated] Outliers Fellowship Program — Operator preparation and placement program by Outliers VC.
+DROP fame=2 funding=false official=true [corroborated] PY10 — LatAm pre-seed program that does not offer cash.
+DROP fame=2 funding=false official=true [corroborated] Physical AI Fellowship — Mentorship and credits program without cash funding.
+DROP fame=2 funding=false official=true [corroborated] Savant Residency — SF residency program; no direct capital funding indicated.
+DROP fame=2 funding=false official=true [corroborated] Springboard Health Angels — Angel syndicate; does not invest direct proprietary fund capital.
+DROP fame=2 funding=false official=true [corroborated] Trail Angel Grant — In-kind grant covering lab space, no direct cash funding.
+DROP fame=2 funding=false official=true [corroborated] URB Incubator — Niche Dubai-based urban technology incubator.
+DROP fame=2 funding=false official=true [corroborated] Velocity Fellowship — Swedish travel fellowship that covers trip costs but no direct funding.
+DROP fame=2 funding=false official=true [corroborated] Viam Launchpad — Niche robotics platform offering only platform credits.
+DROP fame=2 funding=false official=true [corroborated] Web3Bridge Founders Residency — Niche developer residency providing accommodation, not investment.
+DROP fame=2 funding=false official=true [corroborated] resist.vc — Climate resilience angel syndicate investing at early stages.
+DROP fame=2 funding=false official=true [official] Catalyst Accelerator Programme — Niche UK biofilm accelerator offering mentoring but no direct funding.
+DROP fame=2 funding=false official=true [official] DesignX Dubai — Niche MIT-led sustainable growth program in Dubai.
+DROP fame=2 funding=false official=true [official] Dual-Use Venture Incubator — MIT program helping startups apply for external grants.
+DROP fame=2 funding=false official=true [official] Road2 Accelerator — Niche government-backed program for Israeli veterans with no funding details.
+DROP fame=2 funding=false official=true [official] Tokyo PMF·GTM Program — Korean government market-entry program without direct cash.
+DROP fame=2 funding=false official=true [official] USC EdTech Accelerator — University program offering mentorship and support but no cash funding.
+DROP fame=2 funding=false official=true [official] USC Education Technology Accelerator — Provides educational ecosystem support without direct financial investment.
+DROP fame=2 funding=false official=true [official] Urban SustaInnovator — Niche, zero-equity sustainability accelerator by Singapore Management University.
+DROP fame=2 funding=false official=true [trusted] Physical AI Growth Lab — Offers mentorship and cloud credits, but no direct capital.
+DROP fame=2 funding=true official=false [corroborated] Africa Energy Entrepreneurship Award — Clean energy grant, but link is third-party news.
+DROP fame=2 funding=true official=false [corroborated] Aspire Ignite — Program by Southeast Asian fintech Aspire, but URL is a directory.
+DROP fame=2 funding=true official=false [corroborated] BTCFi & Payments Fellowship — Substack article link rather than an official program website.
+DROP fame=2 funding=true official=false [corroborated] Bavarian Programme for Technology-Oriented Start-ups — Regional Bavarian grant program; link is a directory.
+DROP fame=2 funding=true official=false [corroborated] Bayer Foundation Women Entrepreneurs Award — Award program, but URL is third-party directory.
+DROP fame=2 funding=true official=false [corroborated] BlueDot Impact: Career Transition Grants — BlueDot grant program, but URL is a directory.
+DROP fame=2 funding=true official=false [corroborated] BlueDot Impact: Short Timelines Orientation Fund — BlueDot program, URL points to directory.
+DROP fame=2 funding=true official=false [corroborated] Capitalize VC — Link is a blog post spotlight, not the official site.
+DROP fame=2 funding=true official=false [corroborated] Challenger Pitch for Health — Australian health-tech competition, but link is an aggregator site.
+DROP fame=2 funding=true official=false [corroborated] EDII-TN Innovation Voucher Program — AIC RAISE Hardware — Regional Indian program listed on a directory site.
+DROP fame=2 funding=true official=false [corroborated] ELEVATE NxT — Indian state-backed grant, link is third-party.
+DROP fame=2 funding=true official=false [corroborated] EUDIS Business Accelerator — Link is a regional German portal, not the official EU site.
+DROP fame=2 funding=true official=false [corroborated] Exel by Merak Gaming Accelerator — Same Saudi gaming program, but URL points to news media.
+DROP fame=2 funding=true official=false [corroborated] GATEWAY49 — Local German accelerator, link is a third-party portal.
+DROP fame=2 funding=true official=false [corroborated] GETAccelerated — Nigerian startup initiative, but link points to a news outlet.
+DROP fame=2 funding=true official=false [corroborated] Lightcone Commons — EA/AI safety grant coordinator; URL is a directory.
+DROP fame=2 funding=true official=false [corroborated] M8 Ventures Fund — Niche ANZ seed fund, but link goes to a directory.
+DROP fame=2 funding=true official=false [corroborated] Manta Ray Venture Fund — Global venture fund; URL is a partner event page.
+DROP fame=2 funding=true official=false [corroborated] Mapleblock Capital — Niche crypto fund, URL goes to a directory.
+DROP fame=2 funding=true official=false [corroborated] Merak Capital — Saudi venture capital firm linked via pitch portal.
+DROP fame=2 funding=true official=false [corroborated] NINJA Innovation Bridge – East-West — JICA's African startup initiative, but link is a news website.
+DROP fame=2 funding=true official=false [corroborated] Newpath Partners Investment — URL points to a third-party event listing, not official site.
+DROP fame=2 funding=true official=false [corroborated] Qualcomm AI Program for Innovators APAC — Incubation program by Qualcomm; link is a third-party news site.
+DROP fame=2 funding=true official=false [corroborated] R&D Experience Grant — Niche NZ student R&D grant listed on a third-party site.
+DROP fame=2 funding=true official=false [corroborated] Sentient Foundation Open Source AGI Grant Program — Sentient program, but link goes to Australian directory.
+DROP fame=2 funding=true official=false [corroborated] Start?Grant! — Regional Bavarian grant program; link is a directory.
+DROP fame=2 funding=true official=false [corroborated] TATWIR-Startup — Niche Moroccan government subsidy on directory site.
+DROP fame=2 funding=true official=false [corroborated] Tech Start — Moroccan state grant, link is third-party directory.
+DROP fame=2 funding=true official=false [corroborated] Turbine Capital — Niche VC fund; link redirects to Sting's website.
+DROP fame=2 funding=true official=false [corroborated] Wave Rebellion Grant Program — Niche Nordic grant; URL is a tech news article, not official.
+DROP fame=2 funding=true official=false [corroborated] Акселератор ФРИИ и METASCAN — Link points to an IT news database, not the program.
+DROP fame=2 funding=true official=false [official] Commonwealth Startup Fellowship — Program by Imperial College, but URL is a news article.
+DROP fame=2 funding=true official=false [official] Frontier AI: SME Champions, Phase 1 — Niche UK government AI competition; link is the general portal.
+DROP fame=2 funding=true official=false [official] Increasing Energy Efficiency of AI Systems Strand 2 — Niche Innovate UK competition strand; link is a directory.
+DROP fame=2 funding=true official=false [official] Innovation Connect Programme — Local UK regional program; link is a directory listing.
+DROP fame=2 funding=true official=false [official] Next Frontier Robotics Challenge — SPRIND challenge listed on EU portal website.
+DROP fame=2 funding=true official=false [official] The Alignment Project — High-value AI safety fund, but links to university PDF.
+DROP fame=2 funding=true official=false [trusted] Firestarter Grant Program — Niche micro-grant program hosted on Arbitrum's community forum.
+DROP fame=2 funding=true official=true [corroborated] 100 Ventures — Saudi early-stage firm providing funding and engineering support.
+DROP fame=2 funding=true official=true [corroborated] 1842 Fund — Notre Dame-affiliated early-stage venture fund.
+DROP fame=2 funding=true official=true [corroborated] 27V Founder Fellowship — Small EdTech fellowship from an obscure fund.
+DROP fame=2 funding=true official=true [corroborated] 519 Growth Fund — Local, niche angel fund serving Southwestern Ontario tech startups.
+DROP fame=2 funding=true official=true [corroborated] ADIV Startup Funding — Niche VC firm investing in aerospace and defense tech.
+DROP fame=2 funding=true official=true [corroborated] AI for Science & Safety Nodes RFP — Niche research grant from the Foresight Institute.
+DROP fame=2 funding=true official=true [corroborated] AIN Ventures — Niche venture fund focused on veteran-led and dual-use startups.
+DROP fame=2 funding=true official=true [corroborated] AYA Innovation Challenge — Regional digital health challenge in Ghana with substantial grant funding.
+DROP fame=2 funding=true official=true [corroborated] Abstraction Capital — Specialist venture capital fund investing in developer tools.
+DROP fame=2 funding=true official=true [corroborated] Activate Venture Partners HealthTech Fund — Tech-enabled health and applied technology venture capital fund.
+DROP fame=2 funding=true official=true [corroborated] Aethir Ecosystem Fund — Relatively niche Web3 ecosystem fund offering token grants.
+DROP fame=2 funding=true official=true [corroborated] AgriTech Challenge Pro — Prominent Ghanaian agricultural entrepreneurship program.
+DROP fame=2 funding=true official=true [corroborated] Aliyah Ventures Pre-Seed & Seed Investment — Niche micro-VC fund targeting immigrant founders in Israel.
+DROP fame=2 funding=true official=true [corroborated] Altitude Lab Winter — Localized healthcare and biotech incubator based in Utah.
+DROP fame=2 funding=true official=true [corroborated] Amino Collective — Early-stage health and biotech venture capital firm.
+DROP fame=2 funding=true official=true [corroborated] Analog Ventures Seed Fund — Niche early-stage technology VC firm based in Singapore.
+DROP fame=2 funding=true official=true [corroborated] Anza Seed Fund II — Niche Southern and Eastern African regional venture firm.
+DROP fame=2 funding=true official=true [corroborated] Apex Growth Accelerator — Niche Cardano accelerator offering funding for post-product startups.
+DROP fame=2 funding=true official=true [corroborated] Appreciate Capital — Relatively niche venture fund investing in Indian frontier tech.
+DROP fame=2 funding=true official=true [corroborated] Araya Ventures — Early-stage micro-VC firm operating in Southeast Asia.
+DROP fame=2 funding=true official=true [corroborated] Atypical Ventures — Early-stage boutique VC backing deep tech.
+DROP fame=2 funding=true official=true [corroborated] Aurelia Ventures Inception Fund — Niche early-stage investor focusing on B2B SaaS.
+DROP fame=2 funding=true official=true [corroborated] Auxilium and MBI Life Sciences Accelerator — Niche Massachusetts-based biotech accelerator with large investment.
+DROP fame=2 funding=true official=true [corroborated] BY Venture Partners Fund — Global early-stage venture capital firm with moderate recognition.
+DROP fame=2 funding=true official=true [corroborated] Beamline Accelerator — Niche European cleantech accelerator providing direct investment.
+DROP fame=2 funding=true official=true [corroborated] Beta Boom Cybersecurity Fund — Known pre-seed fund, though this cyber focus is niche.
+DROP fame=2 funding=true official=true [corroborated] BioTools Innovator Vanguard - ReadyDetect: Blood Sampling Prototype Stage — Highly specific prototype development competition under BioTools.
+DROP fame=2 funding=true official=true [corroborated] Biotech Booster Level 2 Proof-of-Concept — Regional Dutch biotech initiative with substantial milestone-based funding.
+DROP fame=2 funding=true official=true [corroborated] Black Nova VC Fund — Niche B2B SaaS investment fund in Australia.
+DROP fame=2 funding=true official=true [corroborated] BlueDot Career Transition Grant — AI safety education group; grants for career transitions.
+DROP fame=2 funding=true official=true [corroborated] BlueDot Rapid Grants — Duplicate of BlueDot's rapid grant program.
+DROP fame=2 funding=true official=true [corroborated] Campus Fund — Niche student-focused accelerator and venture fund in Europe.
+DROP fame=2 funding=true official=true [corroborated] Canton Foundation Grants Program — Niche developer grants program specifically for the Canton network.
+DROP fame=2 funding=true official=true [corroborated] Carao Ventures Fund — Early-stage VC focused on Central and Latin American startups.
+DROP fame=2 funding=true official=true [corroborated] Cardano PRIME — Niche grant program specifically for DeFi protocols on Cardano.
+DROP fame=2 funding=true official=true [corroborated] Career Transition Grants — Duplicate entry for BlueDot's career grants.
+DROP fame=2 funding=true official=true [corroborated] Catapult Ventures Seed & Pre-Seed — Niche hardware and AI seed fund.
+DROP fame=2 funding=true official=true [corroborated] Catapult: Inclusion SE Asia 3.0 — Niche Luxembourg-backed ASEAN fintech program with fund access.
+DROP fame=2 funding=true official=true [corroborated] Chris and Summer Gibson Founder Fellowship — Utah-based biotech incubator offering direct founder stipend.
+DROP fame=2 funding=true official=true [corroborated] Cleo Capital Cybersecurity Accelerator — Cybersecurity program run by early-stage VC Cleo Capital.
+DROP fame=2 funding=true official=true [corroborated] Climate Tech Fellowship — Newer NYC-based climate coalition program, relatively low profile.
+DROP fame=2 funding=true official=true [corroborated] Co Ventures Pre-Seed Fund — Niche Australian pre-seed fund founded by Maxine Minter.
+DROP fame=2 funding=true official=true [corroborated] Cocokind Impact Foundation — Small grant initiative run by a skincare brand.
+DROP fame=2 funding=true official=true [corroborated] Commercialization and Investment Readiness Microgrant — Regional microgrant program for British Columbia-based startups.
+DROP fame=2 funding=true official=true [corroborated] Create AI Agents Championship — New niche government competition with official site.
+DROP fame=2 funding=true official=true [corroborated] D3 Venture Fund — Niche early-stage defense tech fund active in Europe.
+DROP fame=2 funding=true official=true [corroborated] DART Ventures Investment Program — Small European-American deep tech seed VC.
+DROP fame=2 funding=true official=true [corroborated] DHI Marktvalidatie voor start-ups — Niche Dutch government subsidy for international expansion.
+DROP fame=2 funding=true official=true [corroborated] DIG Ventures Fund III — European SaaS and AI-focused venture capital fund.
+DROP fame=2 funding=true official=true [corroborated] Dangerous Ventures Investment — Early-stage venture capital firm backing climate startups.
+DROP fame=2 funding=true official=true [corroborated] Decasonic Investment — Early-stage venture firm investing in Web3 and AI.
+DROP fame=2 funding=true official=true [corroborated] Decelera Americas — Decelera's American expansion offering potential investment in Mexico.
+DROP fame=2 funding=true official=true [corroborated] EIF Catalyst — Edtech-focused impact program offering seed-stage investment capital.
+DROP fame=2 funding=true official=true [corroborated] EPIC-X Open for Women-Led Deep Tech Startups — Niche EU acceleration program for women-led startups.
+DROP fame=2 funding=true official=true [corroborated] EU-LAC Digital Accelerator — Niche EU-LAC collaboration program with small POC grants.
+DROP fame=2 funding=true official=true [corroborated] EWOR Fellowship — Niche European entrepreneurship fellowship offering startup funding.
+DROP fame=2 funding=true official=true [corroborated] EWOR Founder Fellowship — European platform offering entrepreneurship education and venture backing.
+DROP fame=2 funding=true official=true [corroborated] EWOR Ideation Fellowship — Virtual fellowship by EWOR with optional pre-seed funding.
+DROP fame=2 funding=true official=true [corroborated] Eir Ventures — Nordic life sciences and healthcare venture capital fund.
+DROP fame=2 funding=true official=true [corroborated] Elev X! Ignite — Corporate-backed program from NEC, less widely known.
+DROP fame=2 funding=true official=true [corroborated] Empirical Ventures Fund — Recent deep tech venture fund based in the UK.
+DROP fame=2 funding=true official=true [corroborated] Exel Gaming Accelerator — New Saudi Arabian gaming accelerator providing funding and mentorship.
+DROP fame=2 funding=true official=true [corroborated] Exel by Merak — Gaming accelerator by Saudi-based Merak Capital offering startup funding.
+DROP fame=2 funding=true official=true [corroborated] FCA Venture Partners Investment — Digital health and healthcare IT venture capital firm.
+DROP fame=2 funding=true official=true [corroborated] Flag Capital — Relatively new pre-seed and seed fund focused on AI.
+DROP fame=2 funding=true official=true [corroborated] Flare Grants Program — Niche ecosystem grant program providing financial support.
+DROP fame=2 funding=true official=true [corroborated] Flori Ventures Fund — Early-stage fund focused on climate and ReFi.
+DROP fame=2 funding=true official=true [corroborated] Founders Launchpad — Incubator and pre-seed fund active in the Philippines.
+DROP fame=2 funding=true official=true [corroborated] Foundry by — Niche Saudi AI fintech incubator offering up to 1M SAR.
+DROP fame=2 funding=true official=true [corroborated] Gamecity Hamburg Prototype Funding — Local public funding program for game developers in Hamburg.
+DROP fame=2 funding=true official=true [corroborated] Genesis Pre-Accelerator — Cardano-specific pre-accelerator program with niche ecosystem fame.
+DROP fame=2 funding=true official=true [corroborated] Global Innovation Challenge — Global social entrepreneurship grant challenge for youth.
+DROP fame=2 funding=true official=true [corroborated] Global Startup Commercialization Program — Korean government initiative offering commercialization grants to foreign startups.
+DROP fame=2 funding=true official=true [corroborated] Green Flag Ventures — Niche fund investing in Ukrainian defense and dual-use startups.
+DROP fame=2 funding=true official=true [corroborated] Hanse Ventures Company Builder & Seed Investment — Hamburg-based company builder and seed investor.
+DROP fame=2 funding=true official=true [corroborated] Hash3 Fund — Niche crypto-native early-stage venture capital fund.
+DROP fame=2 funding=true official=true [corroborated] Horizon Capital Pre-Seed & Seed Investment — Niche venture capital firm focusing on early-stage Israeli startups.
+DROP fame=2 funding=true official=true [corroborated] I'M IN Accelerator Programme — Niche accelerator offering funding to Black-owned South African startups.
+DROP fame=2 funding=true official=true [corroborated] I'M IN Ideation Programme — South African incubator offering equity-free grants to female students.
+DROP fame=2 funding=true official=true [corroborated] I'M IN Pre-Accelerator — Local pre-accelerator for South African black women entrepreneurs.
+DROP fame=2 funding=true official=true [corroborated] IDEA Innovation Center Startup Program — Localized incubator program based in Cyprus.
+DROP fame=2 funding=true official=true [corroborated] IGNITE Program — Localized corporate CSR grant program in India.
+DROP fame=2 funding=true official=true [corroborated] IGNITE — Small, highly localized UK social entrepreneurship grant competition.
+DROP fame=2 funding=true official=true [corroborated] Identity.vc — Niche European VC focused exclusively on LGBTQ+ led startups.
+DROP fame=2 funding=true official=true [corroborated] Impact Shakers Ventures — European impact program and micro-fund backing diverse startups.
+DROP fame=2 funding=true official=true [corroborated] InHealth Ventures Pitch Submission — Health and life sciences venture capital firm.
+DROP fame=2 funding=true official=true [corroborated] Innova CFI — Argentine public financing program, niche outside the country.
+DROP fame=2 funding=true official=true [corroborated] Innovation Asset Collective Grant — Niche Canadian IP and patent fund for cleantech.
+DROP fame=2 funding=true official=true [corroborated] Inovexus Founders Club — Niche transatlantic accelerator for tech startups.
+DROP fame=2 funding=true official=true [corroborated] Intempo Ventures — Small investment firm bridging Israeli and Spanish startup ecosystems.
+DROP fame=2 funding=true official=true [corroborated] IronGate Venture Capital — Venture capital firm investing in national security and dual-use tech.
+DROP fame=2 funding=true official=true [corroborated] Irregular Expressions — Niche developer tools and infrastructure venture fund.
+DROP fame=2 funding=true official=true [corroborated] Jameel Deeptech Initiative — Official deeptech initiative by Community Jameel offering grant prizes.
+DROP fame=2 funding=true official=true [corroborated] Julian Capital Deeptech Seed Fund — Early-stage seed fund backing deeptech startups.
+DROP fame=2 funding=true official=true [corroborated] Lithosphere Developer Ecosystem Grant Program — Niche AI-native blockchain developer grants program from KaJ Labs.
+DROP fame=2 funding=true official=true [corroborated] Loggerhead Ventures Pitch — Greek climate tech venture capital fund.
+DROP fame=2 funding=true official=true [corroborated] M8 Ventures Pre-Seed & Seed Investment — Niche pre-seed and seed VC firm in Australia.
+DROP fame=2 funding=true official=true [corroborated] MGV Capital — Niche US/APAC pre-seed fund focusing on physical industries.
+DROP fame=2 funding=true official=true [corroborated] MISUMI Ventures — CVC arm of manufacturing giant Misumi investing in hardware.
+DROP fame=2 funding=true official=true [corroborated] Maple Bridge Ventures Pitch — Niche Canadian venture fund investing in immigrant founders.
+DROP fame=2 funding=true official=true [corroborated] Maple Bridge Ventures — Niche Canadian venture fund investing in immigrant founders.
+DROP fame=2 funding=true official=true [corroborated] Marketplace Capital — Niche micro-VC fund investing in marketplace and network startups.
+DROP fame=2 funding=true official=true [corroborated] Merck Digital Sciences Studio Canada — Niche healthcare accelerator with pre-seed funding.
+DROP fame=2 funding=true official=true [corroborated] Mercor Safety Research Grants — AI recruiting platform offering safety research grants.
+DROP fame=2 funding=true official=true [corroborated] Mercuri.VC Seed & Pre-Seed Investment — Niche UK VC investing in media, entertainment, and AI.
+DROP fame=2 funding=true official=true [corroborated] MindCET Capital — EdTech innovation center and fund, niche globally.
+DROP fame=2 funding=true official=true [corroborated] Mitre Ventures — Niche US-based life sciences early-stage venture fund.
+DROP fame=2 funding=true official=true [corroborated] NOVA Fellows Program — Niche global philanthropic program for university game graduates.
+DROP fame=2 funding=true official=true [corroborated] New North Ventures Pitch — Niche US venture fund investing in national security tech.
+DROP fame=2 funding=true official=true [corroborated] NextFab Ventures Capital — Niche US physical product and hardware seed fund.
+DROP fame=2 funding=true official=true [corroborated] Niu Ventures Investment — Cross-border early-stage venture capital firm.
+DROP fame=2 funding=true official=true [corroborated] Nordic Ignite Pre-Seed Investment — Niche pre-seed investment network operating in the Nordics.
+DROP fame=2 funding=true official=true [corroborated] Nordic Startup School Acceleration Program — Niche Finnish/Nordic accelerator offering mentoring and investment access.
+DROP fame=2 funding=true official=true [corroborated] ORUK MSK Innovation Accelerator Programme — Niche UK musculoskeletal medical technology accelerator offering investment.
+DROP fame=2 funding=true official=true [corroborated] Ocean Enterprise Accelerator — Niche blue economy accelerator providing non-dilutive grant funding.
+DROP fame=2 funding=true official=true [corroborated] One Line VC — A highly specialized venture firm focusing on dual-use technology.
+DROP fame=2 funding=true official=true [corroborated] Open Source AGI Grant Program — Another listing for Sentient Foundation's AGI grants.
+DROP fame=2 funding=true official=true [corroborated] Open Source AGI Grant Programme — AI-focused grant program from a newer foundation.
+DROP fame=2 funding=true official=true [corroborated] Open Source AGI Grant and Investment Program — Sentient Foundation's AGI initiative offering funding.
+DROP fame=2 funding=true official=true [corroborated] Open Source Sustainability Fund — Provides funding and support to maintainers of critical open-source.
+DROP fame=2 funding=true official=true [corroborated] Orbital Edge Accelerator Program — Incredible funding and space flight opportunities, but highly niche.
+DROP fame=2 funding=true official=true [corroborated] Outlast Fund — Niche Nordic/Baltic early-stage venture capital fund.
+DROP fame=2 funding=true official=true [corroborated] Outliers Fellowship — Niche student fellowship offering paid internships in Saudi Arabia.
+DROP fame=2 funding=true official=true [corroborated] Oya Seed Investment — Local Belgian micro-VC focusing on early-stage impact startups.
+DROP fame=2 funding=true official=true [corroborated] Parallel Venture Capital — Niche US early-stage venture fund investing in defense.
+DROP fame=2 funding=true official=true [corroborated] Pharos Builder Base Camp — Niche builder program for developers on the Pharos network.
+DROP fame=2 funding=true official=true [corroborated] Pioneers Track — Niche European pre-seed program; not to be confused with Pioneer.app.
+DROP fame=2 funding=true official=true [corroborated] Pixels — Pre-seed gaming initiative by Lumikai Fund.
+DROP fame=2 funding=true official=true [corroborated] Planet Foundamentals — Niche social impact accelerator based in Italy.
+DROP fame=2 funding=true official=true [corroborated] Platinum Program — Niche biotech program from Mission BioCapital.
+DROP fame=2 funding=true official=true [corroborated] Pocketful Launchpad — Indian incubator offering seed funding for wealthtech startups.
+DROP fame=2 funding=true official=true [corroborated] Possible Ventures Investment — European deep tech VC investing in pre-seed and seed.
+DROP fame=2 funding=true official=true [corroborated] Pre-seed/Seed Fund — Niche boutique venture collective investing in AI startups.
+DROP fame=2 funding=true official=true [corroborated] Prezenti Anchor Pool — Niche grant program specifically for Celo blockchain developers.
+DROP fame=2 funding=true official=true [corroborated] Prezenti grants for Celo builders — Community grant program specifically for the Celo blockchain ecosystem.
+DROP fame=2 funding=true official=true [corroborated] Pulse Program — Indian SaaS/fintech platform, niche local awareness.
+DROP fame=2 funding=true official=true [corroborated] Purdue Innovates Accelerator — University-specific accelerator limited mainly to Purdue affiliates.
+DROP fame=2 funding=true official=true [corroborated] PurposeTech Fund — CEE-focused pre-seed fund backing impact-driven technology startups.
+DROP fame=2 funding=true official=true [corroborated] REACT 2.0 DIFEC Window 1: Growing Digital Innovation — Niche African renewable energy grant programme on its official site.
+DROP fame=2 funding=true official=true [corroborated] Rapid Grants — Fast grants for AI safety and biosecurity projects.
+DROP fame=2 funding=true official=true [corroborated] Reign Ventures — Niche US-based seed venture firm investing in tech.
+DROP fame=2 funding=true official=true [corroborated] Rhino Impact Fund — Niche VC fund targeting early-stage startups in frontier markets.
+DROP fame=2 funding=true official=true [corroborated] RootCamp Accelerator & Incubation Program — Agritech accelerator in Germany offering funding.
+DROP fame=2 funding=true official=true [corroborated] Roselake Ventures Early-Stage Fund — Emerging markets VC fund investing via SAFE checks.
+DROP fame=2 funding=true official=true [corroborated] Ruthless For Good Fund — Niche venture fund targeting impact and education tech startups.
+DROP fame=2 funding=true official=true [corroborated] Ruthless For Good Investment Fund — Niche impact-focused venture fund targeting underserved tech sectors.
+DROP fame=2 funding=true official=true [corroborated] SAFC Digital Games Fund — Local Australian state government grant for game developers.
+DROP fame=2 funding=true official=true [corroborated] SCRA Startup & Acceleration Grants — State-specific grant program limited to South Carolina.
+DROP fame=2 funding=true official=true [corroborated] SEEDRA Ventures Seed Fund — Local Saudi Arabian venture capital fund.
+DROP fame=2 funding=true official=true [corroborated] Sadu Capital VC — Niche Saudi venture capital firm backing MENA startups.
+DROP fame=2 funding=true official=true [corroborated] Sahara Impact Fund — Regional social impact fund providing grants in Africa.
+DROP fame=2 funding=true official=true [corroborated] Savant Pre-Seed Fund — Specialized pre-seed fund for physical AI and robotics.
+DROP fame=2 funding=true official=true [corroborated] Schema Ventures — Niche fund focused on developer tools and infrastructure.
+DROP fame=2 funding=true official=true [corroborated] Seed Grants — Niche seed grants for AI safety and biosecurity projects.
+DROP fame=2 funding=true official=true [corroborated] Shine Programme — Fellowship program by Swiss Re with small validation grant.
+DROP fame=2 funding=true official=true [corroborated] Simpact Ventures — Polish impact venture capital fund backed by European funds.
+DROP fame=2 funding=true official=true [corroborated] Smart Africa Markets for All - Impact Incubator — Regional African incubator offering milestone-based grants.
+DROP fame=2 funding=true official=true [corroborated] Snapmaker U1 Innovation Fund — Phase 2 — Niche 3D printing hardware manufacturer cash competition.
+DROP fame=2 funding=true official=true [corroborated] Stellar — Niche Australian early-stage program offering modest investment.
+DROP fame=2 funding=true official=true [corroborated] Supera Capital Investments — Niche Brazilian venture capital fund investing in early-stage startups.
+DROP fame=2 funding=true official=true [corroborated] THE QUEST — French program targeting young founders with pre-seed investment.
+DROP fame=2 funding=true official=true [corroborated] Teamworthy Founder Fellowship — Niche pre-seed fellowship by US VC Teamworthy.
+DROP fame=2 funding=true official=true [corroborated] The .tech No Excuses Fund — Domain registry offering cash grants for builders.
+DROP fame=2 funding=true official=true [corroborated] The Anandi Fellowship — Corporate-backed fellowship focused on Indian student founders.
+DROP fame=2 funding=true official=true [corroborated] The Build Programme — Regional South African hardware and deep-tech incubator.
+DROP fame=2 funding=true official=true [corroborated] The Continent Venture Partners — Niche venture firm targeting early-stage African startups.
+DROP fame=2 funding=true official=true [corroborated] The Cybersecurity Accelerator Program — Government-backed local initiative for Emirati security founders.
+DROP fame=2 funding=true official=true [corroborated] The Monastery — Crypto accelerator offering significant $2M SAFE investment.
+DROP fame=2 funding=true official=true [corroborated] The Push by Bitso Business — Niche stablecoin accelerator program by LatAm's Bitso.
+DROP fame=2 funding=true official=true [corroborated] The Radical Fund — Southeast Asian early-stage VC focused exclusively on climate tech.
+DROP fame=2 funding=true official=true [corroborated] Tidal River Fund — Local Connecticut angel fund supporting diverse and impact founders.
+DROP fame=2 funding=true official=true [corroborated] Tomcat Factory — Small-scale European B2B SaaS accelerator with low visibility.
+DROP fame=2 funding=true official=true [corroborated] True Zero Global Prize — Niche sustainability prize program run by SparkLabs.
+DROP fame=2 funding=true official=true [corroborated] Twenty Seven Ventures — Small, niche EdTech and future of work micro-VC.
+DROP fame=2 funding=true official=true [corroborated] Twig Ventures — Niche Swedish early-stage investment firm.
+DROP fame=2 funding=true official=true [corroborated] Ugly Duckling Ventures — Niche Nordic micro-VC backing early-stage startups.
+DROP fame=2 funding=true official=true [corroborated] Untapped Ventures AI Fund — Niche early-stage AI venture studio and fund.
+DROP fame=2 funding=true official=true [corroborated] Urban Innovations Founder Residency — Regional climate venture studio offering operational support and sub-grants.
+DROP fame=2 funding=true official=true [corroborated] Velocity Accelerator — Regional Indiana agritech accelerator with cash prizes.
+DROP fame=2 funding=true official=true [corroborated] VentureIsrael Early-Stage Fund — Niche venture firm focused strictly on Israeli deep tech.
+DROP fame=2 funding=true official=true [corroborated] Village Seed Ventures Fund — Niche early-stage fund supporting African and diaspora founders.
+DROP fame=2 funding=true official=true [corroborated] WildField Ventures — Niche dual-use venture capital fund focusing on Ukrainian tech.
+DROP fame=2 funding=true official=true [corroborated] Yes/Detroit Innovation Challenge — Local Detroit innovation challenge offering funding.
+DROP fame=2 funding=true official=true [corroborated] Yonder Core Check — Specific investment criteria page of a niche marketplace fund.
+DROP fame=2 funding=true official=true [corroborated] Yonder — Niche early-stage venture fund focused on network-effect businesses.
+DROP fame=2 funding=true official=true [corroborated] Young Founders Fund — Niche fund targeting young founders under 26 in Europe.
+DROP fame=2 funding=true official=true [corroborated] focal Fund — Pre-seed VC firm investing in North American tech founders.
+DROP fame=2 funding=true official=true [corroborated] for Cybersecurity Startups — Venture capital arm of major Italian bank Intesa Sanpaolo.
+DROP fame=2 funding=true official=true [corroborated] i4Valley Accelerator & Investment Program — Niche Israeli incubator for industrial and physics AI startups.
+DROP fame=2 funding=true official=true [corroborated] iDICE Startup Bridge Growth Lab — Government-linked Nigerian growth lab offering investment.
+DROP fame=2 funding=true official=true [corroborated] w3.ventures — Niche European Web3 venture fund and community.
+DROP fame=2 funding=true official=true [corroborated] xdeck Venture Fund — Cologne-based early-stage fund focused on B2B and AI.
+DROP fame=3 funding=false official=false [corroborated] Kernel Fellowship — Peer-learning community; link is also not the official site.
+DROP fame=3 funding=false official=false [corroborated] NACO Fellowship Program — NACO is known, but program doesn't fund and link is F6S.
+DROP fame=3 funding=false official=false [corroborated] Silicon Catalyst Angels — Angel group associated with Silicon Catalyst; link is external platform.
+DROP fame=3 funding=false official=true [corroborated] AgeTech Collaborative Accelerator — Official portal for leading niche AgeTech ecosystem.
+DROP fame=3 funding=false official=true [corroborated] Anthropic AI for Science program — Anthropic is famous, but this program only offers API credits.
+DROP fame=3 funding=false official=true [corroborated] BioTools Innovator - Accelerator — Renowned accelerator, but the program itself offers no direct cash.
+DROP fame=3 funding=false official=true [corroborated] DRIVE TLV FastLane — Official site for prominent Israeli mobility hub accelerator.
+DROP fame=3 funding=false official=true [corroborated] Devin for Startups — Devin is famous, but this offers tool credits, not cash.
+DROP fame=3 funding=false official=true [corroborated] Edmund Hillary Fellowship — Well-known NZ fellowship for impact leaders, no direct funding.
+DROP fame=3 funding=false official=true [corroborated] FastLane — Known Israeli mobility hub program focusing on corporate matchmaking.
+DROP fame=3 funding=false official=true [corroborated] GTAN Angel Investment Network — Angel investor network matching startups with individual angel members.
+DROP fame=3 funding=false official=true [corroborated] Google Play Accelerator India — Google initiative providing equity-free support but no cash.
+DROP fame=3 funding=false official=true [corroborated] Nexus Program — Incubation curriculum from a prominent Abu Dhabi state fund.
+DROP fame=3 funding=false official=true [corroborated] Palmer Square — Accel-backed residency in SF; no direct monetary funding.
+DROP fame=3 funding=false official=true [corroborated] Paris Business Angels — Prominent French business angel network; does not invest fund capital.
+DROP fame=3 funding=false official=true [corroborated] Pulumi for Startups — Provides only Pulumi service credits.
+DROP fame=3 funding=false official=true [corroborated] Silicon Catalyst Accelerator — Semiconductor incubator offering in-kind credits but no direct cash.
+DROP fame=3 funding=false official=true [corroborated] Spacetech Program — Prominent Indian incubator program offering mentorship and funding connections.
+DROP fame=3 funding=false official=true [corroborated] The Orange DAO Program — YC alumni DAO program focusing on mentorship and demo days.
+DROP fame=3 funding=false official=true [corroborated] UK Space Agency Accelerator — UK government-backed program preparing space startups for investment.
+DROP fame=3 funding=false official=true [official] Global Startup Acceleration Program - StartX Flagship Entry Course — Japanese government-backed initiative for global expansion, non-funding.
+DROP fame=3 funding=false official=true [trusted] Accelerate Africa — Well-known African VC initiative but does not provide funding.
+DROP fame=3 funding=false official=true [trusted] Alchemy-Arbitrum Grant Program — Offers platform infrastructure credits rather than cash funding.
+DROP fame=3 funding=false official=true [trusted] Codex Open Source Fund — OpenAI initiative, but only provides API credits, not cash.
+DROP fame=3 funding=false official=true [trusted] F/ai at Station F — Station F program offering generous partner credits, not cash.
+DROP fame=3 funding=false official=true [trusted] The Vercel AI Accelerator — Highly visible but offers credits instead of cash funding.
+DROP fame=3 funding=false official=true [trusted] Visa Africa Fintech Accelerator — Visa corporate accelerator offers corporate partnership, not investment.
+DROP fame=3 funding=true official=false [corroborated] 1337 Ventures — Prominent Malaysian accelerator, but link is directory.
+DROP fame=3 funding=true official=false [corroborated] BIRD Cyber — BIRD cyber grant listed on third-party directory.
+DROP fame=3 funding=true official=false [corroborated] BIRD Homeland Security — Niche US-Israel HLS grant on third-party directory.
+DROP fame=3 funding=true official=false [corroborated] Civilization Ventures Investment — URL is a third-party event page instead of official website.
+DROP fame=3 funding=true official=false [corroborated] Draper Goren Blockchain — Famous blockchain fund but link is a third-party profile.
+DROP fame=3 funding=true official=false [corroborated] EIT Health Innovation Validation — EIT Health program, but link goes to third-party domain.
+DROP fame=3 funding=true official=false [corroborated] ELEVATE Minorities — Karnataka government scheme, but link points to a directory.
+DROP fame=3 funding=true official=false [corroborated] European Commission Innovation Fund : SME — Major EU fund, but link points to a third-party website.
+DROP fame=3 funding=true official=false [corroborated] European Innovation Council EIC Pathfinder — Well-known EU program, but link is third-party.
+DROP fame=3 funding=true official=false [corroborated] Founders, Inc. — Known SF accelerator, but URL is incorrect.
+DROP fame=3 funding=true official=false [corroborated] Green RISE East Africa Fellowship — URL is a directory listing, not the official site.
+DROP fame=3 funding=true official=false [corroborated] Hexa Sprint Pre-Seed Accelerator — Renowned European studio's program, but URL is a directory.
+DROP fame=3 funding=true official=false [corroborated] Ideation Incentive Program — IIA ideation grant listed on third-party site.
+DROP fame=3 funding=true official=false [corroborated] Inclusive Growth & Development Grant Challenge — The provided link is a fraudulent domain mimicking Visa.
+DROP fame=3 funding=true official=false [corroborated] Incubator Program — Government-backed incubator grant on third-party site.
+DROP fame=3 funding=true official=false [corroborated] Ingressive Capital — Well-known West African pre-seed fund, but URL is a directory.
+DROP fame=3 funding=true official=false [corroborated] Intelak — Known Dubai travel incubator on third-party site.
+DROP fame=3 funding=true official=false [corroborated] Israel Innovation Authority - Startup Fund and Fast-Track program — Official IIA program but hosted on directory website.
+DROP fame=3 funding=true official=false [corroborated] Iterative SF Fellowship — Iterative is known, but the link is a third-party directory.
+DROP fame=3 funding=true official=false [corroborated] KAUST TAQADAM Accelerator — Highly known regional accelerator, but the link is a directory.
+DROP fame=3 funding=true official=false [corroborated] Kepple Africa Ventures — Prominent Japanese-backed African fund; link is a directory.
+DROP fame=3 funding=true official=false [corroborated] Krafton India Gaming Incubator — Known in Indian gaming niche, but link is third-party.
+DROP fame=3 funding=true official=false [corroborated] Microtraction — Prominent Nigerian pre-seed investor, but website link is a directory.
+DROP fame=3 funding=true official=false [corroborated] NTDP — National Technology Development Program — Saudi government technology initiative, but link is a third-party directory.
+DROP fame=3 funding=true official=false [corroborated] Oraseya Capital Founder Pitch — Prominent Dubai-based fund, but link is directory resource.
+DROP fame=3 funding=true official=false [corroborated] Sheraa — Known in UAE, but link is third-party directory.
+DROP fame=3 funding=true official=false [corroborated] Skystar Capital — Directory link used instead of official website.
+DROP fame=3 funding=true official=false [corroborated] Social Startups Programme — Renowned Indian foundation program, but URL is third-party.
+DROP fame=3 funding=true official=false [corroborated] TandemLaunch Entrepreneur-in-Residence — Canadian deep-tech foundry is known, but URL is a directory.
+DROP fame=3 funding=true official=false [corroborated] Wave Ventures Fund III — Nordic pre-seed fund, but URL points to a news article.
+DROP fame=3 funding=true official=false [corroborated] vgames — Beamstart link is a directory, not the official site.
+DROP fame=3 funding=true official=false [official] Alchemist Chicago Deep Tech Accelerator — Alchemist is highly famous, but the website link is incorrect.
+DROP fame=3 funding=true official=true [corroborated] +VC — Well-established early-stage seed fund active across the MENA region.
+DROP fame=3 funding=true official=true [corroborated] 100x Impact Accelerator — LSE-backed global impact accelerator providing substantial growth capital.
+DROP fame=3 funding=true official=true [corroborated] 17 Sigma — Prominent LatAm VC fund backed by Ualá's founder.
+DROP fame=3 funding=true official=true [corroborated] 1835i Venture Capital — ANZ Bank's venture capital arm.
+DROP fame=3 funding=true official=true [corroborated] 212 Founders — Prominent Moroccan accelerator providing capital and support.
+DROP fame=3 funding=true official=true [corroborated] 2am VC — Well-known early-stage VC fund targeting Indian founders.
+DROP fame=3 funding=true official=true [corroborated] 3TS Capital Partners — Established growth-stage venture capital firm in Europe.
+DROP fame=3 funding=true official=true [corroborated] 50 Partners Digital Accelerator — Highly prominent French accelerator and founder network in Paris.
+DROP fame=3 funding=true official=true [corroborated] 501vc® Investment Fund — Midwest climate tech venture fund run by Evergreen Climate Innovations.
+DROP fame=3 funding=true official=true [corroborated] AGI Accelerator — Silicon Valley AI hacker community accelerator providing funding.
+DROP fame=3 funding=true official=true [corroborated] AI Safety Grant Program — Foresight Institute is known in deep tech/AI safety.
+DROP fame=3 funding=true official=true [corroborated] AI2 Incubator — Well-known AI research institute providing significant seed investment.
+DROP fame=3 funding=true official=true [corroborated] ANRI VORTEX — Seed-stage program from prominent Japanese VC firm ANRI.
+DROP fame=3 funding=true official=true [corroborated] Accelerate Africa Startup Programme — Growing accelerator programme offering substantial funding in Africa.
+DROP fame=3 funding=true official=true [corroborated] Accelerating Asia Accelerator — Prominent regional accelerator based in Southeast Asia.
+DROP fame=3 funding=true official=true [corroborated] Access Venture Partners — Regional US early-stage venture firm investing in technology.
+DROP fame=3 funding=true official=true [corroborated] Access and Accelerate Grant Program — State-backed life sciences agency offering active grant programs.
+DROP fame=3 funding=true official=true [corroborated] Acumen Resilient Agriculture Fund — Well-known impact fund for African climate-resilient agriculture.
+DROP fame=3 funding=true official=true [corroborated] Agtech Growth Fund — Saskatchewan provincial grant for innovative agriculture technology development.
+DROP fame=3 funding=true official=true [corroborated] Alberta Innovates Venture Development Grant — Regional commercialization funding program for tech startups in Alberta.
+DROP fame=3 funding=true official=true [corroborated] Aleph Zero Ecosystem Funding Program — Known Layer 1 blockchain ecosystem offering developer funding and grants.
+DROP fame=3 funding=true official=true [corroborated] AlphaLab Gear Accelerator Program — Known hardware-focused accelerator program in the US.
+DROP fame=3 funding=true official=true [corroborated] Amazon Sustainability Accelerator — Amazon's European climate-focused equity-free accelerator.
+DROP fame=3 funding=true official=true [corroborated] Amber Grant for Women — Well-known US grant program for female small business owners.
+DROP fame=3 funding=true official=true [corroborated] Amplifica Capital Investment — Recognized Mexican gender-lens venture capital fund.
+DROP fame=3 funding=true official=true [corroborated] Anicut Seed Fund — Well-known Indian investment firm offering seed and debt funding.
+DROP fame=3 funding=true official=true [corroborated] Anthropic Fellows Program — Anthropic program that provides an actual cash stipend to researchers.
+DROP fame=3 funding=true official=true [corroborated] Arbitrum DAO Grant Program — Prominent grant program funded directly by the Arbitrum DAO.
+DROP fame=3 funding=true official=true [corroborated] Arch Grants — Global Startup Competition Non-Dilutive Grant — Well-known regional grant program based in St. Louis.
+DROP fame=3 funding=true official=true [corroborated] Artha Venture Fund — Well-regarded Indian micro-VC investing from seed to growth.
+DROP fame=3 funding=true official=true [corroborated] Athera Venture Partners — Formerly Inventus India, known early-stage VC firm.
+DROP fame=3 funding=true official=true [corroborated] Aurora Tech Award — Global award for women-led startups offering cash prizes.
+DROP fame=3 funding=true official=true [corroborated] BADideas.fund — CEE angel syndicate investing pre-seed capital in software startups.
+DROP fame=3 funding=true official=true [corroborated] Baobab Network Accelerator — Famous accelerator program active across the African continent.
+DROP fame=3 funding=true official=true [corroborated] Beacon Web3 Accelerator Program — Highly visible Web3 cohort founded by Sandeep Nailwal.
+DROP fame=3 funding=true official=true [corroborated] Bee Partners — Well-known Silicon Valley firm for early deeptech.
+DROP fame=3 funding=true official=true [corroborated] Beta Boom Healthcare VC Fund — US pre-seed VC investing in healthcare.
+DROP fame=3 funding=true official=true [corroborated] Beta Boom Seed Fund — Notable US pre-seed VC focusing on underrepresented founders.
+DROP fame=3 funding=true official=true [corroborated] BioTools Innovator Vanguard Non-Dilutive Funding Program — Well-regarded life science tools accelerator funding initiative.
+DROP fame=3 funding=true official=true [corroborated] Black Founder Startup Grant — Well-regarded non-dilutive cash grant for underrepresented founders.
+DROP fame=3 funding=true official=true [corroborated] Blockchain Founders Fund Venture Program — Well-known venture fund in the global Web3 ecosystem.
+DROP fame=3 funding=true official=true [corroborated] Blueprint II — SF hardware accelerator by Founders Inc providing seed capital.
+DROP fame=3 funding=true official=true [corroborated] Bonangels Venture Partners — Prominent seed stage venture capital firm in South Korea.
+DROP fame=3 funding=true official=true [corroborated] Boston Seed Capital — Established Boston-focused early-stage venture capital firm.
+DROP fame=3 funding=true official=true [corroborated] Brave1 Special Grant Programme — Ukrainian defense tech platform offering grants for battlefield solutions.
+DROP fame=3 funding=true official=true [corroborated] Breega Africa Seed I — Prominent European and African early-stage venture capital firm.
+DROP fame=3 funding=true official=true [corroborated] CABHI Fuel Program — Canadian healthtech and brain health funding accelerator program.
+DROP fame=3 funding=true official=true [corroborated] CASSINI Business Accelerator — European Commission space accelerator offering €75,000 funding.
+DROP fame=3 funding=true official=true [corroborated] Calibrate Ventures — Well-regarded deep tech and robotics venture firm.
+DROP fame=3 funding=true official=true [corroborated] Capital Innovators Accelerator — Established Midwestern US accelerator offering seed funding and mentorship.
+DROP fame=3 funding=true official=true [corroborated] CcHUB EdTech Fellowship — Well-known African incubator program providing equity-free grants.
+DROP fame=3 funding=true official=true [corroborated] Chisos Capital — Known micro-VC pioneer utilizing income-share agreements for funding.
+DROP fame=3 funding=true official=true [corroborated] Circular Fashion Fund — Sustainability fund backed by eBay offering grants and investment.
+DROP fame=3 funding=true official=true [corroborated] Climate VC Fund — UK-based early-stage climate technology venture capital fund.
+DROP fame=3 funding=true official=true [corroborated] Cocoon Capital Fund III — Highly active B2B seed fund in Southeast Asia.
+DROP fame=3 funding=true official=true [corroborated] Cointelegraph Accelerator — Niche program run by a leading Web3 media brand.
+DROP fame=3 funding=true official=true [corroborated] Collide Catalyst — Official website for emerging VC's AI accelerator.
+DROP fame=3 funding=true official=true [corroborated] Concept Ventures Pre-seed Fund — Well-regarded UK pre-seed venture capital fund.
+DROP fame=3 funding=true official=true [corroborated] Cottonwood Technology Fund Seed Stage — Well-regarded deep tech fund active in US and Europe.
+DROP fame=3 funding=true official=true [corroborated] DBS Foundation Grant — Highly recognized social impact grant by DBS Foundation.
+DROP fame=3 funding=true official=true [corroborated] Define Ventures Early Stage Fund — Venture capital fund specializing in digital health.
+DROP fame=3 funding=true official=true [corroborated] Developer Grants Program — Decent fame within the Internet Computer (ICP) developer community.
+DROP fame=3 funding=true official=true [corroborated] Digital Commerce Group Fintech Grant — Official site of the funding group behind the Startupfest grant.
+DROP fame=3 funding=true official=true [corroborated] Dream Machine — Well-known Silicon Valley seed fund for consumer startups.
+DROP fame=3 funding=true official=true [corroborated] Dynamo Ventures Robotics Fund — Well-known logistics and supply chain venture capital firm.
+DROP fame=3 funding=true official=true [corroborated] ESA BIC Estonia — Well-known space tech incubator in Europe.
+DROP fame=3 funding=true official=true [corroborated] ESA BIC Germany — German branch of ESA BIC providing zero-equity cash grants.
+DROP fame=3 funding=true official=true [corroborated] ESA BIC Switzerland — Respected European Space Agency incubator offering non-dilutive funding.
+DROP fame=3 funding=true official=true [corroborated] Emerge Fund II — Known European pre-seed VC focusing on EdTech and human capital.
+DROP fame=3 funding=true official=true [corroborated] EnergyLab Climate Solutions Accelerator — Leading Australian climate tech accelerator on its official website.
+DROP fame=3 funding=true official=true [corroborated] Engage Launch Accelerator — Enterprise-focused program prominent in the Southeast US.
+DROP fame=3 funding=true official=true [corroborated] Entrepreneurs Resilience Fund — Official page for Sharjah's government-backed startup hub.
+DROP fame=3 funding=true official=true [corroborated] Entrepreneurs for Resilience — Global corporate foundation providing funding for resilience solutions.
+DROP fame=3 funding=true official=true [corroborated] Entrepreneurs-in-Residence Programme — Prominent social impact EIR program in India with stipend.
+DROP fame=3 funding=true official=true [corroborated] Entrepreneurship World Cup — Well-known global startup pitch competition with cash prizes.
+DROP fame=3 funding=true official=true [corroborated] Ethereum Audit Subsidy Program — Ethereum Foundation subsidy covering smart contract audit costs.
+DROP fame=3 funding=true official=true [corroborated] Ethereum Foundation PhD Fellowship Program — Niche academic fellowship offering cash stipends.
+DROP fame=3 funding=true official=true [corroborated] FUTO Grants — Grants by FUTO supporting anti-oligopoly tech projects.
+DROP fame=3 funding=true official=true [corroborated] Fast Track Malmö Accelerator — Well-regarded Swedish accelerator managed by Minc incubator.
+DROP fame=3 funding=true official=true [corroborated] Fen Ventures Fund — Established Chilean venture capital firm investing in early-stage startups.
+DROP fame=3 funding=true official=true [corroborated] First Valley Fellowship — Well-known US climate incubator offering non-dilutive fellowship funding.
+DROP fame=3 funding=true official=true [corroborated] FirstCheck Africa — Known early-stage fund backing female-led startups in Africa.
+DROP fame=3 funding=true official=true [corroborated] Flagship Acceleration Program — Well-known early angel-backed investment program in Saudi Arabia.
+DROP fame=3 funding=true official=true [corroborated] Forge Ventures — Well-regarded Southeast Asian pre-seed and seed VC.
+DROP fame=3 funding=true official=true [corroborated] Forum for Founders Program — Prominent B2B SaaS pre-seed accelerator program.
+DROP fame=3 funding=true official=true [corroborated] FounderX — Fellowship backed by prominent Indian tech media brand Inc42.
+DROP fame=3 funding=true official=true [corroborated] Front Row Ventures — Well-known Canadian student-run venture fund investing in university startups.
+DROP fame=3 funding=true official=true [corroborated] Fuel Ventures — Well-established UK early-stage VC investing in digital platforms.
+DROP fame=3 funding=true official=true [corroborated] Fusion Accelerator — Well-known niche accelerator focused on Israel-to-US startups.
+DROP fame=3 funding=true official=true [corroborated] GSF India Early-Stage Investment — Well-known Indian early-stage fund founded by Rajesh Sawhney.
+DROP fame=3 funding=true official=true [corroborated] GSMA Innovation Fund for AI-Enabled Financial Health — Globally recognized telecom association offering innovation grants.
+DROP fame=3 funding=true official=true [corroborated] Galileo Ventures Pre-Seed & Seed Fund — Prominent early-stage VC fund in Australia and New Zealand.
+DROP fame=3 funding=true official=true [corroborated] Galileo Ventures Pre-Seed to Seed Fund — Highly visible pre-seed and seed fund in Australia.
+DROP fame=3 funding=true official=true [corroborated] Gene.iO Program — Known French biotech cluster's accelerator program.
+DROP fame=3 funding=true official=true [corroborated] Genesia Ventures Investment — Known early-stage VC firm active in Japan and SE Asia.
+DROP fame=3 funding=true official=true [corroborated] Globalstars with Japan — Known European R&D grant program.
+DROP fame=3 funding=true official=true [corroborated] GoAhead Ventures — Well-known Silicon Valley firm with quick pitch-to-offer process.
+DROP fame=3 funding=true official=true [corroborated] Gold House Ventures Accelerator — Prominent accelerator for Asian/Pacific founders offering seed investment.
+DROP fame=3 funding=true official=true [corroborated] Gorilla Capital — Known Finnish pre-seed and seed venture fund.
+DROP fame=3 funding=true official=true [corroborated] Graphite Ventures Seed and Pre-Seed — Prominent Canadian venture capital fund investing in early-stage tech.
+DROP fame=3 funding=true official=true [corroborated] HBCU Founders Accelerator — Targeted accelerator investing in startups led by HBCU founders.
+DROP fame=3 funding=true official=true [corroborated] HEARTFELT_ — Rebranded from APX, well-known European pre-seed institutional investor.
+DROP fame=3 funding=true official=true [corroborated] Haatch Ventures — Well-known UK-based pre-seed and seed venture fund.
+DROP fame=3 funding=true official=true [corroborated] Halliburton Labs Accelerator — Well-known industrial clean energy accelerator.
+DROP fame=3 funding=true official=true [corroborated] Huddle Ventures Pre-Seed & Seed Fund — Prominent early-stage VC fund in the Indian ecosystem.
+DROP fame=3 funding=true official=true [corroborated] Human Capital Fellowship — Reputable early-stage VC firm's fellowship offering substantial funding.
+DROP fame=3 funding=true official=true [corroborated] IGI Entrepreneurial Fellows Program — Prestigious genomics fellowship offering salary and research funding.
+DROP fame=3 funding=true official=true [corroborated] Impact Catalyst Program — Regionally known life sciences grant program in Massachusetts.
+DROP fame=3 funding=true official=true [corroborated] InReach Ventures Funding — Well-known European venture fund with custom sourcing technology.
+DROP fame=3 funding=true official=true [corroborated] Injini AI-Focused EdTech Accelerator — Prominent African edtech hub offering cash grants and mentorship.
+DROP fame=3 funding=true official=true [corroborated] Investible Early-Stage Fund 4 — Well-known Australian investment firm backing early-stage tech.
+DROP fame=3 funding=true official=true [corroborated] Katapult Africa Accelerator Program — Impact-driven food and climate tech accelerator in Africa.
+DROP fame=3 funding=true official=true [corroborated] Klimatklivet — Known Swedish environmental initiative providing substantial climate investment grants.
+DROP fame=3 funding=true official=true [corroborated] Launch Africa Ventures Fund II — Highly active and recognizable Pan-African seed-stage VC.
+DROP fame=3 funding=true official=true [corroborated] LearnLaunch Fund + Accelerator — Prominent and well-known EdTech accelerator program.
+DROP fame=3 funding=true official=true [corroborated] Ludus Ventures Seed & Pre-Seed Fund — Well-known early-stage gaming venture fund.
+DROP fame=3 funding=true official=true [corroborated] Ludus Ventures — Well-known early-stage gaming venture fund.
+DROP fame=3 funding=true official=true [corroborated] Lumikai Fund — Well-known gaming-focused venture fund based in India.
+DROP fame=3 funding=true official=true [corroborated] Luminate NY — Highly recognized specialist accelerator for optics and photonics.
+DROP fame=3 funding=true official=true [corroborated] M Venture Partners — Active early-stage VC firm based in Singapore.
+DROP fame=3 funding=true official=true [corroborated] MEST AI Startup Program — Well-known startup incubator and training school in Africa.
+DROP fame=3 funding=true official=true [corroborated] MU Ventures Dropout Fund — Highly discussed Indian business school initiative for dropout founders.
+DROP fame=3 funding=true official=true [corroborated] Madica — Structured pre-seed investment program targeting African founders.
+DROP fame=3 funding=true official=true [corroborated] Magical Accelerator and Fund — Chile-based accelerator offering $125K investment for tech startups.
+DROP fame=3 funding=true official=true [corroborated] Manifund — Regranting and crowdfunding platform for EA/AI safety.
+DROP fame=3 funding=true official=true [corroborated] Mashup Ventures Seed Investment — South Korean VC focused on early-stage tech.
+DROP fame=3 funding=true official=true [corroborated] MedTech Innovator Vantage Funding Solicitation — Specific medical public health funding track with cash grants.
+DROP fame=3 funding=true official=true [corroborated] Media Scale-up Fellowship — Regional scale-up funding for Bavarian media startups.
+DROP fame=3 funding=true official=true [corroborated] Media Startup Fellowship — Known regional accelerator for media innovation in Germany.
+DROP fame=3 funding=true official=true [corroborated] Merck Digital Sciences Studio Accelerator — Biotech accelerator backed by pharmaceutical giant Merck.
+DROP fame=3 funding=true official=true [corroborated] Merck Digital Sciences Studio — Alternate portal for Merck's digital biopharma accelerator.
+DROP fame=3 funding=true official=true [corroborated] Mozilla Foundation Incubator: Human-Scale AI — Mozilla's AI incubator grants for human-scale AI projects.
+DROP fame=3 funding=true official=true [corroborated] N49P Venture Investment — Highly active Canadian pre-seed fund founded by ecosystem veterans.
+DROP fame=3 funding=true official=true [corroborated] NAVER D2SF Investment — Investment arm of South Korean internet giant NAVER.
+DROP fame=3 funding=true official=true [corroborated] NEXT AI — Well-known Canadian AI accelerator with funding.
+DROP fame=3 funding=true official=true [corroborated] NZVC Venture Funding — Prominent venture firm based in and backing New Zealand startups.
+DROP fame=3 funding=true official=true [corroborated] Nailwal Fellowship — Known Web3 fellowship offering $50k grant to founders.
+DROP fame=3 funding=true official=true [corroborated] Nama Ventures — Highly active and well-known pre-seed VC in Saudi Arabia.
+DROP fame=3 funding=true official=true [corroborated] Neon Open Source Program — Database startup Neon offers cash sponsorship to open-source developers.
+DROP fame=3 funding=true official=true [corroborated] Newlab Founder Fellowship — Well-known deeptech hub in NYC with dedicated fellowships.
+DROP fame=3 funding=true official=true [corroborated] Newtopia VC Fund — Well-known early-stage venture capital firm in Latin America.
+DROP fame=3 funding=true official=true [corroborated] Norrsken Africa Seed Fund — Reputable African investment fund backed by the Norrsken Foundation.
+DROP fame=3 funding=true official=true [corroborated] OCV Catalyst Program — Niche incubator backing open-source maintainers with commercial funding.
+DROP fame=3 funding=true official=true [corroborated] OCV's Catalyst Program — Niche open-source incubator by Open Core Ventures.
+DROP fame=3 funding=true official=true [corroborated] Open Core Ventures Studio — Well-known venture studio for open-source companies.
+DROP fame=3 funding=true official=true [corroborated] Outlander VC Fund III — Seed-stage VC fund investing in deep tech and health.
+DROP fame=3 funding=true official=true [corroborated] Outlierz Ventures Fund II — Well-known VC firm investing across African tech hubs.
+DROP fame=3 funding=true official=true [corroborated] Pathbreaker Ventures — Known US pre-seed fund investing in specialized tech.
+DROP fame=3 funding=true official=true [corroborated] PepsiCo Greenhouse Accelerator Program: APAC Sustainability — Well-known corporate accelerator by PepsiCo.
+DROP fame=3 funding=true official=true [corroborated] Persistent ACV Fund — Venture builder and investor in African climate companies.
+DROP fame=3 funding=true official=true [corroborated] Pioneer Fund Future of Health — YC alumni-backed fund investing in bio and health.
+DROP fame=3 funding=true official=true [corroborated] Pitchdrive VC — Active Belgian and European pre-seed venture capital firm.
+DROP fame=3 funding=true official=true [corroborated] Playfair Capital Fund III — Well-known London-based pre-seed investor.
+DROP fame=3 funding=true official=true [corroborated] Portfolia Rising America Fund III — Venture fund focused on investing in diverse-led companies.
+DROP fame=3 funding=true official=true [corroborated] Portfolia Women's Health Fund IV — Collaborative investment fund specializing in women's health innovations.
+DROP fame=3 funding=true official=true [corroborated] Propel Venture Partners Fund V — Well-established fintech venture capital firm.
+DROP fame=3 funding=true official=true [corroborated] Pygma Accelerator — Active early-stage accelerator investing in LatAm tech founders.
+DROP fame=3 funding=true official=true [corroborated] Pygma PY10 — Cohort-specific accelerator program by Latin American firm Pygma.
+DROP fame=3 funding=true official=true [corroborated] Rampersand Fund — Well-known early-stage venture capital firm in Australia.
+DROP fame=3 funding=true official=true [corroborated] Rampersand Venture Fund — Repeat entry of well-regarded Australian tech investor Rampersand.
+DROP fame=3 funding=true official=true [corroborated] Rampersand Venture Investment — Prominent early-stage venture capital firm in Australia.
+DROP fame=3 funding=true official=true [corroborated] Remarkable Tech — Renowned global assistive technology accelerator on its official site.
+DROP fame=3 funding=true official=true [corroborated] Robotics Factory Accelerate Program — Pittsburgh-based robotics accelerator offering substantial seed funding.
+DROP fame=3 funding=true official=true [corroborated] SANDBOX by Oraseya Capital — Prominent Dubai VC-backed accelerator program offering seed funding.
+DROP fame=3 funding=true official=true [corroborated] SANDBOX — Dedicated website for Oraseya Capital's Dubai accelerator.
+DROP fame=3 funding=true official=true [corroborated] SCVC — Prominent UK deep tech and life sciences venture fund.
+DROP fame=3 funding=true official=true [corroborated] SE Ventures Accelerator Program — Corporate VC accelerator from Schneider Electric.
+DROP fame=3 funding=true official=true [corroborated] SEF Pitch Competition — Well-known regional festival with official site.
+DROP fame=3 funding=true official=true [corroborated] SaaSholic Seed Investment — Known specialized SaaS venture capital firm in Latin America.
+DROP fame=3 funding=true official=true [corroborated] Sapphire Insight Fund & Managed Venture Funds — UK-based investment manager handling SEIS/EIS venture funds.
+DROP fame=3 funding=true official=true [corroborated] Scale Venture Fund 1 — Well-known Australian gender-lens investor network.
+DROP fame=3 funding=true official=true [corroborated] SciFounder Fellowship — Known biotech fellowship providing substantial $400k investment.
+DROP fame=3 funding=true official=true [corroborated] SciFounders Fellowship — Popular deep tech and biotech fund and fellowship.
+DROP fame=3 funding=true official=true [corroborated] Seraphim Academy — Space-focused venture fund's academy offering investment and support.
+DROP fame=3 funding=true official=true [corroborated] Shackleton Foundation Seed-Funding — UK-based grant maker for early-stage social entrepreneurs.
+DROP fame=3 funding=true official=true [corroborated] Sheraa Entrepreneurs Resilience Fund — Prominent Sharjah government initiative offering direct equity-free grants.
+DROP fame=3 funding=true official=true [corroborated] Sisu Game Ventures — Highly active and well-known gaming venture capital firm.
+DROP fame=3 funding=true official=true [corroborated] Skyfall Ventures — Well-known early-stage Norwegian venture capital firm.
+DROP fame=3 funding=true official=true [corroborated] SoGal Black Founder Startup Grant — Provides vital non-dilutive micro-grants to Black women entrepreneurs.
+DROP fame=3 funding=true official=true [corroborated] Soma Fellows Program — Known fellowship offering $100k uncapped SAFE investment.
+DROP fame=3 funding=true official=true [corroborated] Sorenson Impact Foundation Program Related Investments — Prominent impact investing foundation backing social enterprises.
+DROP fame=3 funding=true official=true [corroborated] Spintop Ventures Fund — Well-known Nordic early-stage tech venture capital firm.
+DROP fame=3 funding=true official=true [corroborated] Spintop Ventures — Active and established Nordic early-stage tech fund.
+DROP fame=3 funding=true official=true [corroborated] Sprout Agritech Accelerator — Well-regarded global agritech accelerator based in New Zealand.
+DROP fame=3 funding=true official=true [corroborated] StartupYard Accelerator — Long-running and respected accelerator in Central Europe.
+DROP fame=3 funding=true official=true [corroborated] Startupfest $100k Fintech Grant — High-profile annual grant awarded at Canada's major Startupfest.
+DROP fame=3 funding=true official=true [corroborated] SuperSeed Investment — Application portal for UK-based B2B and AI fund SuperSeed.
+DROP fame=3 funding=true official=true [corroborated] SuperSeed Venture Fund — Active UK venture fund focused on technical founders and AI.
+DROP fame=3 funding=true official=true [corroborated] Sure Valley Ventures AI Fund — Established UK/Irish venture capital fund focusing on AI.
+DROP fame=3 funding=true official=true [corroborated] Sustainability Open Innovation Challenge | 7th — Well-known sustainability challenge by Enterprise Singapore.
+DROP fame=3 funding=true official=true [corroborated] TRIVE Early-Stage Fund — Well-known Singapore-based early-stage venture capital firm.
+DROP fame=3 funding=true official=true [corroborated] TRIVE Web3 Fund — Web3 and AI-focused vertical of Singapore's TRIVE.
+DROP fame=3 funding=true official=true [corroborated] TachyonX — Consensys Mesh's dedicated Web3 startup accelerator.
+DROP fame=3 funding=true official=true [corroborated] Tenacious Ventures Investment — Reputable Australian agtech and climate venture fund.
+DROP fame=3 funding=true official=true [corroborated] The Consumer Crypto Accelerator — Well-known Web3 accelerator offering up to $200k funding.
+DROP fame=3 funding=true official=true [corroborated] The Network School Fellowship — Balaji Srinivasan's program offering $100k grants to attendees.
+DROP fame=3 funding=true official=true [corroborated] The Overwolf Creators Fund - Apps — Known fund specifically for gaming modders and app developers.
+DROP fame=3 funding=true official=true [corroborated] Tory Burch Foundation Fellows Program — Provides small education grants and high-profile mentorship to women.
+DROP fame=3 funding=true official=true [corroborated] Town Hall Ventures IV — Healthcare venture capital firm investing across all stages.
+DROP fame=3 funding=true official=true [corroborated] Transcend Fund — Well-known pre-seed investor in learning and work.
+DROP fame=3 funding=true official=true [corroborated] Transformative AI Fund — EA Funds is highly prominent in AI safety.
+DROP fame=3 funding=true official=true [corroborated] Ukraine Support Instrument — High-impact defense grants for European and Ukrainian startups.
+DROP fame=3 funding=true official=true [corroborated] Unconventional Ventures Investment — Nordic early-stage VC backing diverse and underrepresented founders.
+DROP fame=3 funding=true official=true [corroborated] Unity Fellowship — Unity-backed global fellowship offering direct grants for game devs.
+DROP fame=3 funding=true official=true [corroborated] VHNYC Founder Fellowship — Well-regarded fellowship for underrepresented founders in NYC.
+DROP fame=3 funding=true official=true [corroborated] VIPC Lab-to-Launch Commercialization Grant — State-level commercialization grant for Virginia university spinouts.
+DROP fame=3 funding=true official=true [corroborated] Vantage Non-Dilutive Funding Program — MedTech Innovator is highly reputable in the medtech industry.
+DROP fame=3 funding=true official=true [corroborated] Vendep Capital Investment — Well-known European B2B software venture capital firm.
+DROP fame=3 funding=true official=true [corroborated] Venture Development Grant — Well-known regional grant program for Alberta-based tech startups.
+DROP fame=3 funding=true official=true [corroborated] Venture Science Doctorate — Novel PhD venture-building program by Deep Science Ventures.
+DROP fame=3 funding=true official=true [corroborated] Ventures Pre-Seed Investment — Well-known San Francisco-based pre-seed venture capital firm.
+DROP fame=3 funding=true official=true [corroborated] Ventures — Well-known NYC-based pre-seed venture capital firm.
+DROP fame=3 funding=true official=true [corroborated] Visible Hands Accelerator — Prominent pre-seed accelerator investing in diverse founding teams.
+DROP fame=3 funding=true official=true [corroborated] Visible Hands Founder Fellowship — Known US early-stage fund supporting underrepresented founders.
+DROP fame=3 funding=true official=true [corroborated] Vision Health Pioneers Incubator — Well-regarded German incubator providing actual stipend funding.
+DROP fame=3 funding=true official=true [corroborated] Voima Ventures Deeptech Fund — Prominent deep-tech venture capital firm in the Nordics.
+DROP fame=3 funding=true official=true [corroborated] Volta Ventures — Active and well-known Benelux early-stage venture capital firm.
+DROP fame=3 funding=true official=true [corroborated] WePlay Ventures & WePlay HUB — Notable European accelerator and VC for gaming studios.
+DROP fame=3 funding=true official=true [corroborated] Women in Tech Accelerator Program — Well-known corporate-backed global accelerator awarding equity-free cash grants.
+DROP fame=3 funding=true official=true [corroborated] Women in Tech Saudi Arabia — Well-known corporate initiative providing equity-free grants to women.
+DROP fame=3 funding=true official=true [corroborated] XRC Ventures Accelerator — Well-known accelerator in retail and consumer goods.
+DROP fame=3 funding=true official=true [corroborated] Zerodha FLOSS Fund — Well-known and respected global grant fund for open-source projects.
+DROP fame=3 funding=true official=true [corroborated] develoPPP Ventures — Official German BMZ funding initiative for startups in developing countries.
+DROP fame=3 funding=true official=true [corroborated] imec.istart Germany — German branch of a well-known Belgian deep-tech accelerator.
+DROP fame=3 funding=true official=true [corroborated] lool ventures — Early-stage Israeli venture capital fund with moderate regional visibility.
+DROP fame=4 funding=false official=false [corroborated] MBRIF Innovation Accelerator — Prominent UAE accelerator listed on third-party site.
+DROP fame=4 funding=false official=false [corroborated] Microsoft for Startups Pegasus Program — Well-known corporate program on third-party directory.
+DROP fame=4 funding=false official=true [corroborated] Intel Ignite — Prestigious corporate accelerator program that does not offer direct cash.
+DROP fame=4 funding=false official=true [corroborated] MBRIF Accelerator Program — Official page for highly prominent UAE government accelerator.
+DROP fame=4 funding=false official=true [corroborated] MedTech Innovator - Accelerator — Leading global medical technology accelerator, though core program lacks guaranteed cash.
+DROP fame=4 funding=false official=true [corroborated] NEXT Founders — Elite Canadian program, but provides education/mentorship without direct funding.
+DROP fame=4 funding=false official=true [corroborated] Retool for Startups — Offers platform credits, not cash funding.
+DROP fame=4 funding=false official=true [corroborated] SETsquared — Top-tier UK university incubator network but no direct investment.
+DROP fame=4 funding=false official=true [corroborated] Starburst Space Accelerator — Premier global aerospace accelerator providing industry and investor connections.
+DROP fame=4 funding=false official=true [trusted] Australia NZ Startup Accelerator — Globally famous program but charges fees instead of funding.
+DROP fame=4 funding=false official=true [trusted] Google TPU Research Cloud — Provides free TPU compute credits, not direct cash.
+DROP fame=4 funding=false official=true [trusted] Johnson and Johnson Innovation JLABS — Famous life-science incubator that does not provide direct funding.
+DROP fame=4 funding=true official=false [corroborated] 100Unicorns Accelerator VC Program — Well-known Indian fund, but link is a third-party portal.
+DROP fame=4 funding=true official=false [corroborated] Antler MENAP — Famous global fund and accelerator, but link is a directory.
+DROP fame=4 funding=true official=false [corroborated] Antler Residency — Famous global day-zero investor, but URL is incorrect.
+DROP fame=4 funding=true official=false [corroborated] BIRD General Program — Famous US-Israel R&D grant on directory site.
+DROP fame=4 funding=true official=false [corroborated] Concours d'innovation i-Lab — Major French deep-tech funding competition; link is third-party.
+DROP fame=4 funding=true official=false [corroborated] European Innovation Council: Accelerator — Extremely famous EU deep-tech program; link is third-party.
+DROP fame=4 funding=true official=false [corroborated] Fintech for Women's Financial Inclusion Program — Prestigious Indian incubator's program, but link is a directory.
+DROP fame=4 funding=true official=false [corroborated] Founders Factory — Famous accelerator, but the link is a directory.
+DROP fame=4 funding=true official=false [corroborated] Google for Startups Black Founders Fund & AI First Accelerator Africa — Excellent program but link points to a third-party directory.
+DROP fame=4 funding=true official=false [corroborated] Google for Startups Black Founders Fund — Well-known Google initiative, but link is a directory.
+DROP fame=4 funding=true official=false [corroborated] Hub71 — Well-known UAE tech hub, but link is directory.
+DROP fame=4 funding=true official=false [corroborated] IIA R&D Fund — Extremely famous Israeli tech fund, but linked to a directory.
+DROP fame=4 funding=true official=false [corroborated] MeitY Startup Hub - TIDE 2.0 Scheme — Well-known Indian government scheme; URL is a third-party directory.
+DROP fame=4 funding=true official=false [corroborated] Menlo Inception Fund — Famous VC fund, but URL is incorrect.
+DROP fame=4 funding=true official=false [corroborated] Pear VC — Extremely famous accelerator, but URL is incorrect.
+DROP fame=4 funding=true official=false [corroborated] Startup Fund — Highly known IIA program, but the link is a directory.
+DROP fame=4 funding=true official=false [corroborated] Startup Fund — Pre-Seed Track — Well-known IIA program, but listed on a third-party site.
+DROP fame=4 funding=true official=false [corroborated] The Sanabil Accelerator by 500 Global — Prominent regional accelerator by 500 Global, but directory link.
+DROP fame=4 funding=true official=false [corroborated] Wavemaker Partners — Major SEA venture capital firm, but link is directory.
+DROP fame=5 funding=false official=true [corroborated] AWS Activate Program — Household name, but offers cloud credits, not direct cash.
+DROP fame=5 funding=false official=true [corroborated] AWS Activate — Extremely famous program, but only offers cloud credits, not cash.
+DROP fame=5 funding=false official=true [trusted] Germany Founder Institute — Global household name, but requires tuition and no direct funding.
+DROP fame=5 funding=false official=true [trusted] Google for Startups Cloud Program — AI Tier — Highly famous program but limited to cloud credits, not cash.
+DROP fame=5 funding=false official=true [trusted] Google for Startups Cloud Program — Extremely famous cloud credit and support program without direct cash.
+DROP fame=5 funding=false official=true [trusted] Google for Startups Cloud Program: AI track — Highly popular program, but offers cloud credits instead of cash.
+DROP fame=5 funding=false official=true [trusted] Microsoft for Startups Founders Hub — Globally famous program providing cloud credits, not cash funding.
+DROP fame=5 funding=false official=true [trusted] Microsoft for Startups Program — Highly famous startup program offering credits and perks, not cash.
+DROP fame=5 funding=false official=true [trusted] NVIDIA Inception Programme — Extremely famous program but offers discounts and credits, not cash.
+DROP fame=5 funding=true official=false [corroborated] Entrepreneur First London — Extremely famous talent investor, but the link is a directory.
+KEEP fame=2 funding=true official=true [official] Activate Global Fellows – Singapore — NTU-partnered deep tech fellowship offering cash and funding.
+KEEP fame=2 funding=true official=true [official] Arctic and Northern Challenge program - — Specialized NRC Canada fund for Northern region R&D.
+KEEP fame=2 funding=true official=true [official] Avviso pubblico Cyber Innovation Network — Italian government agency call for cybersecurity startups.
+KEEP fame=2 funding=true official=true [official] C3iHub Cybersecurity Startup Incubation Program VII — Niche Indian cybersecurity incubation program providing funding.
+KEEP fame=2 funding=true official=true [official] C3iHub Cybersecurity Startup Incubation Program — Niche Indian cybersecurity incubator offering grant and equity.
+KEEP fame=2 funding=true official=true [official] CMU Robotics Institute Pathways Fellowship — Niche CMU fellowship providing financial support for founders.
+KEEP fame=2 funding=true official=true [official] COMET 5G Spring Board - 6 — Indian government and academic backed deep-tech program.
+KEEP fame=2 funding=true official=true [official] Commercialising Knowledge Assets Fund Spring — UK government grant for public sector IP transfer.
+KEEP fame=2 funding=true official=true [official] EIR - Startup Seeding Program MedTech — Targeted MedTech fellowship offering funding at IIIT Hyderabad.
+KEEP fame=2 funding=true official=true [official] Efficient, Structured and Controllable AI Systems — Specific Innovate UK competition; link is the application portal.
+KEEP fame=2 funding=true official=true [official] Engineering Biology Value Chain Growth Fund: Pilot — Niche UK government grant pilot for engineering biology.
+KEEP fame=2 funding=true official=true [official] Entrepreneur-in-Residence Program — Local university-based incubator offering standard monthly government-backed stipends.
+KEEP fame=2 funding=true official=true [official] Fairfax Founders Fund — Local government grant program for Virginia startups.
+KEEP fame=2 funding=true official=true [official] Female Founders Co-Investment Fund QLD — Local government co-investment grant restricted to Queensland businesses.
+KEEP fame=2 funding=true official=true [official] Future of Healthcare Founder Residency — University-backed regional healthtech accelerator, highly niche.
+KEEP fame=2 funding=true official=true [official] Greenshot Climate Accelerator — Ivy League university climate program offering significant prize money.
+KEEP fame=2 funding=true official=true [official] Halperin Emerging Company Growth Fund — Small DePaul University-specific student and alumni fund.
+KEEP fame=2 funding=true official=true [official] Ignite Fellow for New Ventures — Niche university program funding Cornell IP commercialization.
+KEEP fame=2 funding=true official=true [official] Mines Venture Fund II — University fund for Colorado School of Mines.
+KEEP fame=2 funding=true official=true [official] Nebraska Innovation Fund Prototype Grant — Regional state-backed grant program restricted to Nebraska.
+KEEP fame=2 funding=true official=true [official] Ngee Ann Kongsi SUSS Social Impact Grant — Local Singaporean university grant for social impact.
+KEEP fame=2 funding=true official=true [official] OJAS PEP Program — Niche post-doc MedTech startup program by IIIT Hyderabad.
+KEEP fame=2 funding=true official=true [official] PRIP Scheme – Second — Niche pharmaceutical R&D scheme from the Indian government.
+KEEP fame=2 funding=true official=true [official] Programa Gênesis — Brazilian state government grant for local startups.
+KEEP fame=2 funding=true official=true [official] Programa de Apoio à Startup Deep Tech — Brazilian regional state grant for deep tech startups.
+KEEP fame=2 funding=true official=true [official] Rowan Innovation Venture Fund — Local university fund for Rowan University.
+KEEP fame=2 funding=true official=true [official] Saudi Innovation Grant Program — Saudi government grant program for academic and SME R&D.
+KEEP fame=2 funding=true official=true [official] Space Vandenberg Innovation Fund — Regional defense and space fund managed by California universities.
+KEEP fame=2 funding=true official=true [official] TOPx HHS Tech Sprint for AI and Invisible Illness — Government-backed tech sprint offering substantial cash prize pool.
+KEEP fame=2 funding=true official=true [official] TiHAN Entrepreneur-in-Residence Fellowship — Specialized drone and autonomous vehicle hub at IIT Hyderabad.
+KEEP fame=2 funding=true official=true [official] Ward Infinity Impact Accelerator — Highly localized university-backed impact program for DC area ventures.
+KEEP fame=2 funding=true official=true [trusted] Accelerated Startup Partnership — Specific, niche automotive partnership call under Swedish Vinnova.
+KEEP fame=2 funding=true official=true [trusted] France Future Networks Standardisation — Niche France 2030 standardisation program managed by Bpifrance.
+KEEP fame=2 funding=true official=true [trusted] Polyphonic AI Fund for Surgery QuickFire Challenge — Niche surgical AI challenge backed by Johnson & Johnson.
+KEEP fame=2 funding=true official=true [trusted] Regional Talent Engines — UK regional pre-accelerator providing living cost funding.
+KEEP fame=3 funding=true official=true [official] 1812–Investment-Based Entrepreneurship Support Program — Well-known Turkish government agency's pre-seed investment program.
+KEEP fame=3 funding=true official=true [official] Blavatnik Fellowship in Life Science Entrepreneurship — Highly prestigious Harvard-linked life science entrepreneurship fellowship.
+KEEP fame=3 funding=true official=true [official] Blavatnik Fellowship — Ivy League life science translation fellowship with funding.
+KEEP fame=3 funding=true official=true [official] Bridge Carbontech — Ivy League backed climate-tech commercialization grant.
+KEEP fame=3 funding=true official=true [official] CIE IIITH Entrepreneur in Residence — Reputable deep-tech incubator program by IIIT Hyderabad.
+KEEP fame=3 funding=true official=true [official] Collaborative Science, Technology and Innovation Program — Official government funding for collaborative R&D in Canada.
+KEEP fame=3 funding=true official=true [official] Commercial Acceleration Opportunity — US DoD defense tech funding opportunity for hardware startups.
+KEEP fame=3 funding=true official=true [official] Creative Europe MEDIA Innovative Tools and Business Models — European Commission funding program for media and gaming.
+KEEP fame=3 funding=true official=true [official] DRDO Technology Development Fund for Startups & MSMEs — Indian government defense grant for MSMEs and startups.
+KEEP fame=3 funding=true official=true [official] DST NIDHI Entrepreneur-in-Residence at CIE IIIT Hyderabad — DST government grant scheme executed at top-tier deeptech hub.
+KEEP fame=3 funding=true official=true [official] Deep Tech Incubator Programme — New Zealand government-backed deep tech commercialisation initiative.
+KEEP fame=3 funding=true official=true [official] French Tech Tremplin - Incubation — Well-known national diversity initiative in France.
+KEEP fame=3 funding=true official=true [official] George Shultz Innovation Fund — Polsky Center's fund for University of Chicago startups.
+KEEP fame=3 funding=true official=true [official] Green Innovation Fund — Major Japanese government carbon-neutral R&D fund.
+KEEP fame=3 funding=true official=true [official] IIMB B-Founders Program — Stipend fellowship for graduating students of prestigious IIM Bangalore.
+KEEP fame=3 funding=true official=true [official] Idea Grant — Well-known regional startup scheme by the Government of Kerala.
+KEEP fame=3 funding=true official=true [official] InnoFense — Israeli defense tech accelerator providing official government grants.
+KEEP fame=3 funding=true official=true [official] Innovation for Defence Excellence and Security — Canadian defense innovation grant program.
+KEEP fame=3 funding=true official=true [official] Israel–Japan Joint R&D — Official government landing page for joint R&D.
+KEEP fame=3 funding=true official=true [official] Japan Digitalization and AI Introduction Subsidy — Standard Japanese IT digitalization grant.
+KEEP fame=3 funding=true official=true [official] Japan New Business Expansion and Monozukuri Subsidy — Highly famous Japanese manufacturing grant.
+KEEP fame=3 funding=true official=true [official] Japan Small Business Sustainability Subsidy Founding Type — Major Japanese government startup subsidy.
+KEEP fame=3 funding=true official=true [official] Japan Small Business Sustainability Subsidy General Type — Major Japanese government subsidy, official website.
+KEEP fame=3 funding=true official=true [official] KAUST Innovation Ventures — Well-known venture arm of Saudi Arabia's premier tech university.
+KEEP fame=3 funding=true official=true [official] Launchpad Program Ecosystem Funding — Australian government climate funding program on its official site.
+KEEP fame=3 funding=true official=true [official] MVPLab — Official Saudi national tech development program for MVPs.
+KEEP fame=3 funding=true official=true [official] NIA Start-Up Challenge and Accelerator — Known NIH-backed startup challenge for healthy aging solutions.
+KEEP fame=3 funding=true official=true [official] NIDHI EIR - GUSEC — State-level incubation program executing India's national NIDHI-EIR scheme.
+KEEP fame=3 funding=true official=true [official] NIDHI PRAYAS 2.0 — Prominent Indian government grant for hardware prototyping.
+KEEP fame=3 funding=true official=true [official] NYU Game Center Incubator — Known game incubator offering funding and workspace.
+KEEP fame=3 funding=true official=true [official] National Research Council Canada Collaborative R&D Programs — NRC Canada collaborative research grants for businesses.
+KEEP fame=3 funding=true official=true [official] National Security Innovation Capital Commercial Acceleration Opportunity — US DoD funded program for early-stage hardware startups.
+KEEP fame=3 funding=true official=true [official] Nextera — Prominent deeptech development grant by Saudi MCIT/NTDP.
+KEEP fame=3 funding=true official=true [official] Pragati, Accelerating Commercialization of Technology — BIRAC's commercialization funding scheme for Indian biotech startups.
+KEEP fame=3 funding=true official=true [official] Productisation Grant — Kerala government's product development grant for early startups.
+KEEP fame=3 funding=true official=true [official] Scaleup Grant — Kerala's scaling-up financial assistance program for local startups.
+KEEP fame=3 funding=true official=true [official] Systemic AI Safety Grants — Official UK government/AISI research grant program.
+KEEP fame=3 funding=true official=true [official] Taiwan SBIR — Standard Taiwanese government R&D grant.
+KEEP fame=3 funding=true official=true [official] TiHAN Startup Incubation and Grant Programme — Indian academic incubator program offering seed grants.
+KEEP fame=3 funding=true official=true [official] Tide 2.0 EIR — Reputable deep-tech program at premier Indian tech university.
+KEEP fame=3 funding=true official=true [official] Tide 2.0 Grant — MeitY-backed deep-tech grant hosted by IIIT Hyderabad.
+KEEP fame=3 funding=true official=true [official] UNSW Founders 10x Accelerator Program — Well-known university-backed accelerator program in Australia.
+KEEP fame=3 funding=true official=true [trusted] AI Disrupt by Antler — AI-focused execution sprint run by global VC firm Antler.
+KEEP fame=3 funding=true official=true [trusted] Afore Capital, Alpha — Known pre-seed venture capital fund making investments.
+KEEP fame=3 funding=true official=true [trusted] Anthology Fund — Prominent AI venture fund by Anthropic and Menlo.
+KEEP fame=3 funding=true official=true [trusted] BEAM Circular Accelerator — Official page for gener8tor's regional bioeconomy program.
+KEEP fame=3 funding=true official=true [trusted] BGV Programme — Leading tech-for-good impact accelerator in the UK.
+KEEP fame=3 funding=true official=true [trusted] Base Batches — Official Web3 builder cohort backed by Coinbase's Base.
+KEEP fame=3 funding=true official=true [trusted] Climate Resilience & Food Security in Africa Fellowship — Prominent US social impact incubator's African climate cohort.
+KEEP fame=3 funding=true official=true [trusted] Conviction Embed — AI-focused accelerator run by prominent VC Sarah Guo.
+KEEP fame=3 funding=true official=true [trusted] Curql Accelerate — Fintech program run by the prominent US accelerator gener8tor.
+KEEP fame=3 funding=true official=true [trusted] Cybersecurity & Defence Accelerator Program — Europe-focused cyber program by prominent B2B accelerator.
+KEEP fame=3 funding=true official=true [trusted] Fast Forward Accelerator Program — The leading accelerator globally for tech nonprofits.
+KEEP fame=3 funding=true official=true [trusted] Founder Fellows — Pre-incorporation fellowship program by prominent VC Upfront.
+KEEP fame=3 funding=true official=true [trusted] Foundry — Blackbird's specialized launchpad program for researchers on its official site.
+KEEP fame=3 funding=true official=true [trusted] Frontier — AirTree's early-stage residency program offering pre-seed investment.
+KEEP fame=3 funding=true official=true [trusted] GitHub Fund — GitHub's venture partnership with M12 targeting open-source startups.
+KEEP fame=3 funding=true official=true [trusted] Hub71+ AI — AI-focused program from Abu Dhabi's prominent Hub71 ecosystem.
+KEEP fame=3 funding=true official=true [trusted] LAC Climate Fellowship — Halcyon's Latin America cohort providing direct stipend funding.
+KEEP fame=3 funding=true official=true [trusted] Louis Dreyfus Company Impact Prize — MassChallenge-backed prize by global agricultural giant Louis Dreyfus.
+KEEP fame=3 funding=true official=true [trusted] Manufacturing Industry Accelerators — Program by highly reputable Israel Innovation Authority.
+KEEP fame=3 funding=true official=true [trusted] Microsoft FOSS Fund — Microsoft's open-source fund, though link is main homepage.
+KEEP fame=3 funding=true official=true [trusted] OIS Restack 2nd Open — Well-known open-source foundation offering development grants.
+KEEP fame=3 funding=true official=true [trusted] Sequoia Open Source Fellowship — Sequoia is famous; offers living expense stipends.
+KEEP fame=3 funding=true official=true [trusted] Sovereign Tech Fellowship — EU-backed agency funding critical open-source infrastructure projects.
+KEEP fame=3 funding=true official=true [trusted] Trailblazer 2.0 — Official developer grant program from a leading layer-2 network.
+KEEP fame=3 funding=true official=true [trusted] UK Web3 Accelerator — Joint Web3 initiative hosted by prominent UK accelerator.
+KEEP fame=3 funding=true official=true [trusted] US Health Accelerator — Well-regarded social impact incubator based in Washington, DC.
+KEEP fame=3 funding=true official=true [trusted] UnternehmerTUM Funding for Innovators Prototyping Grant — Well-known German university-linked grant program for student builders.
+KEEP fame=3 funding=true official=true [trusted] Venture Scientist 100 — Known UK deep tech program offering investment access.
+KEEP fame=3 funding=true official=true [trusted] Western Balkan Accelerator Program — Regional Startup Wise Guys program for Eastern Europe.
+KEEP fame=3 funding=true official=true [trusted] מסלול Pre-Seed – קרן ההזנק — Official Israel Innovation Authority pre-seed grant program.
+KEEP fame=3 funding=true official=true [trusted] מסלול חממות טכנולוגיות – קרן החממות הטכנולוגיות — Official incubator funding track of Israel Innovation Authority.
+KEEP fame=4 funding=true official=true [corroborated] 43North Accelerator — Highly famous US program offering massive $1 million investments.
+KEEP fame=4 funding=true official=true [corroborated] 776 Fellowship Program — Highly publicized fellowship by Alexis Ohanian with $100k grants.
+KEEP fame=4 funding=true official=true [corroborated] APX — Famous Berlin-based early-stage investor.
+KEEP fame=4 funding=true official=true [corroborated] AWS Impact Accelerator — Prominent AWS accelerator providing non-dilutive cash awards and credits.
+KEEP fame=4 funding=true official=true [corroborated] Accelerace Invest II — Highly active, famous Nordic accelerator offering convertible loans.
+KEEP fame=4 funding=true official=true [corroborated] Accelerace — Highly prominent Nordic accelerator and pre-seed investor.
+KEEP fame=4 funding=true official=true [corroborated] Acumen — Well-known global impact VC and pioneer of patient capital.
+KEEP fame=4 funding=true official=true [corroborated] Alchemist Japan — Japanese cohort of the prestigious Alchemist Accelerator.
+KEEP fame=4 funding=true official=true [corroborated] Almi Invest — Highly prominent state-owned venture capital firm in Sweden.
+KEEP fame=4 funding=true official=true [corroborated] Alven — Leading French venture capital firm investing across Europe.
+KEEP fame=4 funding=true official=true [corroborated] Anthropic Claude Model Safety Bug Bounty — Anthropic's public vulnerability reward program.
+KEEP fame=4 funding=true official=true [corroborated] Antler Korea Inception Track — Highly recognized global firm's program tailored for the Korean market.
+KEEP fame=4 funding=true official=true [corroborated] Antler Korea Residency — South Korean chapter of highly prominent global builder Antler.
+KEEP fame=4 funding=true official=true [corroborated] Anzisha Fellowship — Highly renowned program for very young African entrepreneurs.
+KEEP fame=4 funding=true official=true [corroborated] Axilor Ventures Accelerator — Top-tier Indian early-stage VC and accelerator.
+KEEP fame=4 funding=true official=true [corroborated] Carbon13 Venture Accelerator — Highly prominent climate-tech builder and investor based in Europe.
+KEEP fame=4 funding=true official=true [corroborated] CcHUB Edtech Fellowship Programme — Famous African tech hub's dedicated edtech program.
+KEEP fame=4 funding=true official=true [corroborated] Collaborative Fund — Well-known and established early-stage venture capital firm.
+KEEP fame=4 funding=true official=true [corroborated] Cradle Fund Incubator — Well-known Malaysian government agency providing early-stage startup funding.
+KEEP fame=4 funding=true official=true [corroborated] D-Prize Global Competition — Well-known international microgrant for scaling proven poverty solutions.
+KEEP fame=4 funding=true official=true [corroborated] DMZ Ventures — Investment arm of Canada's highly-regarded DMZ incubator.
+KEEP fame=4 funding=true official=true [corroborated] Disney Accelerator — Highly prestigious corporate program offering investment and mentorship.
+KEEP fame=4 funding=true official=true [corroborated] Drive Capital — Prominent US venture capital firm based in the Midwest.
+KEEP fame=4 funding=true official=true [corroborated] EIT Urban Mobility Financial Support to Startups — Prominent European initiative funding urban mobility startups.
+KEEP fame=4 funding=true official=true [corroborated] Ecosystem Support Program — Well-known grant program within the Ethereum and Web3 community.
+KEEP fame=4 funding=true official=true [corroborated] Elemental Excelerator Program — Premier climate tech accelerator known globally for major funding.
+KEEP fame=4 funding=true official=true [corroborated] Elemental Excelerator — Highly prominent climate tech accelerator and fund.
+KEEP fame=4 funding=true official=true [corroborated] Ethereum Foundation Ecosystem Support — Famous ecosystem grant program funded by the Ethereum Foundation.
+KEEP fame=4 funding=true official=true [corroborated] Eurostars — Established European funding instrument for collaborative R&D.
+KEEP fame=4 funding=true official=true [corroborated] FJ Labs Venture Investment — Highly prominent global marketplace and network effect investor.
+KEEP fame=4 funding=true official=true [corroborated] Flat6Labs Ignite — Premier MENA region accelerator program providing direct seed capital.
+KEEP fame=4 funding=true official=true [corroborated] Flat6Labs Riyadh Seed Program — Saudi program from MENA's leading accelerator network.
+KEEP fame=4 funding=true official=true [corroborated] Flipkart Leap Ahead — Corporate accelerator by Indian e-commerce giant offering funding.
+KEEP fame=4 funding=true official=true [corroborated] Forum Accelerator — Well-known B2B SaaS accelerator investing $100K.
+KEEP fame=4 funding=true official=true [corroborated] Forum Ventures Accelerator & Fund — Highly prominent B2B SaaS early-stage fund and accelerator.
+KEEP fame=4 funding=true official=true [corroborated] Forum Ventures Accelerator — Top-tier B2B SaaS focused accelerator offering pre-seed funding.
+KEEP fame=4 funding=true official=true [corroborated] Forum Ventures B2B Accelerator — Same as Forum Ventures, providing $100K B2B investments.
+KEEP fame=4 funding=true official=true [corroborated] Forum Ventures Pre-Seed Fund — Highly prominent B2B SaaS pre-seed investor and program.
+KEEP fame=4 funding=true official=true [corroborated] Forum Ventures — Highly recognized pre-seed B2B SaaS investor and accelerator.
+KEEP fame=4 funding=true official=true [corroborated] Headline — Major global venture capital firm investing across multiple stages.
+KEEP fame=4 funding=true official=true [corroborated] Internet Freedom Fund — Duplicate entry for OTF's well-known internet freedom grants.
+KEEP fame=4 funding=true official=true [corroborated] Iterative Accelerator — Highly regarded YC-style accelerator for Southeast Asian startups.
+KEEP fame=4 funding=true official=true [corroborated] Iterative — Highly prestigious and well-known seed accelerator in Southeast Asia.
+KEEP fame=4 funding=true official=true [corroborated] Katapult Africa Accelerator — Highly recognized global climate and ocean impact accelerator.
+KEEP fame=4 funding=true official=true [corroborated] LAUNCH Accelerator — Highly prominent accelerator founded by Jason Calacanis.
+KEEP fame=4 funding=true official=true [corroborated] Latitud Fund — Highly prominent venture firm and founder ecosystem in LatAm.
+KEEP fame=4 funding=true official=true [corroborated] MBRIF Guarantee Scheme — Official page for UAE state-backed debt funding.
+KEEP fame=4 funding=true official=true [corroborated] MEST AI Startup Programme — Highly recognizable tech incubator and school in West Africa.
+KEEP fame=4 funding=true official=true [corroborated] MEST Africa AI Startup Programme — Very well-known startup school and incubator in Ghana.
+KEEP fame=4 funding=true official=true [corroborated] Mastercard Foundation EdTech Fellowship — Well-known fellowship in Africa offering non-dilutive funding.
+KEEP fame=4 funding=true official=true [corroborated] MetaMask Grants DAO — Well-known developer grant program funded by MetaMask.
+KEEP fame=4 funding=true official=true [corroborated] Mozilla Builders — Mozilla program providing non-dilutive grants up to $100k.
+KEEP fame=4 funding=true official=true [corroborated] Mozilla Fellows Program — Famous Mozilla fellowship providing stipends for open-web advocates.
+KEEP fame=4 funding=true official=true [corroborated] Mozilla Foundation Fellowship — Prestigious global tech fellowship offering generous direct stipends.
+KEEP fame=4 funding=true official=true [corroborated] NEXT 36 — Highly prestigious Canadian student founder program.
+KEEP fame=4 funding=true official=true [corroborated] Norrsken Evolve — Highly respected European impact investor providing significant funding.
+KEEP fame=4 funding=true official=true [corroborated] OTF Internet Freedom Fund — Well-known fund for privacy and anti-censorship tools.
+KEEP fame=4 funding=true official=true [corroborated] Open Philanthropy Grants — Major philanthropic organization funding AI alignment.
+KEEP fame=4 funding=true official=true [corroborated] PSF Grants Program — Well-established funding for Python events and workshops worldwide.
+KEEP fame=4 funding=true official=true [corroborated] Platanus Ventures — Highly prestigious and well-known accelerator in Latin America.
+KEEP fame=4 funding=true official=true [corroborated] Playfair Capital Pre-Seed Fund — Well-known UK pre-seed VC famous for its ecosystem initiatives.
+KEEP fame=4 funding=true official=true [corroborated] Project Catalyst — Cardano's massive, well-known community-governed grant program.
+KEEP fame=4 funding=true official=true [corroborated] Reach Capital Venture Fund — Top-tier and widely known EdTech venture capital firm.
+KEEP fame=4 funding=true official=true [corroborated] SINE IIT Bombay — Prestigious Indian academic incubator offering seed funding and grants.
+KEEP fame=4 funding=true official=true [corroborated] Sage Impact Entrepreneurship Program — Run by highly famous impact accelerator Village Capital.
+KEEP fame=4 funding=true official=true [corroborated] Savannah Fund — Highly active and reputable early-stage VC in Sub-Saharan Africa.
+KEEP fame=4 funding=true official=true [corroborated] Seedstars International Ventures II — Well-known venture fund active in emerging markets.
+KEEP fame=4 funding=true official=true [corroborated] Seraphim Space Accelerator — The leading global accelerator for space tech startups.
+KEEP fame=4 funding=true official=true [corroborated] Sting Core — Top Nordic accelerator providing investment via Propel Capital.
+KEEP fame=4 funding=true official=true [corroborated] T-Hub Hyderabad — Massive government-backed tech hub in India offering funding.
+KEEP fame=4 funding=true official=true [corroborated] Tezos Foundation Grant Program — Major Web3 foundation offering global ecosystem development grants.
+KEEP fame=4 funding=true official=true [corroborated] The Baobab Network Accelerator — Highly active and widely known accelerator for African startups.
+KEEP fame=4 funding=true official=true [corroborated] UNICEF Venture Fund — for Open Source Frontier Tech Solutions — Highly reputable global fund managed by UNICEF.
+KEEP fame=4 funding=true official=true [corroborated] Underscore VC — Well-known Boston-based B2B software venture firm.
+KEEP fame=4 funding=true official=true [corroborated] Vertex Ventures Israel — Highly recognized and prominent early-stage VC firm in Israel.
+KEEP fame=4 funding=true official=true [corroborated] Weekend Fund — Well-known pre-seed VC fund founded by Product Hunt's Ryan Hoover.
+KEEP fame=4 funding=true official=true [corroborated] ZVC Fund II — Corporate venture capital arm of LY Corporation.
+KEEP fame=4 funding=true official=true [corroborated] aCrew Capital — Prominent US venture capital firm investing in tech sectors.
+KEEP fame=4 funding=true official=true [corroborated] imec.istart — Highly renowned Belgian tech accelerator and early-stage fund.
+KEEP fame=4 funding=true official=true [official] ARENA Launchpad Startup Funding — Government agency with significant funding for clean energy.
+KEEP fame=4 funding=true official=true [official] Atal New India Challenge - Phase III — Well-known Indian government grant initiative under NITI Aayog.
+KEEP fame=4 funding=true official=true [official] Biotechnology Ignition Grant Scheme — Highly famous flagship biotech grant for Indian life-science startups.
+KEEP fame=4 funding=true official=true [official] Biotechnology Industry Partnership Programme — Highly recognized Indian government biotech funding agency.
+KEEP fame=4 funding=true official=true [official] CanExport Innovation — Highly recognized Canadian federal grant for international expansion.
+KEEP fame=4 funding=true official=true [official] DARPA Broad Agency Announcements and Research Programs — Extremely famous US government research funding program.
+KEEP fame=4 funding=true official=true [official] Defense SBIR/STTR — Major US government R&D funding program for defense.
+KEEP fame=4 funding=true official=true [official] EIC Accelerator Open — Prestigious European deep-tech funding program.
+KEEP fame=4 funding=true official=true [official] EIC STEP Scale-Up — Newer scale-up initiative from the European Innovation Council.
+KEEP fame=4 funding=true official=true [official] IP Assist — Extremely popular intellectual property support program in Canada.
+KEEP fame=4 funding=true official=true [official] Industrial Research Assistance Program — Major Canadian government funding program for tech innovation.
+KEEP fame=4 funding=true official=true [official] Innovate UK Grants — The UK's national innovation agency providing substantial funding.
+KEEP fame=4 funding=true official=true [official] Innovations for Defence Excellence — Extremely well-known Indian defense innovation funding program.
+KEEP fame=4 funding=true official=true [official] Innovative Solutions Canada — Well-known Canadian government program for tech funding.
+KEEP fame=4 funding=true official=true [official] KAUST University — Well-known university in Saudi Arabia offering substantial startup funding.
+KEEP fame=4 funding=true official=true [official] SAMRIDH Scheme — Highly famous Indian government accelerator matching scheme.
+KEEP fame=4 funding=true official=true [official] Small Business Innovation Research Industry — Renowned Indian government scheme for biotech research.
+KEEP fame=4 funding=true official=true [official] Small Business Innovation Research Program - Phase I — Famous US government grant program for early-stage R&D.
+KEEP fame=4 funding=true official=true [official] TIPS — South Korea's premier government-backed startup program.
+KEEP fame=4 funding=true official=true [official] YLAI Fellowship Program — Famous US government-sponsored program covering travel and stipends.
+KEEP fame=4 funding=true official=true [trusted] Aide au Développement Deeptech — Bpifrance deeptech grant is highly well-known in the French ecosystem.
+KEEP fame=4 funding=true official=true [trusted] Alpha by a16z speedrun — Highly famous a16z gaming and tech accelerator track.
+KEEP fame=4 funding=true official=true [trusted] Base Batches 004 — High-profile Web3 builder program backed directly by Coinbase's L2.
+KEEP fame=4 funding=true official=true [trusted] Camp — Well-known NYC accelerator by Betaworks focusing on AI.
+KEEP fame=4 funding=true official=true [trusted] CodeSupply Government R&D — NLnet's highly respected funding for open source.
+KEEP fame=4 funding=true official=true [trusted] DoD SBIR/STTR — Air Force & Space Force — Well-known US Air Force dual-use technology funding branch.
+KEEP fame=4 funding=true official=true [trusted] Draper Richards Kaplan Foundation Funding — highly respected global foundation funding early-stage social impact.
+KEEP fame=4 funding=true official=true [trusted] Draper Richards Kaplan Foundation — Highly prominent venture philanthropy fund for social enterprises.
+KEEP fame=4 funding=true official=true [trusted] Entrepreneur First Fellowship Residency — Well-known incubator offering equity-free cash grants.
+KEEP fame=4 funding=true official=true [trusted] Entrepreneur First India — Official website for renowned global talent investor.
+KEEP fame=4 funding=true official=true [trusted] Entrepreneurs First Bangalore Program — Well-known global talent investor with a Bangalore cohort.
+KEEP fame=4 funding=true official=true [trusted] Entrepreneurs First Fellowship Residency — Official residency fellowship page from famous EF.
+KEEP fame=4 funding=true official=true [trusted] FAST Israel — Extremely well-known initiative by top-tier VC fund NFX.
+KEEP fame=4 funding=true official=true [trusted] Fast-Track Funding Program – R&D Fund — Official fast-track R&D funding program by Israel Innovation Authority.
+KEEP fame=4 funding=true official=true [trusted] Fintech Accelerator Program — Fintech cohort from a top European accelerator group.
+KEEP fame=4 funding=true official=true [trusted] First Cheque@Jungle — Early-stage program by top-tier Southeast Asian VC Jungle Ventures.
+KEEP fame=4 funding=true official=true [trusted] Flagship Accelerator — Core generalist cohort of the prominent Startup Wise Guys.
+KEEP fame=4 funding=true official=true [trusted] G-Force Climate Seed Program — Joint climate program backed by the well-known Founders Factory.
+KEEP fame=4 funding=true official=true [trusted] GitHub Accelerator — Very famous open source funding program by GitHub.
+KEEP fame=4 funding=true official=true [trusted] Healthcare Challenge Program — Highly famous equity-free accelerator program with cash prizes.
+KEEP fame=4 funding=true official=true [trusted] Hub71+ ClimateTech — Prominent state-backed tech hub in Abu Dhabi offering capital.
+KEEP fame=4 funding=true official=true [trusted] IIA Technology Incubators — Highly reputable governmental funding program for Israeli startups.
+KEEP fame=4 funding=true official=true [trusted] Innovation Norway Startup Grant 1 — Well-known standard grant program from Norway's national innovation agency.
+KEEP fame=4 funding=true official=true [trusted] Innovation Norway Startup Grant 2 — Standard growth-stage grant from Norway's official innovation agency.
+KEEP fame=4 funding=true official=true [trusted] Innovative Startups — Official call page for Vinnova's highly popular startup grant.
+KEEP fame=4 funding=true official=true [trusted] NGI Zero grants — Highly known European funding for open-source internet technologies.
+KEEP fame=4 funding=true official=true [trusted] OSS Fellowship — Sequoia fellowship offering non-dilutive living stipends.
+KEEP fame=4 funding=true official=true [trusted] Pre-Seed Track - Startup Fund — Official homepage of IIA, pointing to their pre-seed track.
+KEEP fame=4 funding=true official=true [trusted] Pre-Seed Track — Famous Israeli government funding program on its official site.
+KEEP fame=4 funding=true official=true [trusted] Prosper HealthTech Accelerator — Part of the highly visible gener8tor accelerator network.
+KEEP fame=4 funding=true official=true [trusted] Restack Government R&D — Another open-source grant track from NLnet.
+KEEP fame=4 funding=true official=true [trusted] SPC Founder Fellowship — Highly competitive and prestigious fellowship by SPC.
+KEEP fame=4 funding=true official=true [trusted] Sanabil Accelerator by 500 Global — Extremely prominent MENA accelerator program by 500 Global.
+KEEP fame=4 funding=true official=true [trusted] Sanabil Accelerator for MENA Startups — Major regional program powered by 500 Global and Sanabil.
+KEEP fame=4 funding=true official=true [trusted] Seed Track - Startup Fund — Official homepage of IIA, pointing to their seed track.
+KEEP fame=4 funding=true official=true [trusted] South Park Commons — Highly reputable community and fund based in San Francisco.
+KEEP fame=4 funding=true official=true [trusted] Startupwise Guys Flagship Accelerator Programme — Main website for one of Europe's top accelerators.
+KEEP fame=4 funding=true official=true [trusted] Tech For Good Programme — Pioneering UK tech-for-good accelerator providing cash investments.
+KEEP fame=4 funding=true official=true [trusted] The Activate Fellowship — Highly prestigious hard-tech fellowship providing significant funding.
+KEEP fame=4 funding=true official=true [trusted] The Fellowship Residency — Entrepreneur First is highly famous globally for pre-team incubation.
+KEEP fame=4 funding=true official=true [trusted] The Startup Fund — Prominent public-private matching fund by the Israel Innovation Authority.
+KEEP fame=4 funding=true official=true [trusted] Vinnova Innovation Funding — Sweden's highly recognized national innovation agency grants.
+KEEP fame=4 funding=true official=true [trusted] Vinnova Innovativa Startups — Sweden's national innovation agency's signature startup grant.
+KEEP fame=4 funding=true official=true [trusted] Vinnova Innovative Startups — Highly famous Swedish government innovation agency offering non-dilutive grants.
+KEEP fame=4 funding=true official=true [trusted] World Food Programme Innovation Accelerator — Widely known global impact accelerator by the UN WFP.
+KEEP fame=4 funding=true official=true [trusted] Z Fellows Programme — Highly viral, well-known accelerator for builders and hackers.
+KEEP fame=5 funding=true official=true [corroborated] Epic MegaGrants — Extremely famous grant program for Unreal Engine creators.
+KEEP fame=5 funding=true official=true [official] America's Seed Fund – NSF SBIR/STTR — Extremely well-known US federal R&D seed funding program.
+KEEP fame=5 funding=true official=true [official] America's Seed Fund — Gold standard US government deep-tech seed funding program.
+KEEP fame=5 funding=true official=true [official] European Research Council — Prestigious European research grants, household name.
+KEEP fame=5 funding=true official=true [official] SBIR / STTR — Highly famous US federal non-dilutive funding program.
+KEEP fame=5 funding=true official=true [official] SBIR — Household name federal R&D funding program for small businesses.
+KEEP fame=5 funding=true official=true [official] SBIR/STTR - America's Seed Fund — Highly renowned US federal innovation grant program.
+KEEP fame=5 funding=true official=true [official] SBIR/STTR — Household name for US deep tech grants.
+KEEP fame=5 funding=true official=true [official] STTR — Very famous federal technology transfer partnership grant program.
+KEEP fame=5 funding=true official=true [trusted] 500 Fellowship — Flagship accelerator by household-name global venture firm 500 Global.
+KEEP fame=5 funding=true official=true [trusted] 500 Global — World-famous early-stage accelerator and venture capital firm.
+KEEP fame=5 funding=true official=true [trusted] ABN AMRO + Techstars Future of Finance Accelerator — Prestigious fintech program under the global Techstars network.
+KEEP fame=5 funding=true official=true [trusted] Atoms AI — Top-tier Indian accelerator backed by Accel and Google AI.
+KEEP fame=5 funding=true official=true [trusted] Entrepreneurs First - London Program — World-famous talent investor and accelerator program.
+KEEP fame=5 funding=true official=true [trusted] Entrepreneurs First U.S. Program — Official page for globally famous talent investor.
+KEEP fame=5 funding=true official=true [trusted] Entrepreneurs First — Elite global talent investor with massive name recognition.
+KEEP fame=5 funding=true official=true [trusted] Surge Accelerator — Extremely prominent accelerator program by Peak XV in Asia.
+KEEP fame=5 funding=true official=true [trusted] Surge — Top-tier Asian accelerator by Peak XV with massive funding.
+KEEP fame=5 funding=true official=true [trusted] The Thiel Fellowship — Extremely famous global fellowship offering $100k for dropping out.
+KEEP fame=5 funding=true official=true [trusted] Tony Elumelu Foundation Programme — Very famous, household name across the African startup ecosystem.

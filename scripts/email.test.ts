@@ -1,0 +1,76 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { CompactSign, exportJWK, generateKeyPair } from "jose";
+import { POST } from "../src/app/api/webhooks/neon/route";
+import { codeEmail, paymentEmail, subscriptionEmail, welcomeEmail } from "../src/lib/email/templates";
+
+test("messages work without remote images or HTML and distinguish the products", () => {
+  const code = codeEmail("001927", new Date("2030-01-01T14:18Z"), "sign-in");
+  const credits = paymentEmail(15, 499);
+  const lifetime = paymentEmail(null, 1900);
+  for (const mail of [code, welcomeEmail(), subscriptionEmail(), credits, lifetime]) {
+    assert.match(mail.html, /<h1/);
+    assert.doesNotMatch(mail.html, /<img|<script/);
+    assert.match(mail.text, /\/contact/);
+  }
+  assert.match(code.text, /14:18 UTC/);
+  assert.match(code.html, /001927/);
+  assert.doesNotMatch(code.subject, /001927/);
+  assert.match(credits.text, /15 credits[\s\S]+\$4\.99 USD/);
+  assert.match(lifetime.text, /Lifetime[\s\S]+\$19\.00 USD/);
+  assert.match(subscriptionEmail().text, /subscription is active/);
+  assert.match(welcomeEmail().text, /Find my matches/);
+});
+
+test("signed Neon deliveries send codes and verified welcomes only, with stable retry keys", async (t) => {
+  const base = "https://auth.example.invalid/auth";
+  const email = "founder@example.invalid";
+  Object.assign(process.env, { NEON_AUTH_BASE_URL: base, RESEND_API_KEY: "fake", EMAIL_FROM: "Who Will Fund Me <hello@example.invalid>" });
+  const { publicKey, privateKey } = await generateKeyPair("EdDSA");
+  const jwk = { ...await exportJWK(publicKey), kid: "fixture", alg: "EdDSA", use: "sig" };
+  const sent: { key: string | null; to: string[]; text: string }[] = [];
+  let fail = false;
+  t.mock.method(globalThis, "fetch", async (url: URL | string, init: RequestInit) => {
+    if (String(url) === base + "/.well-known/jwks.json") return Response.json({ keys: [jwk] });
+    assert.equal(String(url), "https://api.resend.com/emails");
+    const key = new Headers(init.headers).get("Idempotency-Key");
+    sent.push({ ...JSON.parse(String(init.body)), key });
+    return fail ? new Response(null, { status: 503 }) : Response.json({ id: "test" });
+  });
+  const otp = { event_id: randomUUID(), event_type: "send.otp", user: { email },
+    event_data: { otp_type: "sign-in", otp_code: "001927", expires_at: new Date(Date.now() + 240000).toISOString() } };
+  const created = { event_id: randomUUID(), event_type: "user.created", user: { email, id: "abc", email_verified: true } };
+  async function deliver(event: typeof otp | typeof created, timestamp = Date.now(), suffix = "") {
+    const body = JSON.stringify(event);
+    const payload = Buffer.from(timestamp + "." + Buffer.from(body).toString("base64url"));
+    const [header, , signature] = (await new CompactSign(payload)
+      .setProtectedHeader({ kid: jwk.kid, alg: "EdDSA" }).sign(privateKey)).split(".");
+    return POST(new Request("https://example.invalid/api/webhooks/neon", {
+      method: "POST", body: body + suffix, headers: {
+        "neon-better-auth-signature": header + ".." + signature,
+        "neon-better-auth-signature-kid": jwk.kid,
+        "neon-better-auth-timestamp": String(timestamp),
+        "neon-better-auth-event-id": event.event_id,
+        "neon-better-auth-event-type": event.event_type,
+      },
+    }));
+  }
+  assert.equal((await deliver(otp, Date.now(), " ")).status, 401);
+  assert.equal((await deliver(otp, Date.now() - 360000)).status, 401);
+  assert.equal((await deliver({ ...otp, event_data: { ...otp.event_data, expires_at: new Date(0).toISOString() } })).status, 400);
+  assert.equal((await deliver({ ...created, user: { ...created.user, email_verified: false } })).status, 204);
+  assert.equal(sent.length, 0);
+  fail = true;
+  assert.equal((await deliver(otp)).status, 502);
+  fail = false;
+  assert.equal((await deliver(otp)).status, 204);
+  assert.equal(sent[1].key, sent[0].key);
+  assert.deepEqual(sent[1].to, [email]);
+  assert.match(sent[1].text, /001927/);
+  assert.equal((await deliver(created)).status, 204);
+  assert.equal(sent[2].key, "welcome/abc");
+  assert.match(sent[2].text, /Welcome/);
+  delete process.env.RESEND_API_KEY;
+  assert.equal((await deliver(otp)).status, 503);
+});

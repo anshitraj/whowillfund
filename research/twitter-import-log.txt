@@ -1,0 +1,160 @@
+ACCEPTED: AWEC Core Program [accelerator] — 8 independent sources (thecge.net, smapply.org, shorthandstories.com, msmeafricaonline.com)
+ACCEPTED: Alchemy-Arbitrum Grant Program [grant] — org already in index (arbitrum.foundation)
+ACCEPTED: Amazon Sustainability Deep Tech Accelerator [accelerator] — 19 independent sources (esgtoday.com, trellis.net, environmentenergyleader.com, sustainabilitymag.com)
+ACCEPTED: ArbiFuel Gas Fee Sponsorship Program [grant] — org already in index (arbitrum.foundation)
+ACCEPTED: Base Ecosystem Fund [venture] — org already in index (base.org)
+ACCEPTED: ChainGPT Web3-AI Grant [grant] — 7 independent sources (flpp.io, dbta.com, techbloat.com, yahoo.com)
+ACCEPTED: Conviction Embed [accelerator] — org already in index (conviction.com)
+ACCEPTED: Crypto Startup Accelerator [accelerator] — 10 independent sources (superscout.co, vibeeconomies.com, crunchbase.com, blockworks.com)
+ACCEPTED: ELEVATE Minorities & NxT [grant] — official host eitbt.karnataka.gov.in
+ACCEPTED: ELEVATE NxT [grant] — official host eitbt.karnataka.gov.in
+ACCEPTED: Entrepreneurs First [fellowship] — org already in index (joinef.com)
+ACCEPTED: Gateway X PROFIT Agreement [venture] — 10 independent sources (prnewswire.com, stlmag.com, f4.fund, pulse2.com)
+ACCEPTED: GitHub Secure Open Source Fund [grant] — org already in index (github.com)
+ACCEPTED: Google for Startups Cloud Program [accelerator] — org already in index (google.com)
+ACCEPTED: Inflection Point Ventures [venture] — 18 independent sources (tracxn.com, entrepreneur.com, foundercentral.in, pitchbook.com)
+ACCEPTED: Ingressive Capital Fund [venture] — 15 independent sources (pitchbook.com, crunchbase.com, dealroom.co, techcabal.com)
+ACCEPTED: Karnataka ELEVATE NxT [grant] — org already in index (startupkarnataka.in)
+ACCEPTED: Manifund [grant] — 7 independent sources (sunlight.fund, lesswrong.com, sladebyrd.com, longtermwiki.com)
+ACCEPTED: Microsoft Imagine Cup [accelerator] — 12 independent sources (azurefd.net, dev.to, leapkite.com, leadersoftoday.com)
+ACCEPTED: Microsoft for Startups Founders Hub [grant] — 8 independent sources (epifive.com, saasoffers.tech, powerappsportals.com, grabaicredits.com)
+ACCEPTED: MuckerLab [accelerator] — 12 independent sources (cbinsights.com, crunchbase.com, techcrunch.com, upside.fm)
+ACCEPTED: NEAR Ecosystem Grants [grant] — 7 independent sources (stayclued.com, potlock.org, startupperklist.com, jotform.com)
+ACCEPTED: Nosana AI Grants [grant] — 7 independent sources (bittime.com, globenewswire.com, hashtagweb3.com, cointelegraph.com)
+ACCEPTED: OpenAI Cybersecurity Grant Program [grant] — 8 independent sources (dapp.ing, itechguides.com, socket.dev, advance.to)
+ACCEPTED: OpenAI Researcher Access Program [grant] — 11 independent sources (dapp.ing, advance.to, californiacompute.org, aipromonow.com)
+ACCEPTED: Prezenti Grants [grant] — 7 independent sources (celo.org, hacklist.io, risein.com, dapp.ing)
+ACCEPTED: Project Catalyst [grant] — 6 independent sources (cryptotimes.io, dreptalk.com, finance-loop.net, aped.ai)
+ACCEPTED: Seed Grants [grant] — org already in index (starknet.io)
+ACCEPTED: Short Timelines Orientation Fund [grant] — 8 independent sources (effectivealtruism.org, aisafety.com, incorpx.io, lesswrong.com)
+ACCEPTED: Social Impact & Sustainability Innovation Challenge [grant] — 8 independent sources (hyderabadcreators.com, noranow.in, sabapplier.com, sustainabilitynext.in)
+ACCEPTED: Speciale Invest [venture] — 15 independent sources (dealroom.co, pitchbook.com, forbesindia.com, reuters.com)
+ACCEPTED: StartinUP Startup Policy Support [grant] — official host startinup.up.gov.in
+ACCEPTED: Superteam Instagrants [grant] — org already in index (solana.org)
+ACCEPTED: Surge by Peak XV [accelerator] — org already in index (peakxv.com)
+ACCEPTED: Upekkha AI Accelerator [accelerator] — 16 independent sources (crunchbase.com, mentornity.com, startupfunds.in, openvc.app)
+ACCEPTED: Venture Catalysts++ [venture] — 14 independent sources (vcinfo.io, noranow.in, globalvcconnect.com, akta.pro)
+ACCEPTED: iDEX Open Challenge [grant] — official host idex.gov.in
+ACCEPTED: vlayer Grants [grant] — 8 independent sources (dealroom.co, communityone.io, world.org, techflowpost.com)
+duplicate: 100X.VC (iSAFE) → 100xvc
+duplicate: 1517 Fund Medici grants → 1517-medici-grants
+duplicate: 500 Global Flagship Accelerator → 500-global-accelerator
+duplicate: AI Grant open-source grants (aigrant.org) → ai-grant
+duplicate: Afore Capital → afore-capital
+duplicate: Alliance (crypto accelerator) → alliance
+duplicate: Alliance ALL20 → alliance
+duplicate: Anthology Fund → menlo-anthology-fund
+duplicate: Antler residency / pre-seed → antler
+duplicate: Arbitrum Dune Credit Program → arbitrum-foundation-grants
+duplicate: Arbitrum Security Program (audit subsidies) → arbitrum-foundation-grants
+duplicate: Arbitrum Stablecoin Growth Program → arbitrum-foundation-grants
+duplicate: BIRAC BIPP call → birac-big-biotechnology-ignition-grant
+duplicate: BIRAC PACE call → birac-big-biotechnology-ignition-grant
+duplicate: BIRAC SBIRI call → birac-big-biotechnology-ignition-grant
+duplicate: BNB Chain Grants → bnb-chain-builder-grants
+duplicate: Base Builder Grants → base-builder-grants
+duplicate: Circle Developer Grants (Arc) → circle-developer-grants
+duplicate: Colosseum Accelerator → colosseum-accelerator
+duplicate: Crypto Request for Startups → y-combinator
+duplicate: DST NIDHI PRAYAS 2.0 → nidhi-entrepreneur-in-residence-nidhi-eir
+duplicate: DST NIDHI Seed Support Program (SSP) → nidhi-entrepreneur-in-residence-nidhi-eir
+duplicate: Dorm Room Fund → dorm-room-fund
+duplicate: Emergent Ventures → emergent-ventures
+duplicate: Entrepreneur First → entrepreneurs-first
+duplicate: Ethereum Foundation Ecosystem Support Program (Wishlist & RFPs) → ethereum-foundation-esp
+duplicate: FLOSS/fund → flossfund
+duplicate: Filecoin Dev Grants → filecoin-dev-grants
+duplicate: Google for Startups Accelerator → google-for-startups-cloud-program
+duplicate: Hustle Fund pre-seed submissions → hustle-fund
+duplicate: NLnet / NGI Zero open call → nlnet-ngi-zero
+duplicate: PearX → pearx
+duplicate: Plug and Play accelerators → plug-and-play
+duplicate: Seedcamp → seedcamp
+duplicate: Solana Foundation Grants (standard & convertible) → solana-foundation-grants
+duplicate: Solana Foundation RFPs → solana-foundation-grants
+duplicate: South Park Commons Founder Fellowship → south-park-commons-founder-fellowship
+duplicate: Sovereign Tech Fund → sovereign-tech-fund
+duplicate: Starknet Growth (Core) Grants → starknet-seed-grants
+duplicate: Stellar Community Fund – Build Award → stellar-community-fund
+duplicate: Stellar Community Fund – Instawards → stellar-community-fund
+duplicate: Sui Academic Research Award → sui-foundation-grants
+duplicate: Sui Foundation programs & funding (RFPs, research award, direct investment) → sui-foundation-grants
+duplicate: Team1 Builder Grants → team1-builder-grants
+duplicate: Techstars Accelerators → techstars
+duplicate: Techstars Founder Catalyst (Global Spring 2027) → techstars
+duplicate: Thiel Fellowship → thiel-fellowship
+duplicate: Titan Capital → titan-capital
+duplicate: Uniswap Foundation Grants → uniswap-foundation-grants
+duplicate: Village Global → village-global
+duplicate: Y Combinator (Winter 2027 batch) → y-combinator
+duplicate: Y Combinator Spring 2027 → y-combinator
+duplicate: Z Fellows → z-fellows
+duplicate: Zcash Community Grants → zcash-community-grants
+duplicate: a16z speedrun (SR008) → a16z-speedrun
+no readable page: AJT Editorial Fellowship (https://buff.ly/vgpe4wm)
+no readable page: AgriBlue.AI Africa Accelerator 2027 (https://allthingsventures.substack.com/p/agriblueai-a…)
+no readable page: Aptos Ecosystem Grants (https://aptosfoundation.org/grants/ecosystem)
+no readable page: Aptos Foundation Grants (+ SecCreds) (https://aptosnetwork.com/grants)
+no readable page: Aptos Security Audit Credits (https://aptosnetwork.com/grants/security-credits)
+no readable page: Avalanche Call for Research Proposals (https://build.avax.network/grants)
+no readable page: Avalanche Security Bug Bounty (https://build.avax.network/grants)
+no readable page: Avalanche Team1 Mini Grants (https://build.avax.network/grants/team1-mini-grants)
+no readable page: Avalanche infraBUIDL() Program (https://build.avax.network/grants/infrabuidl)
+no readable page: Celo Builder Fund (https://www.celopg.eco/programs/celo-builder-fund)
+no readable page: Creative Destruction Lab (https://creativedestructionlab.com/)
+no readable page: Decentraland Creator Fund (https://decentraland.org/creator-fund)
+no readable page: Developer-getting-paid-in-crypto guide (bounties + ecosystem grants) (https://blog.eneflorin.com/developer-get-paid-writing-code-crypto)
+no readable page: Founders'10 (https://api.unstop.com/competitions/n…)
+no readable page: IAVS Early Career Reviewer Award 2027 (https://vegsciblog.org/2026-12-10/early-career-reviewer-award-2027-launch/)
+no readable page: Kerala Startup Mission Innovation Grants (https://grants.startupmission.in/)
+no readable page: MeitY GENESIS – Investment component (https://msh.meity.gov.in/schemes/genesis)
+no readable page: MeitY TIDE 2.0 (https://msh.meity.gov.in/schemes/tide)
+no readable page: Mozilla Foundation grantmaking (https://www.mozillafoundation.org/en/what-we-do/grantmaking/)
+no readable page: NC IDEA Spring 2027 Grant Cycle (MICRO and SEED) (https://ncidea.org/spring-2027-grant-cycle/)
+no readable page: Neo Residency (https://neo.com)
+no readable page: Neo Residency Winter 2027 (https://neo.com/residency)
+no readable page: Neo Scholars (https://neo.com/scholars)
+no readable page: Solana Foundation country grants (https://earn.superteam.fun/grants)
+no readable page: Solo Founders Program (https://form.fillout.com/t/wbEMzSKo4vus)
+no readable page: Superteam Agentic Engineering Grants (+ Build for Breakpoint: Agentic Grants) (https://earn.superteam.fun/grants)
+no readable page: Superteam Startup Accelerator Grant (https://earn.superteam.fun/grants)
+no readable page: Taiko Grant Cycle 3 (https://airtable.com/appiHMc0glvIWmuan/shrvmPOFrTleLFQJd)
+no readable page: TiE50 2026 (https://lnkd.in/detpzPHQ)
+no readable page: Unichain Grants (https://uniswap.notion.site/7fbe796479ab4da1b2363ea47b1068e9)
+no readable page: YZi Labs (ex-Binance Labs) direct investment (https://www.yzilabs.com/)
+not extracted / low confidence: AI Safety Launchpad
+not extracted / low confidence: AWS Startups accelerators
+not extracted / low confidence: BHRS Research Fellowship
+not extracted / low confidence: Circle Alliance Program
+not extracted / low confidence: Coinholder-Directed Retroactive Grants Program
+not extracted / low confidence: Dr Gavin Wallace Fellowship 2027
+not extracted / low confidence: ETHGlobal hackathons
+not extracted / low confidence: Echoing Green Fellowship
+not extracted / low confidence: Gitcoin Grants rounds
+not extracted / low confidence: Healthful H.E.A.R.T. Fellowship 2027
+not extracted / low confidence: Hult Prize
+not extracted / low confidence: Institute Post-Doctoral Fellowship (IPDF)
+not extracted / low confidence: Intersect Tooling Sustainability Program
+not extracted / low confidence: MIT Solve Global Challenges
+not extracted / low confidence: NVIDIA Inception
+not extracted / low confidence: OpenAI Foundation Fellowship
+not extracted / low confidence: OptimAI Router Accelerator
+not extracted / low confidence: PCR Fellowship Programmes (micro-fellowship + 1-year PCI fellowship)
+not extracted / low confidence: Polkadot OpenGov Treasury
+not extracted / low confidence: Startup World Cup
+not extracted / low confidence: Superteam Earn Deep Dive bounty (Ukraine)
+not extracted / low confidence: Swedish Institute Pioneering Women in STEM Scholarship 2027-2028
+not extracted / low confidence: True Ventures Fellowship 2027
+rejected (not well known): AI Agent Builder Grants Program — only 4 independent sources mention "GOAT Network"
+rejected (not well known): AWS Activate — only 5 independent sources mention "Amazon Web Services"
+rejected (not well known): Aave Grants DAO — only 3 independent sources mention "Aave Grants DAO"
+rejected (not well known): Foresight Institute Grants — only 5 independent sources mention "Foresight Institute"
+rejected (not well known): NSRCEL Incubation Programs — only 3 independent sources mention "NSRCEL, IIM Bangalore"
+rejected (not well known): Prezenti Anchor & Frontier Pools — only 0 independent sources mention "Prezenti / Celo"
+rejected (not well known): Prezenti Anchor & Frontier Pools — only 0 independent sources mention "Prezenti / Celo"
+rejected (not well known): STON.fi DEX Grant Program — only 4 independent sources mention "STON.fi"
+rejected (not well known): SparkLabs KSU — only 5 independent sources mention "SparkLabs Saudi Arabia"
+rejected (not well known): Sunlight Fund — only 4 independent sources mention "Manifund"
+rejected (not well known): Venture Leaders Biotech — only 5 independent sources mention "Venturelab"
+rejected (not well known): Venture Leaders Mobile — only 5 independent sources mention "Venturelab"
+rejected (not well known): XRPL Commons Grants Program — only 5 independent sources mention "XRPL Commons"
