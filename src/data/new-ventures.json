@@ -1,0 +1,327 @@
+[
+  {
+    "slug": "2am-vc",
+    "name": "2am VC",
+    "org": "2am VC",
+    "type": "venture",
+    "summary": "An India-focused fund that often becomes a startup’s first institutional investor. It works with founders through the early stages of building and scaling a company.",
+    "amount": "Varies",
+    "equity": "Negotiated",
+    "sectors": [],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "india"
+    ],
+    "places": [
+      "IN"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "website": "https://www.2amvc.com/",
+    "applyUrl": "https://www.2amvc.com/pitch",
+    "contacts": [],
+    "requirements": [
+      "Send a pitch describing your startup and the founding team.",
+      "Explain what you are building in India and your current stage."
+    ],
+    "perks": [
+      "Early support from the investment team as the business grows."
+    ],
+    "eligibilityNote": "For pre-seed and seed startups in India.",
+    "source": "curated",
+    "sourceUrl": "https://www.2amvc.com/pitch",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22"
+  },
+  {
+    "slug": "lightside",
+    "name": "Lightside",
+    "org": "Lightside",
+    "type": "venture",
+    "summary": "A Los Angeles fund for technical founders developing AI infrastructure, computing systems and distributed networks. Lightside can lead or co-lead early rounds.",
+    "amount": "$100K–$250K",
+    "equity": "Negotiated",
+    "sectors": [
+      "ai",
+      "deeptech",
+      "hardware"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "places": [
+      "US"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "website": "https://lightside.vc/",
+    "applyUrl": "https://lightside.vc/",
+    "contacts": [],
+    "requirements": [
+      "Describe the part of the technology stack you work on and your technical advantage.",
+      "Include team experience, product progress, round size and planned use of funds."
+    ],
+    "perks": [
+      "The firm accepts short technical memos and cold pitches."
+    ],
+    "eligibilityNote": "Focuses on the western US, including Phoenix, and will consider exceptional teams elsewhere.",
+    "source": "curated",
+    "sourceUrl": "https://lightside.vc/",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22",
+    "amountUsd": 250000
+  },
+  {
+    "slug": "expon-capital",
+    "name": "Expon Capital",
+    "org": "Expon Capital",
+    "type": "venture",
+    "summary": "Expon backs early-stage companies with a Luxembourg connection. It invests across industries and occasionally participates in Series A rounds.",
+    "amount": "€500K–€1.5M",
+    "equity": "Negotiated",
+    "sectors": [],
+    "stages": [
+      "pre-seed",
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "places": [
+      "LU"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "website": "https://www.exponcapital.com/",
+    "applyUrl": "https://www.exponcapital.com/pitch-us",
+    "contacts": [],
+    "requirements": [
+      "The company must be less than seven years old.",
+      "Explain your Luxembourg operations or concrete plans to expand there.",
+      "Provide a downloadable deck and financial projections in English."
+    ],
+    "perks": [
+      "Introductions to industry specialists and portfolio founders.",
+      "Support for subsequent fundraising and international expansion."
+    ],
+    "eligibilityNote": "Check the Luxembourg presence requirement before pitching if you are expanding into the country.",
+    "source": "curated",
+    "sourceUrl": "https://www.exponcapital.com/pitch-us",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22"
+  },
+  {
+    "slug": "kiara-ventures",
+    "name": "Kiara Ventures",
+    "org": "Kiara Ventures",
+    "type": "venture",
+    "summary": "Early financing for technical founders in Silicon Valley with a working prototype or product and initial customers or pilots.",
+    "amount": "€300K–€500K",
+    "equity": "SAFE or priced equity round",
+    "sectors": [
+      "ai",
+      "deeptech",
+      "fintech",
+      "b2b-saas"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "places": [
+      "US"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "website": "https://kiaravc.com/en",
+    "applyUrl": "https://kiaravc.com/en/founders",
+    "contacts": [],
+    "requirements": [
+      "Describe your product, traction and current stage.",
+      "Send founder LinkedIn profiles, a pitch deck and the size and terms of your round."
+    ],
+    "perks": [
+      "The firm considers investments before the round formally opens."
+    ],
+    "eligibilityNote": "Connections to Stanford, Berkeley or Y Combinator are preferred.",
+    "source": "curated",
+    "sourceUrl": "https://kiaravc.com/en/founders",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22"
+  },
+  {
+    "slug": "ugly-duckling-ventures",
+    "name": "Ugly Duckling Ventures",
+    "org": "Ugly Duckling Ventures",
+    "type": "venture",
+    "summary": "A Nordic investor in B2B software and technology businesses that already have revenue. The fund focuses on Denmark and other Nordic markets.",
+    "amount": "About €1M",
+    "equity": "Negotiated",
+    "sectors": [
+      "b2b-saas",
+      "health",
+      "deeptech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "places": [
+      "DK",
+      "FI",
+      "IS",
+      "NO",
+      "SE"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "website": "https://www.uglyduckling.ventures/",
+    "applyUrl": "https://www.uglyduckling.ventures/founders",
+    "contacts": [],
+    "requirements": [
+      "Show paying customers and a path to international growth.",
+      "Submit company details and a PDF pitch deck of up to 25 MB."
+    ],
+    "perks": [
+      "An investment partner reviews each application.",
+      "The fund reserves part of its capital for follow-on investments."
+    ],
+    "eligibilityNote": "For revenue-generating Nordic companies at pre-seed or early seed.",
+    "source": "curated",
+    "sourceUrl": "https://www.uglyduckling.ventures/founders",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22"
+  },
+  {
+    "slug": "simpact-ventures",
+    "name": "Simpact Ventures",
+    "org": "Simpact Ventures",
+    "type": "venture",
+    "summary": "A Polish impact fund investing in scalable technology companies with measurable social benefits and operations in Central or Eastern Europe.",
+    "amount": "€500K–€2M",
+    "equity": "Equity, convertible note or SAFE",
+    "sectors": [
+      "social-impact"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "website": "https://www.simpact.vc/en/",
+    "applyUrl": "https://www.simpact.vc/en/for-startups/",
+    "contacts": [],
+    "requirements": [
+      "Explain the social impact, how the technology can scale and how the fund could exit.",
+      "Show evidence of market demand and relevant team experience."
+    ],
+    "perks": [
+      "The fund considers pre-revenue companies with a validated product."
+    ],
+    "eligibilityNote": "Companies must have a base or operations in Central or Eastern Europe. Seed is the fund’s main focus.",
+    "source": "curated",
+    "sourceUrl": "https://www.simpact.vc/en/for-startups/",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22"
+  },
+  {
+    "slug": "1818-venture-capital",
+    "name": "1818 Venture Capital",
+    "org": "1818 Venture Capital",
+    "type": "venture",
+    "summary": "An early investor in fintech and technology businesses serving financial services in the UK and Gulf Cooperation Council countries.",
+    "amount": "£100K–£1M",
+    "equity": "Negotiated",
+    "sectors": [
+      "fintech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "uk",
+      "mena"
+    ],
+    "places": [
+      "GB",
+      "BH",
+      "KW",
+      "OM",
+      "QA",
+      "SA",
+      "AE"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "website": "https://www.1818venturecapital.com/",
+    "applyUrl": "https://www.1818venturecapital.com/for-founders",
+    "contacts": [],
+    "requirements": [
+      "Use the founder page to request a pitch slot.",
+      "Follow the instructions for the initial recorded pitch and prepare for a live discussion if invited."
+    ],
+    "perks": [
+      "Advice on fundraising, commercial strategy and brand development."
+    ],
+    "eligibilityNote": "The firm considers bridge rounds as well as pre-seed, seed and Series A investments.",
+    "source": "curated",
+    "sourceUrl": "https://www.1818venturecapital.com/for-founders",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22"
+  },
+  {
+    "slug": "cash-capital",
+    "name": "Cash Capital",
+    "org": "Cash Capital",
+    "type": "venture",
+    "summary": "A generalist pre-seed and seed fund that takes direct pitches from operating companies worldwide, including teams still testing a prototype.",
+    "amount": "Varies",
+    "equity": "Negotiated",
+    "sectors": [],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "website": "https://cashcapital.vc/",
+    "applyUrl": "https://cashcapital.vc/pitch-us/",
+    "contacts": [],
+    "requirements": [
+      "Explain the product, its customers and why now is the right time to build it.",
+      "Share evidence of demand, the team’s experience and your fundraising plans."
+    ],
+    "perks": [
+      "A partner reviews cold submissions. A pitch deck is optional."
+    ],
+    "eligibilityNote": "The firm excludes investment funds and real estate projects.",
+    "source": "curated",
+    "sourceUrl": "https://cashcapital.vc/pitch-us/",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22"
+  }
+]

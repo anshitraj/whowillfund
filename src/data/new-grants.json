@@ -1,0 +1,414 @@
+[
+  {
+    "slug": "awesome-foundation-microgrants",
+    "name": "Awesome Foundation Microgrants",
+    "org": "The Awesome Foundation",
+    "type": "grant",
+    "summary": "Local chapters fund small projects that benefit a community. Choose a chapter with a connection to the people your project would serve.",
+    "amount": "$1,000 or local equivalent",
+    "equity": "None",
+    "sectors": [
+      "social-impact"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "website": "https://www.awesomefoundation.org/en/about_us",
+    "applyUrl": "https://www.awesomefoundation.org/en/submissions/new",
+    "contacts": [
+      {
+        "label": "Website",
+        "url": "https://www.awesomefoundation.org/en/about_us"
+      }
+    ],
+    "requirements": [
+      "Describe what the grant would pay for and who benefits.",
+      "Select a chapter that fits your location or project."
+    ],
+    "perks": [
+      "Microgrant with no equity or repayment obligation",
+      "Individuals, informal groups and organisations can apply."
+    ],
+    "source": "curated",
+    "sourceUrl": "https://www.awesomefoundation.org/en/about_us",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22",
+    "amountUsd": 1000,
+    "eligibilityNote": "Chapters set their own criteria and review schedules. Most favour local projects."
+  },
+  {
+    "slug": "foresight-fellowship",
+    "name": "Foresight Fellowship",
+    "org": "Foresight Institute",
+    "type": "fellowship",
+    "summary": "A year of mentoring and introductions for early-career scientists and engineers working on secure AI, longevity, nanotechnology, neurotechnology or long-term technology challenges.",
+    "amount": "Travel and mentorship",
+    "equity": "None",
+    "sectors": [
+      "ai",
+      "deeptech",
+      "biotech",
+      "security"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "website": "https://foresight.org/engage/fellowship/",
+    "applyUrl": "https://airtable.com/appeQXXokEsv7GygM/pag8gFZP0nzOXOe6g/form",
+    "contacts": [
+      {
+        "label": "Website",
+        "url": "https://foresight.org/engage/fellowship/"
+      }
+    ],
+    "requirements": [
+      "Show a technically feasible project in a Foresight focus area.",
+      "Include relevant publications, experiments or prior projects."
+    ],
+    "perks": [
+      "Travel support for a technical workshop and a Vision Weekend conference",
+      "Introductions to researchers, mentors and funders"
+    ],
+    "source": "curated",
+    "sourceUrl": "https://foresight.org/engage/fellowship/",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22",
+    "eligibilityNote": "The current form is for the 2028 cohort. Support is primarily in kind."
+  },
+  {
+    "slug": "womensnet-monthly-amber-grant",
+    "name": "Monthly Amber Grant",
+    "org": "WomensNet",
+    "type": "grant",
+    "summary": "Monthly grants for women-owned businesses in the US and Canada. One application also enters eligible businesses into the startup or category award.",
+    "amount": "$15,000",
+    "equity": "None",
+    "sectors": [],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed",
+      "series-a",
+      "growth"
+    ],
+    "regions": [
+      "us",
+      "canada"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "website": "https://ambergrantsforwomen.com/grant-rules/",
+    "applyUrl": "https://ambergrantsforwomen.com/apply-now/",
+    "contacts": [
+      {
+        "label": "Website",
+        "url": "https://ambergrantsforwomen.com/grant-rules/"
+      }
+    ],
+    "requirements": [
+      "Applicants must be women aged 18 or older.",
+      "The business must be at least 50% women-owned and based in the US or Canada.",
+      "Complete the online application by the end of the month, Eastern time."
+    ],
+    "perks": [
+      "One submission covers all eligible grant categories.",
+      "Monthly winners can qualify for a year-end award."
+    ],
+    "source": "curated",
+    "sourceUrl": "https://ambergrantsforwomen.com/grant-rules/",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22",
+    "amountUsd": 15000,
+    "audience": [
+      "women"
+    ],
+    "places": [
+      "US",
+      "CA"
+    ],
+    "eligibilityNote": "WomensNet charges a $15 application fee. Request a hardship waiver before applying if needed."
+  },
+  {
+    "slug": "ksum-scaleup-grant",
+    "name": "KSUM Scaleup Grant",
+    "org": "Kerala Startup Mission",
+    "type": "grant",
+    "summary": "Funding for technology startups in Kerala to expand sales or improve an existing product. Earlier innovation grants reduce the remaining award.",
+    "amount": "Up to ₹15 lakh",
+    "equity": "None",
+    "sectors": [],
+    "stages": [
+      "seed",
+      "series-a",
+      "growth"
+    ],
+    "regions": [
+      "india"
+    ],
+    "cadence": "rounds",
+    "status": "upcoming",
+    "website": "https://startupmission.kerala.gov.in/schemes/scaleup-grant",
+    "applyUrl": "https://grants.startupmission.in/",
+    "contacts": [
+      {
+        "label": "Website",
+        "url": "https://startupmission.kerala.gov.in/schemes/scaleup-grant"
+      }
+    ],
+    "requirements": [
+      "Own an innovative technology product and hold a valid KSUM ID.",
+      "Maintain active MCA status as a private limited company, LLP or OPC.",
+      "Show ₹10 lakh in product revenue in the past six months or at least ₹30 lakh of external equity investment."
+    ],
+    "perks": [
+      "Milestone-based support for acquiring customers and entering new markets",
+      "Funding can also cover product improvements."
+    ],
+    "source": "curated",
+    "sourceUrl": "https://startupmission.kerala.gov.in/schemes/scaleup-grant",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22",
+    "places": [
+      "IN"
+    ],
+    "eligibilityNote": "Apply during an announced KSUM call. Recipients of the former ₹12 lakh scale-up grant can request only a ₹3 lakh top-up."
+  },
+  {
+    "slug": "ksum-market-acceleration-grant",
+    "name": "KSUM Market Acceleration Grant",
+    "org": "Kerala Startup Mission",
+    "type": "grant",
+    "summary": "Funding to help technology companies in Kerala win customers for a product that has already started generating revenue.",
+    "amount": "Up to ₹10 lakh",
+    "equity": "None",
+    "sectors": [],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "india"
+    ],
+    "cadence": "rounds",
+    "status": "upcoming",
+    "website": "https://startupmission.kerala.gov.in/schemes/market-acceleration-grant",
+    "applyUrl": "https://grants.startupmission.in/",
+    "contacts": [
+      {
+        "label": "Website",
+        "url": "https://startupmission.kerala.gov.in/schemes/market-acceleration-grant"
+      }
+    ],
+    "requirements": [
+      "Have early sales from a technology product your startup owns.",
+      "Supply an active KSUM ID and current MCA registration as a private limited company, LLP or OPC.",
+      "Prepare a pitch and spending plan using KSUM's templates."
+    ],
+    "perks": [
+      "Milestone-based funding for marketing and product improvements",
+      "Eligible customer acquisition and brand development costs"
+    ],
+    "source": "curated",
+    "sourceUrl": "https://startupmission.kerala.gov.in/schemes/market-acceleration-grant",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22",
+    "places": [
+      "IN"
+    ],
+    "eligibilityNote": "Apply during an announced call. Prior Idea or Productisation grants reduce the available amount."
+  },
+  {
+    "slug": "pollination-project-daily-grants",
+    "name": "Daily Grants",
+    "org": "The Pollination Project",
+    "type": "grant",
+    "summary": "Seed funding for volunteer-led projects with a charitable purpose. Individuals, informal groups and small nonprofits can apply worldwide.",
+    "amount": "Up to $500",
+    "equity": "None",
+    "sectors": [
+      "social-impact"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rolling",
+    "status": "upcoming",
+    "website": "https://thepollinationproject.org/apply/",
+    "applyUrl": "https://thepollinationproject.smapply.us/prog/daily_grants_program/",
+    "contacts": [
+      {
+        "label": "Website",
+        "url": "https://thepollinationproject.org/apply/"
+      }
+    ],
+    "requirements": [
+      "Keep project costs under $10,000 and the organisation's budget under $50,000.",
+      "Operate without paid staff and use the funding for charitable work.",
+      "Submit an English-language application. International applicants must supply a reference."
+    ],
+    "perks": [
+      "Small seed grants for volunteer initiatives",
+      "No formal incorporation required"
+    ],
+    "source": "curated",
+    "sourceUrl": "https://thepollinationproject.org/apply/",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22",
+    "amountUsd": 500,
+    "opensAt": "2027-01-01",
+    "eligibilityNote": "For charitable projects only. Previously funded groups and resubmissions of the same project are ineligible."
+  },
+  {
+    "slug": "forethought-founders-fellowship",
+    "name": "Forethought Founders Fellowship",
+    "org": "Forethought",
+    "type": "fellowship",
+    "summary": "A three-month paid residency to prototype an organisation or project addressing the societal effects of advanced AI.",
+    "amount": "Paid residency and exit grant",
+    "equity": "None",
+    "sectors": [
+      "ai",
+      "social-impact"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "website": "https://www.forethought.org/careers/founders-fellowship",
+    "applyUrl": "https://jobs.ashbyhq.com/forethought/a8465d81-5c8f-4312-adb4-c1a218cecc01/application",
+    "contacts": [
+      {
+        "label": "Website",
+        "url": "https://www.forethought.org/careers/founders-fellowship"
+      }
+    ],
+    "requirements": [
+      "Identify a problem relevant to advanced AI and explain your proposed solution.",
+      "Commit to developing a proof of concept and an implementation plan in three months."
+    ],
+    "perks": [
+      "Two-month exit grant after the residency",
+      "Founder mentoring and possible consideration for additional seed funding"
+    ],
+    "source": "curated",
+    "sourceUrl": "https://www.forethought.org/careers/founders-fellowship",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22",
+    "eligibilityNote": "Remote work is possible. Forethought prefers fellows who can spend at least half their time in Oxford or Berkeley."
+  },
+  {
+    "slug": "slavin-fellowship",
+    "name": "Slavin Fellowship",
+    "org": "Slavin Family Foundation",
+    "type": "fellowship",
+    "summary": "A grant and mentoring for full-time university students developing an independent venture. A sponsoring professor must submit the nomination.",
+    "amount": "$6,000",
+    "equity": "None",
+    "sectors": [],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "website": "https://www.slavinfoundation.org/",
+    "applyUrl": "https://www.slavinfoundation.org/Slavin-Fellowship-Overview.pdf",
+    "contacts": [
+      {
+        "label": "Website",
+        "url": "https://www.slavinfoundation.org/"
+      }
+    ],
+    "requirements": [
+      "Be a full-time undergraduate or graduate student working on an entrepreneurial project.",
+      "Ask a professor to nominate you and include their recommendation.",
+      "Prepare a personal statement, résumé and academic transcript."
+    ],
+    "perks": [
+      "Project grant and individual mentoring",
+      "Connections to the foundation's network and fellow summits"
+    ],
+    "source": "curated",
+    "sourceUrl": "https://www.slavinfoundation.org/",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22",
+    "amountUsd": 6000,
+    "audience": [
+      "students"
+    ],
+    "deadline": "2027-02-15",
+    "eligibilityNote": "Only faculty nominations are accepted. The foundation also lists June 15 and October 15 deadlines for 2027."
+  },
+  {
+    "slug": "resolution-project-fellowship",
+    "name": "Resolution Fellowship",
+    "org": "The Resolution Project",
+    "type": "fellowship",
+    "summary": "Undergraduates pitch a social enterprise through a Social Venture Challenge at a participating conference. Selected teams receive seed funding and long-term mentoring.",
+    "amount": "Up to $5,000",
+    "equity": "None",
+    "sectors": [
+      "social-impact"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rounds",
+    "status": "upcoming",
+    "website": "https://resolutionproject.org/become-a-resolution-fellow/",
+    "applyUrl": "https://resolutionproject.org/become-a-resolution-fellow/",
+    "contacts": [
+      {
+        "label": "Website",
+        "url": "https://resolutionproject.org/become-a-resolution-fellow/"
+      }
+    ],
+    "requirements": [
+      "Attend a participating conference as an undergraduate who has not yet earned a first degree.",
+      "Propose a new venture with direct, measurable social impact.",
+      "Submit the written proposal and take part in the live rounds."
+    ],
+    "perks": [
+      "Seed funding to launch the proposed venture",
+      "Ongoing mentoring, pro bono services and peer support"
+    ],
+    "source": "curated",
+    "sourceUrl": "https://resolutionproject.org/svc-faq/",
+    "lastVerified": "2026-12-22",
+    "addedAt": "2026-12-22",
+    "amountUsd": 5000,
+    "audience": [
+      "students"
+    ],
+    "eligibilityNote": "Entry depends on a host event's invitation and application dates. Donating part of a company's profits alone does not qualify."
+  }
+]

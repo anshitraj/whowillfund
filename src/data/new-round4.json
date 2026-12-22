@@ -1,0 +1,5072 @@
+[
+  {
+    "slug": "1517-fund",
+    "name": "1517 Fund",
+    "org": "1517 Fund",
+    "type": "venture",
+    "summary": "Venture fund backing dropouts and scientists working on hard problems at the earliest stages of their companies.",
+    "amount": "Not published",
+    "equity": "Not published",
+    "sectors": [
+      "deeptech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "always",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://1517fund.com/",
+    "applyUrl": "https://1517fund.com/",
+    "contacts": [],
+    "requirements": [
+      "Earliest-stage company",
+      "Focus on dropouts and scientists working on hard problems"
+    ],
+    "perks": [
+      "Founder community",
+      "Separate $1K Medici grants for students and early-career builders"
+    ],
+    "eligibilityNote": "Young and non-credentialed founders and scientists are the focus.",
+    "source": "curated",
+    "sourceUrl": "https://1517fund.com/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "2048-ventures",
+    "name": "2048 Ventures pre-seed and seed",
+    "org": "2048 Ventures",
+    "type": "venture",
+    "summary": "New York and Boston firm that leads pre-seed and seed rounds in vertical AI, deep tech, health and bio across the US.",
+    "amount": "$500K–$3M",
+    "amountUsd": 3000000,
+    "equity": "Not published",
+    "sectors": [
+      "ai",
+      "deeptech",
+      "health",
+      "biotech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "places": [
+      "US"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://2048.vc",
+    "applyUrl": "https://2048.vc/about",
+    "contacts": [],
+    "requirements": [
+      "Pre-seed or seed stage",
+      "Company in the US"
+    ],
+    "perks": [
+      "Decision in 5 to 15 days",
+      "Leads rounds"
+    ],
+    "eligibilityNote": "US startups, with the deepest roots in New York and Boston.",
+    "source": "curated",
+    "sourceUrl": "https://2048.vc/about",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "a16z-fde-fellowship",
+    "name": "a16z FDE Fellowship",
+    "org": "Andreessen Horowitz",
+    "type": "fellowship",
+    "summary": "An 8-week cohort from mid-January 2027 for forward deployed engineers and applied AI leads, with dinners and events mostly in San Francisco and New York.",
+    "amount": "Not published",
+    "equity": "Not published",
+    "sectors": [
+      "ai",
+      "b2b-saas"
+    ],
+    "stages": [
+      "seed",
+      "series-a",
+      "growth"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2026-12-31",
+    "opensAt": null,
+    "website": "https://build.a16z.com/fellowships/fde",
+    "applyUrl": "https://build.a16z.com/fellowships/fde/apply",
+    "contacts": [],
+    "requirements": [
+      "Forward deployed engineer or applied AI leader",
+      "Apply by December 31, 2026; reviewed on a rolling basis",
+      "Limited number of spots"
+    ],
+    "perks": [
+      "Dinners and events every other week",
+      "Peer cohort with applied AI leaders"
+    ],
+    "eligibilityNote": "For FDEs and applied AI leaders building AI with customers; fellows can be based anywhere.",
+    "source": "curated",
+    "sourceUrl": "https://build.a16z.com/fellowships/fde",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "abs-business-open",
+    "name": "ABS Business Open 2027",
+    "org": "Attackers Business School (Aoba-BBT)",
+    "type": "grant",
+    "summary": "A global pitch contest with a final in Tokyo. The General Division grand prize is a US$20,000 investment plus a startup support program.",
+    "amount": "US$20,000 grand prize (paid as investment)",
+    "amountUsd": 20000,
+    "equity": "Not published",
+    "sectors": [],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-31",
+    "opensAt": null,
+    "website": "https://anniversary-aoba-bbt.com/abs-open/",
+    "applyUrl": "https://anniversary-aoba-bbt.com/abs-open/",
+    "contacts": [],
+    "requirements": [
+      "Business deck of one cover slide and eight content slides in English",
+      "Five-year financial plan required for the General Division",
+      "Free entry for individuals or teams",
+      "Global Final in Tokyo on 13 March 2027"
+    ],
+    "perks": [
+      "Mentoring and pitch training",
+      "Part of finalists' flights and accommodation covered",
+      "Separate $1,000 prizes for university and under-18 divisions"
+    ],
+    "eligibilityNote": "Open to any nationality outside the partner universities' own route; the under-18 division is for Japan residents only.",
+    "source": "curated",
+    "sourceUrl": "https://anniversary-aoba-bbt.com/abs-open/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "accelerating-asia-cohort-15",
+    "name": "Accelerating Asia Flagship Accelerator (Cohort 15)",
+    "org": "Accelerating Asia Ventures",
+    "type": "accelerator",
+    "summary": "Accelerator and VC fund for pre-Series A tech startups in Southeast and South Asia. It invests up to US$250K by SAFE and charges a separate program fee and equity.",
+    "amount": "Up to US$250K (US$100K up front)",
+    "amountUsd": 250000,
+    "equity": "SAFE + 3% (plus US$35K program fee)",
+    "sectors": [],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "asia"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.acceleratingasia.com/getfunded",
+    "applyUrl": "https://acceleratingasia.plateformecandidature.com/entry/entrant",
+    "contacts": [],
+    "requirements": [
+      "Pre-Series A tech startup",
+      "Focus on founders in Southeast and South Asia with traction",
+      "Program fee of US$35K plus 3% equity applies"
+    ],
+    "perks": [
+      "100-day program with 1-1 sessions and masterclasses",
+      "Demo Day and investor connections",
+      "Potential US$150K follow-on within the US$250K"
+    ],
+    "eligibilityNote": "Pre-Series A tech startups, mainly in Southeast and South Asia; selection interviews start January 2027 and the program starts April 2027. The US$35K fee and 3% equity are charged on top of the investment.",
+    "source": "curated",
+    "sourceUrl": "https://www.acceleratingasia.com/getfunded",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "active-capital",
+    "name": "Active Capital Pre-Seed",
+    "org": "Active Capital",
+    "type": "venture",
+    "summary": "Pre-seed VC firm backing technical founders building AI-native business software and infrastructure, typically with $500K first checks.",
+    "amount": "$500K typical first check",
+    "amountUsd": 500000,
+    "equity": "Not published",
+    "sectors": [
+      "ai",
+      "b2b-saas",
+      "devtools"
+    ],
+    "stages": [
+      "pre-seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://active.vc/",
+    "applyUrl": "https://active.vc/",
+    "contacts": [],
+    "requirements": [
+      "Raising a pre-seed round",
+      "Technical founders",
+      "AI software and infrastructure"
+    ],
+    "perks": [
+      "Leads or co-invests",
+      "Can invest more over time"
+    ],
+    "eligibilityNote": "Technical founders raising pre-seed; cold emails are welcome.",
+    "source": "curated",
+    "sourceUrl": "https://active.vc/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "africa-aipreneur-prize",
+    "name": "Africa AiPreneur Prize",
+    "org": "AI Skills and Compute Africa (AISCA) with Cassava Technologies",
+    "type": "grant",
+    "summary": "An annual competition for African AI companies with a live product and traction. The grand prize is $200,000 cash plus $100,000 in compute.",
+    "amount": "$200,000 cash plus $100,000 compute (grand prize)",
+    "amountUsd": 200000,
+    "equity": "None",
+    "sectors": [
+      "ai"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "africa"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-22",
+    "opensAt": null,
+    "website": "https://www.aiscafrica.org/aipreneur-prize",
+    "applyUrl": "https://www.aiscafrica.org/aipreneur-prize",
+    "contacts": [],
+    "requirements": [
+      "Company legally registered in an African country",
+      "Live product or active pilot with revenue or documented traction",
+      "At least 50% of leadership African or Africa-based",
+      "Apply in English or French"
+    ],
+    "perks": [
+      "Runner-up gets $50,000 cash plus $50,000 in Cassava tokens",
+      "Each finalist gets $10,000 cash plus $50,000 in tokens",
+      "Flights and accommodation in Kigali for two per finalist company"
+    ],
+    "eligibilityNote": "Registered African AI companies past MVP; idea-stage teams are not eligible.",
+    "source": "curated",
+    "sourceUrl": "https://www.aiscafrica.org/aipreneur-prize",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "africa-youth-climate-fund",
+    "name": "Africa Youth Climate Fund: Funding for Youth-Led Climate Action",
+    "org": "Africa Youth Climate Fund, hosted by Green Africa Youth Organization",
+    "type": "grant",
+    "summary": "Grants for youth-led climate organisations and groups in Africa working on green enterprise, youth movement-building, or research and learning.",
+    "amount": "$5,000, $10,000 or $20,000",
+    "amountUsd": 20000,
+    "equity": "None",
+    "sectors": [
+      "climate",
+      "social-impact"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "africa"
+    ],
+    "audience": [
+      "young"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-01-15",
+    "opensAt": null,
+    "website": "https://aycf.org/funding",
+    "applyUrl": "https://aycf1.grantplatform.com",
+    "contacts": [],
+    "requirements": [
+      "Youth-led climate organisation or group based in Africa",
+      "Unregistered groups apply through a fiscal sponsor",
+      "Choose one of three thematic pillars"
+    ],
+    "perks": [
+      "Youth-led review panel",
+      "Support during the project",
+      "Free to apply"
+    ],
+    "eligibilityNote": "Registered, registering or informal youth-led climate groups based in Africa.",
+    "source": "curated",
+    "sourceUrl": "https://aycf.org/funding/6cf80744-a907-406f-92e3-5e94ba46d008",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "amaltea-open-call-2",
+    "name": "AMALTEA Open Call 2",
+    "org": "AMALTEA (Horizon Europe project)",
+    "type": "grant",
+    "summary": "Lump-sum funding for SMEs and startups building AI, robotics and digital twin solutions for building façades, with mentoring and pilot testing.",
+    "amount": "€100K (software) to €200K (hardware)",
+    "amountUsd": 230000,
+    "equity": "None",
+    "sectors": [
+      "ai",
+      "robotics",
+      "hardware",
+      "climate",
+      "deeptech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-01-27",
+    "opensAt": "2026-11-04",
+    "website": "https://amaltea-project.eu/open-call-2",
+    "applyUrl": "https://opportunities.getonepass.eu/opportunities/amaltea/2nd-opencall",
+    "contacts": [],
+    "requirements": [
+      "SME or startup in an EU Member State or Horizon Europe Associated Country",
+      "One of 15 innovation challenges per proposal",
+      "Solution starts at TRL 3 or higher",
+      "Funding covers up to 70% of eligible costs for SMEs"
+    ],
+    "perks": [
+      "Technical mentoring",
+      "Pilot deployment and testing",
+      "Business support"
+    ],
+    "eligibilityNote": "Individual SMEs, including startups, established in an EU Member State or a Horizon Europe Associated Country can apply.",
+    "source": "curated",
+    "sourceUrl": "https://amaltea-project.eu/open-call-2",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "angrau-poshan-incubator-saip-cohort-10",
+    "name": "PM-RKVY Agribusiness Incubation Programme, 10th Cohort (ANGRAU POSHAN Incubator)",
+    "org": "ANGRAU POSHAN Incubator",
+    "type": "grant",
+    "summary": "Seed-stage grant and incubation for agri-startups in Andhra Pradesh that have a minimum viable product, under PM-RKVY.",
+    "amount": "Up to ₹25 lakh grant-in-aid",
+    "amountUsd": 28000,
+    "equity": "Not published",
+    "sectors": [],
+    "stages": [
+      "seed"
+    ],
+    "regions": [
+      "india"
+    ],
+    "places": [
+      "IN"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-03",
+    "opensAt": null,
+    "website": "https://www.angraurabitpt.org/latest-news",
+    "applyUrl": "https://forms.gle/qmdirLRxAzonA4Vs6",
+    "contacts": [],
+    "requirements": [
+      "Agri-startup in Andhra Pradesh",
+      "Has a minimum viable product and aims to scale"
+    ],
+    "perks": [
+      "Incubation and technical support from ANGRAU",
+      "Access to mentors and funding institutions"
+    ],
+    "eligibilityNote": "Agri and allied-sector startups in Andhra Pradesh with an MVP.",
+    "source": "curated",
+    "sourceUrl": "https://www.angraurabitpt.org/latest-news",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "apna-indias-next-unicorn-season-2",
+    "name": "India's Next Unicorn Season 2 (Campus Tank)",
+    "org": "Apna and Chandigarh University",
+    "type": "accelerator",
+    "summary": "Pitch competition and incubation programme for Indian founders from idea stage to Series A. Selected startups pitch to investors for funding from a pledged pool.",
+    "amount": "$15M pledged investment pool; per-startup amount not published",
+    "equity": "Negotiated",
+    "sectors": [],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "india"
+    ],
+    "places": [
+      "IN"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-10",
+    "opensAt": null,
+    "website": "https://apna.co/contests/campus-tank-2026",
+    "applyUrl": "https://apna.co/contests/campus-tank-2026",
+    "contacts": [],
+    "requirements": [
+      "Startup founder in India, idea stage to Series A",
+      "Founder is a graduate or pursuing a graduation degree",
+      "Pitch deck required; company registration needed only if funded"
+    ],
+    "perks": [
+      "Incubation through Cube Founders Space",
+      "Live demo day with investors",
+      "Masterclasses for shortlisted startups"
+    ],
+    "eligibilityNote": "Indian founders who are graduates or current graduation students.",
+    "source": "curated",
+    "sourceUrl": "https://apna.co/contests/campus-tank-2026",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "aria-opportunity-seeds",
+    "name": "ARIA Opportunity Seeds",
+    "org": "ARIA (Advanced Research and Invention Agency)",
+    "type": "grant",
+    "summary": "Funding for individual research teams exploring ambitious, high-risk research ideas in ARIA's opportunity spaces. A rolling call in Programmable Physiology is open now.",
+    "amount": "Up to £500K",
+    "amountUsd": 665000,
+    "equity": "Not published",
+    "sectors": [
+      "biotech",
+      "health",
+      "deeptech"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "uk"
+    ],
+    "audience": [
+      "researchers"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://aria.org.uk/funding-opportunities",
+    "applyUrl": "https://aria.org.uk/opportunity-spaces/programmable-physiology/opportunity-seeds/funding",
+    "contacts": [],
+    "requirements": [
+      "The rolling call is in the Programmable Physiology opportunity space",
+      "For most applicants, more than 50% of project costs and personnel time must be in the UK",
+      "Proposals are reviewed in four rounds a year; first review point 15 February 2027"
+    ],
+    "perks": [
+      "Flexible seed funding for speculative research"
+    ],
+    "eligibilityNote": "Researchers and teams, mainly UK-based; other ARIA calls have their own deadlines.",
+    "source": "curated",
+    "sourceUrl": "https://aria.org.uk/opportunity-spaces/programmable-physiology/opportunity-seeds/funding",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "array-ventures",
+    "name": "Array Ventures first check",
+    "org": "Array Ventures",
+    "type": "venture",
+    "summary": "San Francisco firm writing first checks to technical founders building software infrastructure.",
+    "amount": "$250K–$3M",
+    "amountUsd": 3000000,
+    "equity": "Not published",
+    "sectors": [
+      "ai",
+      "devtools",
+      "b2b-saas"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.array.vc",
+    "applyUrl": "https://www.array.vc/pitch",
+    "contacts": [],
+    "requirements": [
+      "Technical founders",
+      "Software infrastructure company"
+    ],
+    "perks": [
+      "Investment process of 3 to 4 days",
+      "Business development help with customers"
+    ],
+    "eligibilityNote": "Technical founders; the site states no geographic limit.",
+    "source": "curated",
+    "sourceUrl": "https://www.array.vc",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "asim-ventures",
+    "name": "Asim capital for AI research teams",
+    "org": "Asim",
+    "type": "venture",
+    "summary": "Global venture firm funding AI research teams leaving labs, including before incorporation.",
+    "amount": "$250K–$3M",
+    "amountUsd": 3000000,
+    "equity": "Not published",
+    "sectors": [
+      "ai",
+      "robotics"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://asim.vc",
+    "applyUrl": "https://asim.vc/#apply",
+    "contacts": [],
+    "requirements": [
+      "AI research team",
+      "Submit your research, repository or site"
+    ],
+    "perks": [
+      "First decision in 48 hours",
+      "Read by a partner",
+      "Operator network across frontier labs"
+    ],
+    "eligibilityNote": "AI researchers anywhere, including pre-product and pre-incorporation.",
+    "source": "curated",
+    "sourceUrl": "https://asim.vc",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "aws-preseed-deep-tech",
+    "name": "aws Preseed - Deep Tech",
+    "org": "Austria Wirtschaftsservice (aws)",
+    "type": "grant",
+    "summary": "Non-repayable grant for Austrian deep tech teams before founding, or up to six months after company registration, to build and validate a proof of concept.",
+    "amount": "Up to €267K (€300K with gender bonus)",
+    "amountUsd": 287000,
+    "equity": "None",
+    "sectors": [
+      "deeptech",
+      "biotech",
+      "health",
+      "climate",
+      "ai"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "places": [
+      "AT"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.aws.at/en/aws-preseed-deep-tech/",
+    "applyUrl": "https://foerdermanager.aws.at/",
+    "contacts": [],
+    "requirements": [
+      "Pre-founding team or company registered no more than 6 months before applying",
+      "Covers up to 80% of eligible costs; 10% of costs must be founders' cash",
+      "Deep technology with large growth potential"
+    ],
+    "perks": [
+      "Grant is non-repayable and aws takes no shares",
+      "Up to 12 hours of IP protection consulting",
+      "Term of up to 2 years"
+    ],
+    "eligibilityNote": "Deep tech founders in Austria; applications are online and juries usually meet quarterly. The published programme document covers 2024-2026, so check the 2027 terms.",
+    "source": "curated",
+    "sourceUrl": "https://www.aws.at/en/aws-preseed-deep-tech/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "basis-fellowship",
+    "name": "The Basis Fellowship",
+    "org": "The Basis",
+    "type": "fellowship",
+    "summary": "$50,000 with no equity, reporting or spending restrictions for builders, engineers, scientists and operators, plus a fellow network.",
+    "amount": "$50,000",
+    "amountUsd": 50000,
+    "equity": "None",
+    "sectors": [],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "always",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://basisfellowship.org",
+    "applyUrl": "https://basisfellowship.org/apply",
+    "contacts": [],
+    "requirements": [
+      "About a ten-minute application with your portfolio",
+      "Anyone can apply"
+    ],
+    "perks": [
+      "No equity and no reporting",
+      "Up to $3,000 at the organisers' discretion for strong applications not selected"
+    ],
+    "eligibilityNote": "Anyone can apply; applications are always open.",
+    "source": "curated",
+    "sourceUrl": "https://basisfellowship.org",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "bayer-foundation-women-entrepreneurs-award-2027",
+    "name": "Bayer Foundation Women Entrepreneurs Award 2027",
+    "org": "Bayer Foundation",
+    "type": "accelerator",
+    "summary": "Six-month accelerator for women-led health and food security ventures in Asia, Latin America, Africa and the Middle East. Fifteen awardees each get a €25,000 non-dilutive prize and a trip to Berlin.",
+    "amount": "€25,000",
+    "amountUsd": 27000,
+    "equity": "None",
+    "sectors": [
+      "health",
+      "social-impact"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "asia",
+      "latam",
+      "africa",
+      "mena"
+    ],
+    "audience": [
+      "women"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-25",
+    "opensAt": null,
+    "website": "https://bayerfoundation-wea.com/",
+    "applyUrl": "https://bayerfoundation-wea.com/",
+    "contacts": [],
+    "requirements": [
+      "Woman founder, co-founder or senior leader with decision-making power",
+      "Revenue-generating venture with annual revenue up to US$1,000,000",
+      "Social enterprise, hybrid model, or non-profit preparing a for-profit entity",
+      "Incorporated on or before 1 December 2025"
+    ],
+    "perks": [
+      "€25,000 non-dilutive cash prize",
+      "Six-month accelerator with a business advisor",
+      "Berlin Entrepreneurs Days, 31 May to 4 June 2027",
+      "Visibility and alumni community"
+    ],
+    "eligibilityNote": "Women-led health or food security ventures serving low- and middle-income communities in Asia, Latin America, Africa or the Middle East.",
+    "source": "curated",
+    "sourceUrl": "https://bayerfoundation-wea.com/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "begin-capital",
+    "name": "Begin Capital Season 2",
+    "org": "Begin Capital",
+    "type": "venture",
+    "summary": "UK venture fund investing from pre-seed to Series A, with its current period focused on deep tech, AI and the physical world.",
+    "amount": "$500K–$8M",
+    "amountUsd": 8000000,
+    "equity": "Not published",
+    "sectors": [
+      "ai",
+      "deeptech",
+      "robotics"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.begin.capital",
+    "applyUrl": "https://www.begin.capital/season/begin-capital-season-2-investment-focus",
+    "contacts": [],
+    "requirements": [
+      "Pre-seed to Series A",
+      "Deep tech, AI or physical world startup"
+    ],
+    "perks": [
+      "Global mandate"
+    ],
+    "eligibilityNote": "Founders anywhere; send your deck to the partners listed on the site.",
+    "source": "curated",
+    "sourceUrl": "https://www.begin.capital",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "berkeley-gateway-accelerator",
+    "name": "Berkeley Gateway Deep Tech Accelerator (Spring 2027)",
+    "org": "Berkeley Gateway Accelerator",
+    "type": "accelerator",
+    "summary": "Five-month residency in Berkeley for scientific founders, with up to $200K cash and $200K in services for about 10% equity, plus furnished housing and office space.",
+    "amount": "Up to $200K cash + $200K services",
+    "amountUsd": 200000,
+    "equity": "~10% via SAFE",
+    "sectors": [
+      "deeptech",
+      "biotech",
+      "climate",
+      "hardware",
+      "robotics"
+    ],
+    "stages": [
+      "pre-seed"
+    ],
+    "regions": [
+      "us",
+      "global"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://bga.tech/programs/accelerator",
+    "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSetPEI2DkAPGjqkxO02I3v3u3oT2vGTRP-NMm9jRR1_6Bl3gw/viewform",
+    "contacts": [],
+    "requirements": [
+      "Deep expertise in the startup's domain",
+      "Prototype or lab validation (TRL 3-5), customer conversations or grant funding",
+      "Relocate to Berkeley for the 5-month residency"
+    ],
+    "perks": [
+      "Furnished housing for the residency",
+      "Office space, hardware, labs and compute credits",
+      "Up to 800+ hours of support"
+    ],
+    "eligibilityNote": "Deep tech founders, solo or teams, willing to relocate to Berkeley; no deadline is published.",
+    "source": "curated",
+    "sourceUrl": "https://bga.tech/programs/accelerator",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "berkman-klein-fellowship",
+    "name": "Berkman Klein Center Fellowship 2027-2028",
+    "org": "Berkman Klein Center, Harvard University",
+    "type": "fellowship",
+    "summary": "Year-long fellowship at Harvard for academics and practitioners researching AI and internet questions, including multi-agent environments and youth safety. Runs September 2027 to August 2028.",
+    "amount": "Up to $75,000",
+    "amountUsd": 75000,
+    "equity": "None",
+    "sectors": [
+      "ai",
+      "social-impact"
+    ],
+    "stages": [
+      "idea"
+    ],
+    "regions": [
+      "global"
+    ],
+    "audience": [
+      "researchers"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-08",
+    "opensAt": null,
+    "website": "https://cyber.harvard.edu/page/open-call-fellowship-applications-2027-2028",
+    "applyUrl": "https://cyber.harvard.edu/apply/jobs/48/?apptracker_id=3",
+    "contacts": [],
+    "requirements": [
+      "Research proposal of your own",
+      "International fellows need immigration status allowing research and a stipend in the US"
+    ],
+    "perks": [
+      "Stipend up to $6,250 per month in residence",
+      "Visa sponsorship support through Harvard"
+    ],
+    "eligibilityNote": "Researchers and practitioners from any sector, including people in small labs and nonprofits.",
+    "source": "curated",
+    "sourceUrl": "https://cyber.harvard.edu/page/open-call-fellowship-applications-2027-2028",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "british-council-english-empowerment-innovation-fund-india",
+    "name": "English for Empowerment Innovation Fund - India",
+    "org": "British Council",
+    "type": "grant",
+    "summary": "Grants for organisations in India to pilot ways of building English, employability and skills pathways for young people, women and girls.",
+    "amount": "GBP 26,000-28,000 per project",
+    "amountUsd": 35000,
+    "equity": "None",
+    "sectors": [
+      "edtech",
+      "social-impact"
+    ],
+    "stages": [
+      "seed",
+      "growth"
+    ],
+    "regions": [
+      "india"
+    ],
+    "places": [
+      "IN"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-04",
+    "opensAt": null,
+    "website": "https://www.britishcouncil.in/open-call-english-empowerment-innovation-fund-%E2%80%93-india",
+    "applyUrl": "https://www.britishcouncil.in/open-call-english-empowerment-innovation-fund-%E2%80%93-india",
+    "contacts": [],
+    "requirements": [
+      "Valid FCRA documentation",
+      "12-month project starting by February 2027",
+      "Not already in a British Council partnership programme"
+    ],
+    "perks": [
+      "3 grants available",
+      "Grantees keep copyright of their work"
+    ],
+    "eligibilityNote": "Organisations in India such as NGOs, social enterprises and universities with valid FCRA documentation.",
+    "source": "curated",
+    "sourceUrl": "https://www.britishcouncil.in/open-call-english-empowerment-innovation-fund-%E2%80%93-india",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "brokertech-ventures-accelerator-2027",
+    "name": "BTV Accelerator 2027",
+    "org": "BrokerTech Ventures",
+    "type": "accelerator",
+    "summary": "Accelerator for insurtech startups, run by a network of insurance brokers, carriers and wholesalers. Selected startups get $50,000 in seed funding and pilot opportunities.",
+    "amount": "$50,000 (SAFE)",
+    "amountUsd": 50000,
+    "equity": "SAFE",
+    "sectors": [
+      "fintech",
+      "b2b-saas"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2026-12-31",
+    "opensAt": null,
+    "website": "https://www.brokertechventures.com/accelerator",
+    "applyUrl": "https://tyd7deei9pg.typeform.com/to/kSBc86Ag",
+    "contacts": [],
+    "requirements": [
+      "Insurtech solution relevant to insurance brokers",
+      "Startups of any age may apply"
+    ],
+    "perks": [
+      "$50,000 seed investment as a SAFE",
+      "Access to BTV's broker and carrier partners",
+      "Real-world pilot opportunities"
+    ],
+    "eligibilityNote": "Insurtech startups of any age.",
+    "source": "curated",
+    "sourceUrl": "https://www.brokertechventures.com/post/brokertech-ventures-welcomes-liberty-mutual-insurance-to-its-growing-partner-network-applications-now-open-for-2027-accelerator",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "cambridge-digital-minds-fellowship",
+    "name": "Cambridge Digital Minds Fellowship 2027",
+    "org": "Cambridge Digital Minds",
+    "type": "fellowship",
+    "summary": "12-week research fellowship in Cambridge (17 May to 8 August 2027) on AI systems with real or perceived minds, across philosophy, technical, governance, social science and field-building tracks.",
+    "amount": "£1,000/week (£1,400 senior) plus £6,000 relocation",
+    "amountUsd": 29000,
+    "equity": "None",
+    "sectors": [
+      "ai",
+      "social-impact"
+    ],
+    "stages": [
+      "idea"
+    ],
+    "regions": [
+      "global",
+      "uk"
+    ],
+    "audience": [
+      "researchers"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-31",
+    "opensAt": null,
+    "website": "https://digitalminds.cam/fellowship/",
+    "applyUrl": "https://airtable.com/appB2hZBZVdkDjm3N/pag7VKcjNr6Fh3lhC/form",
+    "contacts": [],
+    "requirements": [
+      "Aged 18 or over",
+      "No PhD or specific degree needed",
+      "Full-time and in person by default; part-time or remote possible"
+    ],
+    "perks": [
+      "Mentor and research management",
+      "Compute and AI tools"
+    ],
+    "eligibilityNote": "Anyone 18 or over, including students, except people based in countries under UK sanctions.",
+    "source": "curated",
+    "sourceUrl": "https://digitalminds.cam/fellowship/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "cofound-solo",
+    "name": "CoFound Solo",
+    "org": "CoFound Partners",
+    "type": "venture",
+    "summary": "Fellowship-style investment for solo founders building B2B deep tech or applied AI: $500K up front at the idea or earliest building stage.",
+    "amount": "$500K for 10%",
+    "amountUsd": 500000,
+    "equity": "10%",
+    "sectors": [
+      "ai",
+      "deeptech",
+      "b2b-saas"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "us",
+      "canada",
+      "uk"
+    ],
+    "places": [
+      "US",
+      "CA",
+      "GB"
+    ],
+    "audience": [
+      "solo"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://cofoundpartners.com/solo",
+    "applyUrl": "https://cofoundpartners.com/solo/apply",
+    "contacts": [],
+    "requirements": [
+      "Solo founder, not a team or established startup",
+      "Based in the US, Canada or UK",
+      "B2B deep tech or applied AI in large markets"
+    ],
+    "perks": [
+      "$500K+ in cloud credits",
+      "Recruiting and go-to-market support"
+    ],
+    "eligibilityNote": "Solo founders in the US, Canada and UK.",
+    "source": "curated",
+    "sourceUrl": "https://cofoundpartners.com/solo",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "cop-pilot-open-call-2",
+    "name": "COP-PILOT 2nd Open Call",
+    "org": "COP-PILOT (Horizon Europe)",
+    "type": "grant",
+    "summary": "Lump-sum grants for SMEs and SME-led consortia to build and validate cloud, edge, IoT and AI solutions in set pilot challenges. About 12 projects will be funded.",
+    "amount": "Up to €200K per project",
+    "amountUsd": 230000,
+    "equity": "None",
+    "sectors": [
+      "ai",
+      "deeptech",
+      "hardware",
+      "devtools"
+    ],
+    "stages": [
+      "seed",
+      "series-a",
+      "growth"
+    ],
+    "regions": [
+      "europe",
+      "uk"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-01-24",
+    "opensAt": null,
+    "website": "https://cop-pilot.eu/open-calls/2nd-open-call/",
+    "applyUrl": "https://fstp.grantplatform.com",
+    "contacts": [],
+    "requirements": [
+      "Mandatory feasibility check by 24 January 2027, full proposal by 18 February",
+      "Lead is an SME in an EU or Horizon Europe associated country",
+      "Solution at TRL 6 or higher, addressing one of six challenges"
+    ],
+    "perks": [
+      "100% of eligible costs, no co-financing",
+      "8 months of mentoring and technical support",
+      "50% advance payment"
+    ],
+    "eligibilityNote": "SMEs, or SME-led consortia of up to three organisations, in EU Member States or Horizon Europe associated countries, including the UK and Switzerland.",
+    "source": "curated",
+    "sourceUrl": "https://cop-pilot.eu/open-calls/2nd-open-call/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "cyberport-blockchain-digital-asset-pilot-subsidy-2",
+    "name": "Blockchain & Digital Asset Pilot Subsidy Scheme 2.0",
+    "org": "Cyberport (Hong Kong)",
+    "type": "grant",
+    "summary": "Subsidy for technology companies to build and test blockchain and digital asset solutions with a project sponsor in Hong Kong.",
+    "amount": "Up to HK$500,000 per project (80% of cost)",
+    "amountUsd": 64000,
+    "equity": "None",
+    "sectors": [
+      "web3",
+      "fintech"
+    ],
+    "stages": [
+      "seed",
+      "series-a",
+      "growth"
+    ],
+    "regions": [
+      "asia"
+    ],
+    "places": [
+      "HK"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2026-12-31",
+    "opensAt": null,
+    "website": "https://www.cyberport.hk/en/entrepreneurship/digitalasset_pilot_scheme/",
+    "applyUrl": "https://www.cyberport.hk/en/entrepreneurship/digitalasset_pilot_scheme/",
+    "contacts": [],
+    "requirements": [
+      "Company incorporated or registered in Hong Kong and already trading there",
+      "Signed sponsorship agreement with a project sponsor",
+      "Project completed by 30 June 2027",
+      "Proposal with a 3 to 10 minute pitch video"
+    ],
+    "perks": [
+      "Subsidy paid in two halves",
+      "Approved projects are publicised"
+    ],
+    "eligibilityNote": "Hong Kong registered technology companies; register by 24 December 2026 is recommended.",
+    "source": "curated",
+    "sourceUrl": "https://www.cyberport.hk/en/entrepreneurship/digitalasset_pilot_scheme/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "de-vigier-award-2027",
+    "name": "W.A. de Vigier Award 2027",
+    "org": "W.A. de Vigier Foundation",
+    "type": "grant",
+    "summary": "Swiss startup prize competition. Up to five winners each receive CHF 120,000 in non-dilutive money.",
+    "amount": "Up to CHF 120,000",
+    "amountUsd": 150000,
+    "equity": "None",
+    "sectors": [],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "places": [
+      "CH"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-04",
+    "opensAt": null,
+    "website": "https://devigier.ch/apply/",
+    "applyUrl": "https://application.devigier.ch/",
+    "contacts": [],
+    "requirements": [
+      "Registered residence in or strong links to Switzerland",
+      "Swiss GmbH or AG, or incorporating one",
+      "CEO working full time, age 45 or under (up to two years allowance)",
+      "Initial proof of technical feasibility; pure ideas are not enough"
+    ],
+    "perks": [
+      "Non-dilutive prize money",
+      "Alumni, investor and expert network"
+    ],
+    "eligibilityNote": "Founders resident in or closely linked to Switzerland; in-person selection rounds.",
+    "source": "curated",
+    "sourceUrl": "https://devigier.ch/apply/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "dot-tdip-pilot-funding-tcoe",
+    "name": "TDIP Pilot and PoC Funding for Startups and MSMEs",
+    "org": "Department of Telecommunications, India (via TCoE India)",
+    "type": "grant",
+    "summary": "Cost-sharing grant for Indian startups and MSMEs to pilot and validate telecom and ICT solutions at TRL 5-8. Covers up to 80% of approved costs.",
+    "amount": "Up to ₹50 lakh per project (up to 80% of cost)",
+    "amountUsd": 57000,
+    "equity": "None",
+    "sectors": [
+      "deeptech",
+      "hardware",
+      "ai",
+      "security",
+      "robotics"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "india"
+    ],
+    "places": [
+      "IN"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://pilot.tcoe.in/",
+    "applyUrl": "https://pilot.tcoe.in/signup",
+    "contacts": [],
+    "requirements": [
+      "DPIIT-recognised startup or Udyam-registered MSME, Indian owned",
+      "Working prototype at TRL 5-8",
+      "Pilot deployment plan and industry or telecom partner consent letter",
+      "At least 20% own contribution"
+    ],
+    "perks": [
+      "Grant-in-aid for piloting in live telecom networks"
+    ],
+    "eligibilityNote": "Indian startups and MSMEs; no closing date is published.",
+    "source": "curated",
+    "sourceUrl": "http://dot.gov.in/offerings/schemes-and-services/details/technology-development-investment-promotion-tdip-scheme-EDOwITNtQWa",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "dsir-prism",
+    "name": "PRISM (Promoting Innovations in Individuals, Start-ups and MSMEs)",
+    "org": "Department of Scientific and Industrial Research (DSIR), Government of India",
+    "type": "grant",
+    "summary": "Staged grant support for Indian innovators to build proofs of concept, working models and enterprises. Phase I covers up to 90% of project cost and Phase II up to 50%.",
+    "amount": "Up to ₹2 lakh, ₹20 lakh or ₹50 lakh depending on phase",
+    "amountUsd": 55000,
+    "equity": "None",
+    "sectors": [
+      "deeptech",
+      "climate",
+      "health",
+      "hardware"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "india"
+    ],
+    "places": [
+      "IN"
+    ],
+    "cadence": "always",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.dsir.gov.in/offerings/schemes-and-services/details/promoting-innovations-in-individuals-start-ups-and-msmes-prism-kjMwITMtQWa",
+    "applyUrl": "https://www.dsir.gov.in/offerings/schemes-and-services/details/promoting-innovations-in-individuals-start-ups-and-msmes-prism-kjMwITMtQWa",
+    "contacts": [],
+    "requirements": [
+      "Indian citizen with an innovative idea",
+      "Phase II needs a proven concept from PRISM or another government agency",
+      "Submit a signed PDF application, preferably through a TOCIC centre"
+    ],
+    "perks": [
+      "Guidance from TOCIC outreach centres",
+      "Support can cover patenting and technology transfer"
+    ],
+    "eligibilityNote": "Indian citizens, including students; the official page states no closing date.",
+    "source": "curated",
+    "sourceUrl": "https://www.dsir.gov.in/offerings/schemes-and-services/details/promoting-innovations-in-individuals-start-ups-and-msmes-prism-kjMwITMtQWa",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "dubai-create-ai-agents-championship",
+    "name": "Create AI Agents Championship",
+    "org": "Dubai Chamber of Digital Economy",
+    "type": "grant",
+    "summary": "A free global competition to build AI agents. The winner in each of four categories receives a US$150,000 grant.",
+    "amount": "US$150K for each of 4 category winners",
+    "amountUsd": 150000,
+    "equity": "Not published",
+    "sectors": [
+      "ai"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global",
+      "mena"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.dubaichamberdigital.com/en/create-ai-agents",
+    "applyUrl": "https://www.dubaichamberdigital.com/en/create-ai-agents",
+    "contacts": [],
+    "requirements": [
+      "Open to UAE residents and international participants interested in expanding into the region",
+      "Submit an AI agent prototype, pitch deck and demo video",
+      "Youth category is for participants under 21"
+    ],
+    "perks": [
+      "Training courses, workshops and mentorship",
+      "Accelerator programme for semi-finalists",
+      "Free to enter"
+    ],
+    "eligibilityNote": "Registration closes in January 2027; the official page gives no exact day.",
+    "source": "curated",
+    "sourceUrl": "https://www.dubaichamberdigital.com/en/create-ai-agents",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "e-fest",
+    "name": "e-Fest 2027",
+    "org": "Schulze School of Entrepreneurship",
+    "type": "grant",
+    "summary": "A national pitch competition for undergraduate founders. The top 25 teams pitch in Minneapolis for $250,000 in cash prizes, and every entry gets written rubric feedback.",
+    "amount": "$250,000 in cash prizes across the top 25 teams",
+    "equity": "None",
+    "sectors": [],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "audience": [
+      "students"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-31",
+    "opensAt": null,
+    "website": "https://efest.biz",
+    "applyUrl": "https://efest.biz/submit",
+    "contacts": [],
+    "requirements": [
+      "Undergraduate founding team of up to five",
+      "Pitch video up to 7 minutes and deck up to 15 slides",
+      "A faculty or entrepreneurship center advisor validates the entry"
+    ],
+    "perks": [
+      "Travel stipends up to $3,750 per finalist team",
+      "Judge feedback for every team",
+      "Workshops and alumni network"
+    ],
+    "eligibilityNote": "Undergraduate student founders; check the official rules for school and country requirements.",
+    "source": "curated",
+    "sourceUrl": "https://efest.biz/submit",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "ef-the-bridge-residency",
+    "name": "The Bridge Residency",
+    "org": "Entrepreneurs First",
+    "type": "accelerator",
+    "summary": "8-week residency in San Francisco for non-US founders at the very start, to find a co-founder and idea. The best teams get a $250K investment and stay 3 more months.",
+    "amount": "$250K for the best teams",
+    "amountUsd": 250000,
+    "equity": "Not published",
+    "sectors": [],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-10",
+    "opensAt": null,
+    "website": "https://www.join-thebridge.com/",
+    "applyUrl": "https://apply.joinef.com/app/bridge-residency-spring-27/",
+    "contacts": [],
+    "requirements": [
+      "Founders based outside the US",
+      "No co-founder or idea needed",
+      "Program starts April 2027"
+    ],
+    "perks": [
+      "Founder house in San Francisco",
+      "3 further months at EF's San Francisco office for funded teams",
+      "Demo Day"
+    ],
+    "eligibilityNote": "Non-US founders ready to start now.",
+    "source": "curated",
+    "sourceUrl": "https://apply.joinef.com/app/bridge-residency-spring-27/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "eic-accelerator-ocean-observation-challenge",
+    "name": "EIC Accelerator Challenge: Advanced In-Situ Ocean Observation Technologies",
+    "org": "European Innovation Council",
+    "type": "grant",
+    "summary": "Grant and equity funding for start-ups and SMEs building deep-tech ocean observation and marine monitoring systems.",
+    "amount": "Grant up to €2.5M plus investment of €1M to €10M; €30M challenge budget",
+    "amountUsd": 13500000,
+    "equity": "Negotiated",
+    "sectors": [
+      "deeptech",
+      "climate",
+      "hardware",
+      "robotics",
+      "ai"
+    ],
+    "stages": [
+      "seed",
+      "series-a",
+      "growth"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-01-20",
+    "opensAt": null,
+    "website": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator/eic-accelerator-challenges-2027/advanced-situ-ocean-observation-technologies-scalable-high-resolution-marine-monitoring_en",
+    "applyUrl": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+    "contacts": [],
+    "requirements": [
+      "SME or start-up in an EU Member State or Associated Country (or planning to set one up)",
+      "Short proposal must get a GO before the full proposal",
+      "Grant covers TRL 6 to 8 work"
+    ],
+    "perks": [
+      "Blended grant and EIC Fund equity",
+      "Business Acceleration Services, coaching and investor access"
+    ],
+    "eligibilityNote": "European start-ups and SMEs; only those with an approved short proposal can submit a full proposal by the 20 January 2027 cut-off, with later cut-offs on 17 March, 1 September and 4 November.",
+    "source": "curated",
+    "sourceUrl": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "eit-food-innovation-startups-prize",
+    "name": "EIT Food Innovation and Startups Prize",
+    "org": "EIT Food",
+    "type": "grant",
+    "summary": "A competition with €10,000 prizes in nine categories, including a Women in Innovation Award, for agrifood products or services that reached the market after support from EIT Food.",
+    "amount": "€10,000 per category (nine categories)",
+    "amountUsd": 11000,
+    "equity": "None",
+    "sectors": [
+      "climate",
+      "biotech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-01-18",
+    "opensAt": null,
+    "website": "https://www.eitfood.eu/open-calls/innovation-and-startups-prize",
+    "applyUrl": "https://www.eitfood.eu/open-calls/innovation-and-startups-prize",
+    "contacts": [],
+    "requirements": [
+      "Product or service reached the market after EIT Food support between 2024 and 2026",
+      "Apply to one prize category",
+      "Submit in English through MyEITFood"
+    ],
+    "perks": [
+      "€10,000 cash prize per winning category",
+      "Separate Women in Innovation, Student Innovator and Deeptech Early Pioneer awards"
+    ],
+    "eligibilityNote": "Organisations that received EIT Food support between 2024 and 2026; closes 18 January 2027 at 12:00 CET.",
+    "source": "curated",
+    "sourceUrl": "https://assets.eitfood.eu/files/Innovation-and-Startups-Prize-2027-2028-Call-Guidelines.pdf",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "eit-supernovas-rocket-up-2027",
+    "name": "Rocket Up 2027",
+    "org": "EIT Community Supernovas",
+    "type": "accelerator",
+    "summary": "Fully funded program from April to November 2027 helping women-led startups plan and start expansion into another European market. Up to 10 places.",
+    "amount": "No cash; fully funded program",
+    "equity": "Not published",
+    "sectors": [
+      "climate",
+      "consumer",
+      "deeptech",
+      "edtech"
+    ],
+    "stages": [
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "audience": [
+      "women"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-22",
+    "opensAt": null,
+    "website": "https://supernovas.eitcommunity.eu/rocket-up/",
+    "applyUrl": "https://supernovas.eitcommunity.eu/rocket-up/",
+    "contacts": [],
+    "requirements": [
+      "Woman founder or CEO",
+      "At least €100K revenue in the past year and about 5 full-time equivalents",
+      "Registered in an EU or Horizon Europe associated country",
+      "Health tech is excluded"
+    ],
+    "perks": [
+      "Business and regional mentors",
+      "Kick-off in Barcelona and Demo Day in Helsinki",
+      "Slush ticket"
+    ],
+    "eligibilityNote": "Women-led startups with revenue in EU or Horizon Europe countries; travel is not covered.",
+    "source": "curated",
+    "sourceUrl": "https://supernovas.eitcommunity.eu/rocket-up/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "elevate-unnati-2026",
+    "name": "ELEVATE Unnati 2026",
+    "org": "Department of Electronics, IT & BT, Government of Karnataka",
+    "type": "grant",
+    "summary": "One-time grant of up to ₹50 lakh for Karnataka startups led by Scheduled Caste or Scheduled Tribe entrepreneurs, for prototypes, validation and scale-up.",
+    "amount": "Up to ₹50 lakh",
+    "amountUsd": 57000,
+    "equity": "None",
+    "sectors": [],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "india"
+    ],
+    "places": [
+      "IN"
+    ],
+    "audience": [
+      "underrepresented"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-04",
+    "opensAt": null,
+    "website": "https://elevate.startupkarnataka.in/",
+    "applyUrl": "https://elevate.startupkarnataka.in/",
+    "contacts": [],
+    "requirements": [
+      "SC/ST director or partner holding at least 55% equity, with a Karnataka caste certificate",
+      "Incorporated in Karnataka within the last 10 years",
+      "Turnover below ₹200 crore and no ELEVATE grant in the last 3 years"
+    ],
+    "perks": [
+      "Grant-in-aid",
+      "Mentoring and incubation support"
+    ],
+    "eligibilityNote": "Karnataka-registered startups with at least 55% SC/ST ownership; closes 5:00 PM IST.",
+    "source": "curated",
+    "sourceUrl": "https://elevate.startupkarnataka.in/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "ep-bhubaneswar-open-challenge-9",
+    "name": "9th Open Challenge Program (OCP 9.0)",
+    "org": "Electropreneur Park Bhubaneswar (STPI)",
+    "type": "accelerator",
+    "summary": "Incubation call for electronics and deep tech startups in Bhubaneswar, with financial support, lab access and mentorship.",
+    "amount": "Up to ₹10 lakh support, plus possible additional investment up to ₹10 lakh",
+    "amountUsd": 12000,
+    "equity": "Negotiated",
+    "sectors": [
+      "hardware",
+      "deeptech",
+      "robotics",
+      "ai",
+      "health"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed",
+      "growth"
+    ],
+    "regions": [
+      "india"
+    ],
+    "places": [
+      "IN"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-02",
+    "opensAt": null,
+    "website": "https://sayuj.net/apply-contest/OCP9",
+    "applyUrl": "https://sayuj.net/apply-contest/OCP9",
+    "contacts": [],
+    "requirements": [
+      "Electronics (ESDM) or related deep tech product",
+      "Incubation and investment equity apply to new incubatees",
+      "Individuals and LLPs must register a private limited company if selected"
+    ],
+    "perks": [
+      "Incubation space and ESDM labs",
+      "Component credit up to ₹50,000",
+      "$5,000 in AWS credits",
+      "12 months of MATLAB and Simulink"
+    ],
+    "eligibilityNote": "Indian innovators and tech startups. The portal shows both 2 and 3 January as the end date, so apply by 2 January.",
+    "source": "curated",
+    "sourceUrl": "https://sayuj.net/apply-contest/OCP9",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "erasmus-youth-capacity-building-sub-saharan-africa",
+    "name": "Erasmus+ Capacity Building in the Field of Youth: Sub-Saharan Africa",
+    "org": "European Commission (Erasmus+)",
+    "type": "grant",
+    "summary": "Funds partnership projects between organisations in the EU or associated countries and Sub-Saharan Africa that strengthen youth work, including compulsory youth exchanges or participation activities.",
+    "amount": "Up to €450,000 per project (80% co-financing)",
+    "amountUsd": 515000,
+    "equity": "None",
+    "sectors": [
+      "social-impact",
+      "edtech"
+    ],
+    "stages": [
+      "growth"
+    ],
+    "regions": [
+      "europe",
+      "africa"
+    ],
+    "audience": [
+      "nonprofit"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-03-02",
+    "opensAt": null,
+    "website": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/capacity-building-youth",
+    "applyUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/ERASMUS-YOUTH-2027-CB-SSA",
+    "contacts": [],
+    "requirements": [
+      "Youth NGOs or public bodies working in youth can apply",
+      "Project lasts 12 to 36 months",
+      "Youth exchanges or youth participation activities are compulsory"
+    ],
+    "perks": [
+      "Lump-sum grant at an 80% funding rate"
+    ],
+    "eligibilityNote": "Legal entities such as youth NGOs and public bodies in partnerships with Sub-Saharan Africa can apply; this is not a startup grant.",
+    "source": "curated",
+    "sourceUrl": "https://erasmus-networks.ec.europa.eu/system/files/2026-12/CBY%20-%20Erasmus%2B%20Call%202027%20-%20full%20length%20-%20v2.pdf",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "esa-bic-denmark",
+    "name": "ESA BIC Denmark Incubation",
+    "org": "ESA BIC Denmark",
+    "type": "accelerator",
+    "summary": "Two-year incubation for Danish startups with a space connection, with €80,000 of equity-free funding, business coaching and technical support.",
+    "amount": "€80,000",
+    "amountUsd": 86000,
+    "equity": "None",
+    "sectors": [
+      "deeptech",
+      "hardware"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "places": [
+      "DK"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-03-15",
+    "opensAt": null,
+    "website": "https://www.spaceventures.dk/startups/start-up-apply",
+    "applyUrl": "https://www.spaceventures.dk/startups/start-up-apply",
+    "contacts": [],
+    "requirements": [
+      "Start-up up to 5 years old with a space connection",
+      "Headquartered in Denmark and registered with CVR",
+      "At least 51% self-owned",
+      "Booking an intro meeting is mandatory before applying"
+    ],
+    "perks": [
+      "€80,000 equity-free funding",
+      "Dedicated business developer and coaching",
+      "Technical advice from ESA and national partners"
+    ],
+    "eligibilityNote": "Early-stage startups based in Denmark with space-connected technology; people intending to set up a business can also apply.",
+    "source": "curated",
+    "sourceUrl": "https://www.spaceventures.dk/startups/start-up-apply",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "esa-bic-estonia",
+    "name": "ESA BIC Estonia",
+    "org": "ESA Business Incubation Centre Estonia",
+    "type": "accelerator",
+    "summary": "Two-year incubation in Tartu or Tallinn for space-connected deep tech startups, with up to €80,000 in non-dilutive funding and expert support.",
+    "amount": "Up to €80K, plus a €40K boost for the top-ranked startup",
+    "amountUsd": 129000,
+    "equity": "None",
+    "sectors": [
+      "deeptech",
+      "hardware",
+      "ai",
+      "climate",
+      "health"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "places": [
+      "EE"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2026-12-30",
+    "opensAt": null,
+    "website": "https://www.esabic.ee/apply-now/",
+    "applyUrl": "https://app.dealum.com/#/company/application/new/300536/bftdbyn1ikss403qrzlh3wkskawrvpau",
+    "contacts": [],
+    "requirements": [
+      "Space connection: uses space technology or data, or serves the space sector",
+      "Company registered in Estonia, or ready to register before signing",
+      "Registered no more than 5 years, with at least 2 committed founders"
+    ],
+    "perks": [
+      "No equity taken",
+      "50h business coaching, 20h technical and 10h IP/legal advice",
+      "Office space and the ESA BIC network"
+    ],
+    "eligibilityNote": "Early-stage teams of at least two founders who have or will register a company in Estonia.",
+    "source": "curated",
+    "sourceUrl": "https://www.esabic.ee/esa-bic-estonia-call-is-open-up-to-e80000-for-space-and-deep-tech-startups/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "esa-bic-slovakia-open-call",
+    "name": "ESA BIC Slovakia Open Call",
+    "org": "ESA Business Incubation Centre Slovakia",
+    "type": "accelerator",
+    "summary": "Space technology incubation in Košice, Bratislava or Žilina with zero-equity funding for up to 5 startups.",
+    "amount": "Up to €60K",
+    "amountUsd": 64500,
+    "equity": "None",
+    "sectors": [
+      "deeptech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "places": [
+      "SK"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-20",
+    "opensAt": null,
+    "website": "https://esabicslovakia.eu/2nd-open-call-is-officially-live/",
+    "applyUrl": "https://esabicslovakia.eu/2nd-open-call-is-officially-live/",
+    "contacts": [],
+    "requirements": [
+      "Product uses space data or technology, or is built for space",
+      "Pre-application dialogue with the regional team is required",
+      "Signed application form as one PDF"
+    ],
+    "perks": [
+      "Technical support",
+      "Business coaching",
+      "IPR and legal advice"
+    ],
+    "eligibilityNote": "Startups building space-connected products in Slovakia.",
+    "source": "curated",
+    "sourceUrl": "https://esabicslovakia.eu/2nd-open-call-is-officially-live/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "esa-bic-switzerland",
+    "name": "ESA BIC Switzerland",
+    "org": "ESA BIC Switzerland (led by ETH Zurich)",
+    "type": "accelerator",
+    "summary": "Up to two years of incubation for Swiss startups with a space technology connection, with non-dilutive ESA funding paid in two matched tranches.",
+    "amount": "Up to €200K (matching funds required)",
+    "amountUsd": 215000,
+    "equity": "None",
+    "sectors": [
+      "deeptech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "places": [
+      "CH"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-02-28",
+    "opensAt": null,
+    "website": "https://esabic.ch/",
+    "applyUrl": "https://esabic.ch/application/",
+    "contacts": [],
+    "requirements": [
+      "Startup no older than 5 years with a space connection",
+      "Company registered in Switzerland before signing",
+      "Matching funds: €25K for the first tranche, €275K for the second"
+    ],
+    "perks": [
+      "Up to 80 hours of technical support",
+      "Business support and partner network",
+      "ESA takes no equity"
+    ],
+    "eligibilityNote": "Startups willing to register and work mainly in Switzerland.",
+    "source": "curated",
+    "sourceUrl": "https://esabic.ch/application/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "eximius-ventures",
+    "name": "Eximius Ventures",
+    "org": "Eximius Ventures",
+    "type": "venture",
+    "summary": "Pre-seed fund for companies from India, often investing before traction or a finished product. Focus areas include FinTech, SaaS, HealthTech, and media and gaming.",
+    "amount": "$500K to $1M first institutional round",
+    "amountUsd": 1000000,
+    "equity": "Not published",
+    "sectors": [
+      "fintech",
+      "b2b-saas",
+      "health",
+      "gaming",
+      "consumer",
+      "ai"
+    ],
+    "stages": [
+      "pre-seed"
+    ],
+    "regions": [
+      "india"
+    ],
+    "places": [
+      "IN"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://eximiusvc.com/",
+    "applyUrl": "https://eximiusvc.com/",
+    "contacts": [],
+    "requirements": [
+      "Company building from India",
+      "Raising a first institutional pre-seed round"
+    ],
+    "perks": [
+      "Network of mentors, founders and hiring leaders"
+    ],
+    "eligibilityNote": "Pre-seed founders building from India.",
+    "source": "curated",
+    "sourceUrl": "https://eximiusvc.com/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "fairfax-founders-fund",
+    "name": "Fairfax Founders Fund (Cohort 4)",
+    "org": "Fairfax County Department of Economic Initiatives",
+    "type": "grant",
+    "summary": "County grants of up to $50,000 for early-stage, product-focused technology startups based in Fairfax County, Virginia, to support commercialisation and market entry.",
+    "amount": "Up to $50,000",
+    "amountUsd": 50000,
+    "equity": "None",
+    "sectors": [
+      "deeptech",
+      "b2b-saas",
+      "devtools"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "places": [
+      "US"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-01-15",
+    "opensAt": null,
+    "website": "https://www.fairfaxcounty.gov/economic-initiatives/fairfax-founders-fund",
+    "applyUrl": "https://www.fairfaxcounty.gov/economic-initiatives/fairfax-founders-fund",
+    "contacts": [],
+    "requirements": [
+      "Incorporated, registered in Virginia, with a Fairfax County or town business licence",
+      "Principal place of business in Fairfax County, Herndon, Vienna or Clifton",
+      "Matching funds of at least 50% of the request (sweat equity counts)"
+    ],
+    "perks": [
+      "Non-dilutive funding",
+      "Technical assistance"
+    ],
+    "eligibilityNote": "Early-stage, innovative product-focused technology companies headquartered in Fairfax County.",
+    "source": "curated",
+    "sourceUrl": "https://www.fairfaxcounty.gov/economic-initiatives/fairfax-founders-fund-q",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "first-cheque-vc",
+    "name": "First Cheque",
+    "org": "First Cheque",
+    "type": "venture",
+    "summary": "Early-stage fund investing across all sectors in teams at the paper-plan, pre-product or MVP stage, with up to $500k.",
+    "amount": "Up to $500k",
+    "amountUsd": 500000,
+    "equity": "Not published",
+    "sectors": [],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "india"
+    ],
+    "cadence": "always",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.firstcheque.vc/",
+    "applyUrl": "https://www.firstcheque.vc/",
+    "contacts": [],
+    "requirements": [
+      "Paper-plan, pre-product or MVP stage team"
+    ],
+    "perks": [
+      "First call to term sheet in 10 days",
+      "Demo day and founder community",
+      "Mentorship and expert sessions"
+    ],
+    "eligibilityNote": "Early-stage founding teams; the fund is India-focused.",
+    "source": "curated",
+    "sourceUrl": "https://www.firstcheque.vc/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "fluxa-ventures",
+    "name": "Fluxa Ventures fund",
+    "org": "Fluxa Ventures",
+    "type": "venture",
+    "summary": "Small $500K fund backing five technical startups at about $100K each, with hands-on engineering, legal and go-to-market help.",
+    "amount": "$50K–$100K",
+    "amountUsd": 100000,
+    "equity": "Not published",
+    "sectors": [
+      "ai",
+      "security"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://fluxa.ventures/fund",
+    "applyUrl": "https://fluxa.ventures/pitch",
+    "contacts": [],
+    "requirements": [
+      "Pre-seed or seed stage",
+      "Focus on vertical AI, real-time data systems or post-quantum security",
+      "No warm intro required"
+    ],
+    "perks": [
+      "Reply within 48 hours",
+      "Term sheet within two weeks",
+      "Engineering, legal, finance and design support"
+    ],
+    "eligibilityNote": "Founders anywhere; the fund backs only five companies.",
+    "source": "curated",
+    "sourceUrl": "https://fluxa.ventures/pitch",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "focal-first-check",
+    "name": "focal pre-seed fund",
+    "org": "focal",
+    "type": "venture",
+    "summary": "Venture firm that leads first rounds for technical founders in the US and Canada, often before the company is incorporated.",
+    "amount": "$500K–$1.5M",
+    "amountUsd": 1500000,
+    "equity": "SAFE",
+    "sectors": [],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "us",
+      "canada"
+    ],
+    "places": [
+      "US",
+      "CA"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://focal.vc",
+    "applyUrl": "https://focal.vc/pitch-us/",
+    "contacts": [],
+    "requirements": [
+      "This is your first financing",
+      "Startup based in the US or Canada",
+      "At least one technical founder"
+    ],
+    "perks": [
+      "Replies to every pitch",
+      "Network of 200+ revenue leaders for go-to-market help"
+    ],
+    "eligibilityNote": "Technical founders in the US or Canada raising their first round.",
+    "source": "curated",
+    "sourceUrl": "https://focal.vc/frequently-asked-questions/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "forest-conservation-fund-grants",
+    "name": "Forest Conservation Fund project grants",
+    "org": "Forest Conservation Fund",
+    "type": "grant",
+    "summary": "Five-year grants for projects that protect and restore natural forest. Applicants start with an enquiry form and the grants committee meets quarterly.",
+    "amount": "Not published",
+    "equity": "None",
+    "sectors": [
+      "climate",
+      "social-impact"
+    ],
+    "stages": [
+      "seed",
+      "growth"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "always",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.fundforests.org/for-applicants",
+    "applyUrl": "https://www.fundforests.org/for-applicants",
+    "contacts": [],
+    "requirements": [
+      "Read the eligibility criteria, then send the enquiry form",
+      "FCF invites suitable projects to prepare a full application",
+      "Projects report quarterly and annually"
+    ],
+    "perks": [
+      "Five-year grants paid quarterly",
+      "Help preparing the application"
+    ],
+    "eligibilityNote": "Forest protection and restoration projects that meet FCF's eligibility rules; no fixed application deadline.",
+    "source": "curated",
+    "sourceUrl": "https://www.fundforests.org/for-applicants",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "formwork-labs-2027",
+    "name": "Formwork Labs Construction Tech Accelerator 2027",
+    "org": "Brick & Mortar Ventures",
+    "type": "accelerator",
+    "summary": "Accelerator for construction and built-asset technology startups, giving $75,000 for 5% ownership plus customer and mentor introductions.",
+    "amount": "$75,000",
+    "amountUsd": 75000,
+    "equity": "5%",
+    "sectors": [
+      "deeptech",
+      "b2b-saas"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2026-12-28",
+    "opensAt": null,
+    "website": "https://www.formworklabs.com/apply",
+    "applyUrl": "https://brickmortarvc.typeform.com/2027applicants",
+    "contacts": [],
+    "requirements": [
+      "Raised no more than US$1M",
+      "Incorporated before acceptance",
+      "Attend the San Francisco kick-off on 8 March 2027 and Demo Day 4-6 May 2027",
+      "2-minute pitch video"
+    ],
+    "perks": [
+      "$75,000 to spend at your discretion",
+      "Customer conversation introductions",
+      "Brick & Mortar commits up to 25% of the next qualified round within 6 months"
+    ],
+    "eligibilityNote": "Startups solving a problem in design, construction, or operation and maintenance of built assets.",
+    "source": "curated",
+    "sourceUrl": "https://www.formworklabs.com/program",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "future-of-health-grant",
+    "name": "Future of Health Grant",
+    "org": "CSS and EPFL Innovation Park",
+    "type": "grant",
+    "summary": "Equity-free grants and support for digital health startups and projects in or entering Switzerland, in three levels from concept to market validation.",
+    "amount": "CHF 10K, 30K or 50K by level; up to CHF 90K across levels",
+    "amountUsd": 112000,
+    "equity": "None",
+    "sectors": [
+      "health"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-01-15",
+    "opensAt": null,
+    "website": "https://future-of-health.org/",
+    "applyUrl": "https://epfl.acceleratorapp.co/apply/program/fohg-spring-2027",
+    "contacts": [],
+    "requirements": [
+      "Digital health startup or project",
+      "Based in Switzerland, or an incorporated startup abroad with a concrete Swiss plan",
+      "Apply for the level that fits your maturity"
+    ],
+    "perks": [
+      "No equity or interest",
+      "Coaching and industry mentors",
+      "Paid specialists to support the team"
+    ],
+    "eligibilityNote": "Swiss startups or projects (incorporated or not), and incorporated foreign startups with a plan for the Swiss market.",
+    "source": "curated",
+    "sourceUrl": "https://future-of-health.org/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "galileo-ventures",
+    "name": "Galileo Ventures pre-seed and seed cheques",
+    "org": "Galileo Ventures",
+    "type": "venture",
+    "summary": "Australian venture firm writing first cheques to technical founders from prototype to early customers. Pitches can be sent without an introduction.",
+    "amount": "A$200K–A$500K pre-seed, up to A$1M seed",
+    "amountUsd": 660000,
+    "equity": "Negotiated",
+    "sectors": [],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "oceania"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://galileo.ventures/founders",
+    "applyUrl": "https://apply.galileo.ventures",
+    "contacts": [],
+    "requirements": [
+      "Pre-seed to seed; prototype or early customer is typical",
+      "Most founders have a strong Australian tie",
+      "Send a deck, video or one-pager; no warm intro needed"
+    ],
+    "perks": [
+      "Reply in 48 hours",
+      "Term sheet or clear no in about 3 weeks",
+      "Go-to-market and hiring support"
+    ],
+    "eligibilityNote": "Mainly Australian founders; the firm can invest outside Australia where it makes sense.",
+    "source": "curated",
+    "sourceUrl": "https://galileo.ventures/founders",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "global-quantum-pitch-competition-2027",
+    "name": "Global Quantum Pitch Competition (QAC 2027)",
+    "org": "Quantum Australia",
+    "type": "grant",
+    "summary": "Pitch competition with an A$50,000 prize for pre-seed and seed quantum startups. Finalists pitch in person in Sydney on 18 February 2027.",
+    "amount": "A$50,000 prize",
+    "amountUsd": 33000,
+    "equity": "Not published",
+    "sectors": [
+      "deeptech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-05",
+    "opensAt": null,
+    "website": "https://www.quantum-australia-conference.com/national-event-series/global-quantum-pitch-competition",
+    "applyUrl": "https://www.quantum-australia-conference.com/national-event-series/global-quantum-pitch-competition",
+    "contacts": [],
+    "requirements": [
+      "Pre-seed or seed stage, including bootstrapped",
+      "Quantum or quantum-adjacent product",
+      "A senior representative must pitch in person in Sydney"
+    ],
+    "perks": [
+      "Pitch in front of investors and industry leaders"
+    ],
+    "eligibilityNote": "Pre-seed and seed quantum startups worldwide.",
+    "source": "curated",
+    "sourceUrl": "https://www.quantum-australia-conference.com/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "goahead-ventures",
+    "name": "GoAhead Ventures",
+    "org": "GoAhead Ventures",
+    "type": "venture",
+    "summary": "Pre-seed and seed fund investing across all technology sectors and geographies. Founders apply with a one-way video pitch and sign a SAFE if selected.",
+    "amount": "$1M typical check",
+    "amountUsd": 1000000,
+    "equity": "SAFE",
+    "sectors": [],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.goaheadvc.com/en",
+    "applyUrl": "https://www.goaheadvc.com/en",
+    "contacts": [],
+    "requirements": [
+      "Pre-seed or seed stage technology company",
+      "Submit a one-way video pitch"
+    ],
+    "perks": [
+      "About 6-day process from pitch to potential offer",
+      "Signable SAFE instead of a term sheet"
+    ],
+    "eligibilityNote": "Pre-seed and seed technology startups anywhere.",
+    "source": "curated",
+    "sourceUrl": "https://www.goaheadvc.com/en",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "google-sovereign-ai-accelerator-europe-israel",
+    "name": "Google for Startups Accelerator: Sovereign AI (Europe and Israel)",
+    "org": "Google",
+    "type": "accelerator",
+    "summary": "15-week hybrid accelerator for startups building AI for regulated sectors such as government, health, finance and cybersecurity. Equity-free.",
+    "amount": "No cash; equity-free support",
+    "equity": "None",
+    "sectors": [
+      "ai",
+      "health",
+      "fintech",
+      "security"
+    ],
+    "stages": [
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-15",
+    "opensAt": null,
+    "website": "https://startup.google.com/programs/accelerator/sovereign-ai/europe-israel/",
+    "applyUrl": "https://startup.google.com/programs/accelerator/sovereign-ai/europe-israel/",
+    "contacts": [],
+    "requirements": [
+      "Headquartered in Europe or Israel",
+      "Ideally late seed to Series A, with traction",
+      "CEO, CTO or technical leads must take part"
+    ],
+    "perks": [
+      "Google mentoring and technical project support",
+      "Early access to Google AI products",
+      "Product credits for eligible startups"
+    ],
+    "eligibilityNote": "Late seed to post-Series A AI startups in Europe and Israel working in regulated sectors.",
+    "source": "curated",
+    "sourceUrl": "https://startup.google.com/programs/accelerator/sovereign-ai/europe-israel/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "greenovation-safe-food-challenge",
+    "name": "Greenovation Safe Food Challenge",
+    "org": "EarthON Foundation",
+    "type": "grant",
+    "summary": "A competition for Indian startups, SMEs, social enterprises and farmer producer companies working on soil health and food safety. Winners share a ₹20 lakh cash prize pool.",
+    "amount": "₹20 lakh total prize pool",
+    "equity": "Not published",
+    "sectors": [
+      "climate",
+      "social-impact",
+      "biotech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "india"
+    ],
+    "places": [
+      "IN"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2026-12-26",
+    "opensAt": null,
+    "website": "https://earthonfoundation.org/greenovation-safe-food-challenge/",
+    "applyUrl": "https://www.f6s.com/greenovation-safe-food-challenge/apply",
+    "contacts": [],
+    "requirements": [
+      "Registered startup, SME or social enterprise under 10 years old, or a farmer producer company operating at least 2 years",
+      "Full-time founders",
+      "Prototype, pilot-tested or market-ready innovation"
+    ],
+    "perks": [
+      "Share of the cash prize pool",
+      "2-day residential bootcamp",
+      "Possible follow-on investment of up to ₹4 crore for startups"
+    ],
+    "eligibilityNote": "Open across India, with separate tracks for startups/SMEs and farmer producer companies.",
+    "source": "curated",
+    "sourceUrl": "https://earthonfoundation.org/greenovation-safe-food-challenge/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "halluminate-research-fellowship",
+    "name": "Halluminate Research Fellowship",
+    "org": "Halluminate",
+    "type": "fellowship",
+    "summary": "Remote 4 to 6 month fellowship to build a benchmark, method or tool for AI agents in knowledge work, especially finance. Halluminate owns the IP produced during the fellowship.",
+    "amount": "$5,000/month stipend, $20,000 bonus for exceptional results, $40K-$120K project resources",
+    "amountUsd": 50000,
+    "equity": "None",
+    "sectors": [
+      "ai",
+      "fintech"
+    ],
+    "stages": [
+      "idea"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-01",
+    "opensAt": null,
+    "website": "https://www.halluminate.ai/research/fellowship",
+    "applyUrl": "https://www.halluminate.ai/research/fellowship",
+    "contacts": [],
+    "requirements": [
+      "Substantial technical background",
+      "Has led a large project from start to finish",
+      "CV and research proposal of up to three pages with a timeline"
+    ],
+    "perks": [
+      "Weekly research mentorship",
+      "Compute, data and domain experts",
+      "Publication under your own name"
+    ],
+    "eligibilityNote": "Researchers and professionals inside or outside the US; contractor and payment details for non-US fellows are still being worked out.",
+    "source": "curated",
+    "sourceUrl": "https://www.halluminate.ai/research/fellowship",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "harlem-capital",
+    "name": "Harlem Capital Pre-Seed and Seed",
+    "org": "Harlem Capital",
+    "type": "venture",
+    "summary": "VC firm investing $1M to $2.5M in pre-seed and seed rounds of US companies, with no product or revenue requirement. Founders pitch through an online form.",
+    "amount": "$1M-$2.5M",
+    "amountUsd": 2500000,
+    "equity": "Negotiated",
+    "sectors": [],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "places": [
+      "US"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://harlem.capital/pitch/",
+    "applyUrl": "https://harlem.capital/pitch/",
+    "contacts": [],
+    "requirements": [
+      "US-based company",
+      "At least one full-time founder",
+      "$1B+ market",
+      "Priced or capped pre-seed or seed round (10%+ ownership target)"
+    ],
+    "perks": [
+      "No product or revenue requirement",
+      "Feedback after at least two weeks"
+    ],
+    "eligibilityNote": "US companies only; the firm generally does not invest in biotech, consumer products or cannabis.",
+    "source": "curated",
+    "sourceUrl": "https://harlem.capital/pitch/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "her-africa-early-stage-incubator",
+    "name": "Her Africa Early Stage Incubator (HAESI) Cohort 3",
+    "org": "Alliance for Women and Girls",
+    "type": "fellowship",
+    "summary": "Fully funded online leadership fellowship for women under 35 building early organisations or social ventures that support women and girls in Africa.",
+    "amount": "No cash; fully funded program",
+    "equity": "Not published",
+    "sectors": [
+      "social-impact"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "africa"
+    ],
+    "audience": [
+      "women",
+      "young"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-02-12",
+    "opensAt": null,
+    "website": "https://afwag.org/our-programmes/her-africa-early-stage-incubator/",
+    "applyUrl": "https://afwag.org/our-programmes/her-africa-early-stage-incubator/",
+    "contacts": [],
+    "requirements": [
+      "Under 35",
+      "Organisation or project no more than three years old, or a strong idea",
+      "Supports women and girls in an African country"
+    ],
+    "perks": [
+      "Coaching and peer learning",
+      "Cross-border network of founders"
+    ],
+    "eligibilityNote": "Young women founders across Africa working for women and girls.",
+    "source": "curated",
+    "sourceUrl": "https://afwag.org/our-programmes/her-africa-early-stage-incubator/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "horizon-europe-top-up-funding-program",
+    "name": "Horizon Europe: Top-Up Funding Program",
+    "org": "Australian Department of Industry, Science and Resources",
+    "type": "grant",
+    "summary": "Top-up grants of up to $40,000 (AUD) for Australian organisations taking part in eligible Horizon Europe research and innovation projects.",
+    "amount": "Up to A$40,000 per grant",
+    "amountUsd": 26000,
+    "equity": "None",
+    "sectors": [
+      "deeptech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed",
+      "series-a",
+      "growth"
+    ],
+    "regions": [
+      "oceania"
+    ],
+    "places": [
+      "AU"
+    ],
+    "audience": [
+      "researchers"
+    ],
+    "cadence": "rolling",
+    "status": "upcoming",
+    "deadline": "2028-05-01",
+    "opensAt": "2027-01-04",
+    "website": "https://business.gov.au/grants-and-programs/horizon-europe-top-up-funding-program",
+    "applyUrl": "https://business.gov.au/grants-and-programs/horizon-europe-top-up-funding-program",
+    "contacts": [],
+    "requirements": [
+      "Australian business number (ABN)",
+      "Beneficiary in a consortium awarded a Horizon Europe grant on an eligible topic",
+      "Expression of interest within 10 days of the Horizon Europe call closing",
+      "Fewer than 100 employees, or compliant with gender equality rules; individuals cannot apply"
+    ],
+    "perks": [
+      "Covers participation costs not funded by Horizon Europe",
+      "First come, first served"
+    ],
+    "eligibilityNote": "Australian organisations with an ABN; EOIs open 4 January 2027 and grant applications 1 July 2027.",
+    "source": "curated",
+    "sourceUrl": "https://business.gov.au/grants-and-programs/horizon-europe-top-up-funding-program",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "huddle-accelerator-fund",
+    "name": "Huddle Accelerator and Fund",
+    "org": "Huddle",
+    "type": "venture",
+    "summary": "Accelerator and fund for early-stage Indian ventures, co-investing from pre-seed to pre-Series A with weekly go-to-market support.",
+    "amount": "Co-invests up to $300K per venture",
+    "amountUsd": 300000,
+    "equity": "Not published",
+    "sectors": [],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "india"
+    ],
+    "places": [
+      "IN"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://huddle.work/",
+    "applyUrl": "https://sarthakr.typeform.com/to/m25eAios",
+    "contacts": [],
+    "requirements": [
+      "Early-stage venture in India",
+      "Pre-seed to pre-Series A"
+    ],
+    "perks": [
+      "Weekly engagement on GTM, business development and capital structuring",
+      "Co-investment with funds and angels"
+    ],
+    "eligibilityNote": "Early-stage founders building in India.",
+    "source": "curated",
+    "sourceUrl": "https://huddle.work/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "ignite-deeptech-defense-cohort-2",
+    "name": "Ignite DeepTech Defense Early-Stage Program, Cohort #2",
+    "org": "Ignite DeepTech with Synergy7",
+    "type": "accelerator",
+    "summary": "Eight-week equity-free program in Tel Aviv and Beer Sheva for pre-seed and seed defense and dual-use deep tech startups, with corporate mentors and investor meetings.",
+    "amount": "No cash stated",
+    "equity": "None",
+    "sectors": [
+      "defense",
+      "deeptech",
+      "hardware",
+      "robotics"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "mena"
+    ],
+    "places": [
+      "IL"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-10",
+    "opensAt": null,
+    "website": "https://ignitedeeptech.com/defense/",
+    "applyUrl": "https://ignitedeeptech.com/defense/apply/",
+    "contacts": [],
+    "requirements": [
+      "Pre-seed or seed stage",
+      "Defense or dual-use deep tech",
+      "Founders based in Israel",
+      "Attend Sunday sessions in Tel Aviv and two days in Beer Sheva"
+    ],
+    "perks": [
+      "Mentors from corporate partners",
+      "Synergy7 Physical AI Lab access",
+      "Investor meetings and closing showcase"
+    ],
+    "eligibilityNote": "Early-stage defense and dual-use founders from anywhere in Israel.",
+    "source": "curated",
+    "sourceUrl": "https://ignitedeeptech.com/defense/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "iiitd-ic-incubation-seed-support",
+    "name": "IIITD-IC Incubation and Seed Support",
+    "org": "IIIT Delhi Innovation and Incubation Center",
+    "type": "accelerator",
+    "summary": "Fee-based virtual and physical incubation at IIIT Delhi, with seed funding decided by committee for supported startups.",
+    "amount": "Seed support up to ₹50 lakh, more in special cases",
+    "amountUsd": 55000,
+    "equity": "Not published",
+    "sectors": [
+      "deeptech",
+      "ai",
+      "robotics",
+      "security",
+      "hardware"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "india"
+    ],
+    "places": [
+      "IN"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://iiitdic.in/seed-investment/",
+    "applyUrl": "https://connect.iiitdic.in/programs/apply/iii4864/iiitd-innovation-incubation-center",
+    "contacts": [],
+    "requirements": [
+      "Startup applying for incubation",
+      "Virtual incubation costs ₹40,000 a year",
+      "Physical incubation costs ₹8,250 per seat per month"
+    ],
+    "perks": [
+      "Seed funding subject to committee decision",
+      "Fee waivers available under policy"
+    ],
+    "eligibilityNote": "Early-stage technology startups; apply for incubation, and incubation fees apply.",
+    "source": "curated",
+    "sourceUrl": "https://connect.iiitdic.in/programs/apply/iii4864/iiitd-innovation-incubation-center",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "iki-small-grants-8th-call",
+    "name": "IKI Small Grants: 8th International Call",
+    "org": "International Climate Initiative, German Government (implemented by GIZ)",
+    "type": "grant",
+    "summary": "Grants for local organisations in ODA-eligible countries running climate and biodiversity projects, with a focus on nature-based solutions.",
+    "amount": "EUR 60,000 to 200,000",
+    "amountUsd": 215000,
+    "equity": "None",
+    "sectors": [
+      "climate",
+      "social-impact"
+    ],
+    "stages": [
+      "growth"
+    ],
+    "regions": [
+      "asia",
+      "africa",
+      "latam",
+      "mena",
+      "oceania",
+      "europe"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-01-08",
+    "opensAt": null,
+    "website": "https://iki-small-grants.de/funding/",
+    "applyUrl": "https://oap.iki-small-grants.de/",
+    "contacts": [],
+    "requirements": [
+      "Non-profit, or a company pursuing non-profit aims in the project",
+      "Operating at least three years in an ODA-eligible country",
+      "Average annual revenue EUR 60,000 to 500,000",
+      "No individuals, one-person or government organisations"
+    ],
+    "perks": [
+      "Capacity development programme",
+      "Projects of one to two years"
+    ],
+    "eligibilityNote": "Local organisations in ODA-eligible countries; 8 January 2027 is the first-stage eligibility check deadline.",
+    "source": "curated",
+    "sourceUrl": "https://iki-small-grants.de/funding/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "innocup-2027-ubimedical",
+    "name": "INNOCUP 2027: UBImedical Seed Funding",
+    "org": "UBImedical | University of Beira Interior",
+    "type": "grant",
+    "summary": "Competition for health and life sciences ideas: bootcamps and a pitch day, with two winning projects each backed with seed funding and a year of free pre-incubation in Portugal.",
+    "amount": "€5,000 seed funding (2 winning projects)",
+    "amountUsd": 5400,
+    "equity": "Not published",
+    "sectors": [
+      "health",
+      "biotech"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-31",
+    "opensAt": null,
+    "website": "https://ubimedical.pt/2026/12/15/innocup-2027-applications-now-open-for-ubimedicals-seed-funding-competition/",
+    "applyUrl": "https://forms.gle/w4DAsYGHmzMZPvjQ6",
+    "contacts": [],
+    "requirements": [
+      "Aged 18 or older, individual or team",
+      "Attend all four in-person bootcamps",
+      "Pitch in English on 11 March 2027",
+      "Winners commit to incubate for 1 year at UBImedical"
+    ],
+    "perks": [
+      "€5,000 seed funding for winners",
+      "1 year co-working and virtual incubation",
+      "IP consultancy and fundraising support"
+    ],
+    "eligibilityNote": "Adults with a health or life sciences idea who can attend bootcamps in person in Covilhã, Portugal.",
+    "source": "curated",
+    "sourceUrl": "https://ubimedical.pt/2026/12/15/innocup-2027-applications-now-open-for-ubimedicals-seed-funding-competition/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "kalamazoo-innovation-district-kid-grants",
+    "name": "Kalamazoo Innovation District (KID) Grants",
+    "org": "Western Michigan University and StartupZoo",
+    "type": "grant",
+    "summary": "Non-dilutive matching grants for early-stage companies building mobility and independence products, including aging-in-place and advanced air mobility, in Southwest Michigan.",
+    "amount": "$30K to $150K, 1:1 match required",
+    "amountUsd": 150000,
+    "equity": "None",
+    "sectors": [
+      "hardware",
+      "health",
+      "robotics",
+      "deeptech"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "places": [
+      "US"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-01-31",
+    "opensAt": null,
+    "website": "https://startupzoo.org/kidgrants/",
+    "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSewkqWasOjg_4dlIkwQCX4wg5ICqxiXQ5igx7eoDS4UmXetbQ/viewform",
+    "contacts": [],
+    "requirements": [
+      "Early-stage startup, spinout or university venture",
+      "Operate in Southwest Michigan or relocate there",
+      "Match each grant dollar 1:1 with non-state funds"
+    ],
+    "perks": [
+      "Access to university research labs and build partners",
+      "Introductions to pilot sites and regional investors"
+    ],
+    "eligibilityNote": "Early-stage companies in Southwest Michigan or willing to relocate there can apply.",
+    "source": "curated",
+    "sourceUrl": "https://startupzoo.org/kidgrants/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "longjump",
+    "name": "LongJump Pre-Seed Investment",
+    "org": "LongJump",
+    "type": "venture",
+    "summary": "Founder-led first-check fund investing $110K at pre-seed in tech startups, with a strong preference for the Midwest and especially Chicago. Applications are reviewed in monthly cycles.",
+    "amount": "$110K ($100K SAFE at $5M cap + $10K for 3%)",
+    "amountUsd": 110000,
+    "equity": "3% common + SAFE",
+    "sectors": [],
+    "stages": [
+      "pre-seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://longjump.vc",
+    "applyUrl": "https://longjump.vc/apply",
+    "contacts": [],
+    "requirements": [
+      "Strong preference for founders building in the Midwest, especially Chicago",
+      "No significant outside capital raised yet",
+      "Tech-focused or tech-enabled business",
+      "Application form required; no referral needed"
+    ],
+    "perks": [
+      "Equity-back guarantee on the 3% common",
+      "Dedicated deal lead and partner support",
+      "Founder community and investor network"
+    ],
+    "eligibilityNote": "Early-stage founders, with a strong preference for the US Midwest.",
+    "source": "curated",
+    "sourceUrl": "https://longjump.vc/how-we-invest",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "luxembourg-young-innovative-enterprise-aid",
+    "name": "Young Innovative Enterprise Aid",
+    "org": "Ministry of the Economy, Luxembourg",
+    "type": "grant",
+    "summary": "Co-financing for young R&D-intensive small companies in Luxembourg that are also raising private money, to support their growth phase.",
+    "amount": "Up to €1M (up to 70% of funding need over 3 years)",
+    "amountUsd": 1075000,
+    "equity": "None",
+    "sectors": [
+      "deeptech"
+    ],
+    "stages": [
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "places": [
+      "LU"
+    ],
+    "cadence": "always",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://luxinnovation.lu/fund/rdi-law/young-innovative-enterprise",
+    "applyUrl": "https://guichet.public.lu/en/entreprises/financement-aides/aides-recherche-developpement/rdi/aide-entreprises-innovantes.html",
+    "contacts": [],
+    "requirements": [
+      "Small unlisted company in Luxembourg, registered less than 5 years",
+      "Turnover of at least €40,000 in the last year",
+      "R&D at least 15% of operating expenses in one of the last 3 years, certified by Luxinnovation",
+      "Private financing must supplement the aid"
+    ],
+    "perks": [
+      "Luxinnovation helps prepare the application"
+    ],
+    "eligibilityNote": "Young innovative small companies in Luxembourg; apply before the work starts.",
+    "source": "curated",
+    "sourceUrl": "https://guichet.public.lu/en/entreprises/financement-aides/aides-recherche-developpement/rdi/aide-entreprises-innovantes.html",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "lvlup-first-check-fund",
+    "name": "LvlUp Ventures First Check Fund",
+    "org": "LvlUp Ventures",
+    "type": "venture",
+    "summary": "Pre-seed fund writing small first checks on standard SAFEs, aiming for 1,000 investments in 2027. You can apply before incorporating.",
+    "amount": "$1K–$10K",
+    "amountUsd": 10000,
+    "equity": "SAFE",
+    "sectors": [],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.lvlup.vc/fund/first-check-fund",
+    "applyUrl": "https://www.lvlup.vc/apply/funding-application",
+    "contacts": [],
+    "requirements": [
+      "Idea or pre-seed stage",
+      "No company entity or data room required",
+      "No warm intro needed"
+    ],
+    "perks": [
+      "Perks listed at $10M in value",
+      "Later-stage LvlUp funds can follow on"
+    ],
+    "eligibilityNote": "Open to founders in any industry and region.",
+    "source": "curated",
+    "sourceUrl": "https://www.lvlup.vc/fund/first-check-fund",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "massrobotics-healthcare-robotics-startup-catalyst",
+    "name": "Healthcare Robotics Startup Catalyst",
+    "org": "MassRobotics",
+    "type": "accelerator",
+    "summary": "A mostly virtual mentorship program for early and growth stage healthcare robotics startups, running February to June 2027. No fees and no equity.",
+    "amount": "No cash funding; free program",
+    "equity": "None",
+    "sectors": [
+      "robotics",
+      "health"
+    ],
+    "stages": [
+      "seed",
+      "series-a",
+      "growth"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2026-12-31",
+    "opensAt": null,
+    "website": "https://www.massrobotics.org/opportunities/healthcare-robotics-catalyst/",
+    "applyUrl": "https://www.massrobotics.org/opportunities/healthcare-robotics-catalyst/",
+    "contacts": [],
+    "requirements": [
+      "Healthcare robotics or automation component",
+      "Seed through Series C",
+      "Short deck, use case, TRL and proof-of-concept readiness",
+      "In-person attendance at the Boston summit on 2-3 June 2027 is required"
+    ],
+    "perks": [
+      "One or more mentors from partner organisations",
+      "Robotics Summit & Expo showcase",
+      "Travel support may be provided"
+    ],
+    "eligibilityNote": "Healthcare robotics startups worldwide, seed through Series C.",
+    "source": "curated",
+    "sourceUrl": "https://www.massrobotics.org/opportunities/healthcare-robotics-catalyst/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "massrobotics-physical-ai-fellowship",
+    "name": "Physical AI Fellowship (Spring 2027)",
+    "org": "MassRobotics with AWS and NVIDIA",
+    "type": "accelerator",
+    "summary": "Eight-week virtual program (April 5 to June 8, 2027) for robotics and physical AI startups, with engineering support from AWS and NVIDIA and AWS credits.",
+    "amount": "No cash; up to $200,000 in AWS credits",
+    "equity": "Not published",
+    "sectors": [
+      "robotics",
+      "ai",
+      "hardware"
+    ],
+    "stages": [
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-29",
+    "opensAt": null,
+    "website": "https://www.massrobotics.org/physical-ai-fellowship-supported-by-aws-nvidia-and-massrobotics/",
+    "applyUrl": "https://www.massrobotics.org/physical-ai-fellowship-supported-by-aws-nvidia-and-massrobotics/",
+    "contacts": [],
+    "requirements": [
+      "Existing AWS customer with a product launched in the market",
+      "NVIDIA Inception member or willing to join",
+      "Strong institutional or strategic early-stage backing"
+    ],
+    "perks": [
+      "Up to $200,000 in AWS credits",
+      "AWS and NVIDIA technical mentoring",
+      "Showcase at the Robotics Summit & Expo"
+    ],
+    "eligibilityNote": "Robotics and physical AI startups worldwide with a launched product.",
+    "source": "curated",
+    "sourceUrl": "https://www.massrobotics.org/massrobotics-opens-applications-for-spring-2027-physical-ai-fellowship-with-aws-and-nvidia/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "mats-summer-2027",
+    "name": "MATS Summer 2027",
+    "org": "MATS",
+    "type": "fellowship",
+    "summary": "12-week mentored AI safety and security research program in Berkeley and London, June 1 to August 20, 2027.",
+    "amount": "$6,400/month stipend plus compute up to $16K/month",
+    "amountUsd": 19200,
+    "equity": "None",
+    "sectors": [
+      "ai",
+      "security"
+    ],
+    "stages": [
+      "idea"
+    ],
+    "regions": [
+      "global"
+    ],
+    "audience": [
+      "researchers"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-10",
+    "opensAt": null,
+    "website": "https://www.matsprogram.org/program/summer-2027",
+    "applyUrl": "https://portal.matsprogram.org/apply/summer-2027",
+    "contacts": [],
+    "requirements": [
+      "18 or older by the program start",
+      "About 40 hours a week",
+      "Stage 1 application, then interview, references and mentor review"
+    ],
+    "perks": [
+      "Housing, travel and weekday meals covered",
+      "J-1 visa support for Berkeley",
+      "Optional funded 6 to 12 month extension"
+    ],
+    "eligibilityNote": "Open to US and non-US applicants; no prior AI safety experience required.",
+    "source": "curated",
+    "sourceUrl": "https://www.matsprogram.org/program/summer-2027",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "metaplex-dao-community-grants",
+    "name": "Metaplex DAO Community Grants",
+    "org": "Metaplex DAO",
+    "type": "grant",
+    "summary": "Community grants from the Metaplex DAO treasury for projects that grow adoption or development of the Metaplex protocol on Solana. Proposals are public and decided by token-holder vote.",
+    "amount": "Not published (you state the amount; paid in MPLX or other treasury assets)",
+    "equity": "None",
+    "sectors": [
+      "web3",
+      "devtools",
+      "open-source"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://mip.metaplex.foundation/grant",
+    "applyUrl": "https://mip.metaplex.foundation/grant",
+    "contacts": [],
+    "requirements": [
+      "Hold at least 200 MPLX to submit",
+      "Pass KYC verification",
+      "Proposal and contact email are published"
+    ],
+    "perks": [
+      "Funding from the DAO treasury",
+      "Initial review aimed within 2 weeks"
+    ],
+    "eligibilityNote": "Any eligible MPLX holder can submit; granted MPLX is locked for one year.",
+    "source": "curated",
+    "sourceUrl": "https://github.com/metaplex-foundation/dao/blob/main/mplx-grants.md",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "mist-made-in-saskatchewan-technology",
+    "name": "Made In Saskatchewan Technology (MIST)",
+    "org": "Innovation Saskatchewan",
+    "type": "grant",
+    "summary": "Funds Saskatchewan tech startups to pilot their product with a public sector, non-profit, community or municipal partner who matches the grant.",
+    "amount": "Up to C$30K",
+    "amountUsd": 21500,
+    "equity": "None",
+    "sectors": [
+      "b2b-saas",
+      "deeptech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "canada"
+    ],
+    "places": [
+      "CA"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-01-31",
+    "opensAt": null,
+    "website": "https://innovationsask.ca/programs/mist/",
+    "applyUrl": "https://innovationsask.smapply.io/prog/made_in_saskatchewan_technology_mist_/",
+    "contacts": [],
+    "requirements": [
+      "Saskatchewan-based, under 50 employees and under $1M annual recurring revenue",
+      "Technology ready or close to commercialization",
+      "Pilot partner must match the grant 1:1"
+    ],
+    "perks": [
+      "Non-repayable funding",
+      "Pilot with a first public sector customer"
+    ],
+    "eligibilityNote": "Saskatchewan tech startups; applications are accepted year-round and reviewed quarterly.",
+    "source": "curated",
+    "sourceUrl": "https://innovationsask.ca/mist-program-guide/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "mit-climate-energy-prize-2027",
+    "name": "MIT Climate & Energy Prize 2026-2027",
+    "org": "MIT Climate & Energy Prize",
+    "type": "grant",
+    "summary": "Competition for student-led climate and energy startups worldwide, with $100,000+ in non-dilutive prize money and mentoring.",
+    "amount": "$100,000 grand prize (non-dilutive)",
+    "amountUsd": 100000,
+    "equity": "None",
+    "sectors": [
+      "climate"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "audience": [
+      "students"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-04",
+    "opensAt": null,
+    "website": "https://cep.mit.edu/",
+    "applyUrl": "https://cep.mit.edu/apply",
+    "contacts": [],
+    "requirements": [
+      "At least two team members, at least 50% students or postdocs",
+      "Raised less than $100K in dilutive funding",
+      "Students control at least 50% of company equity and votes",
+      "Incorporation required to receive a prize"
+    ],
+    "perks": [
+      "Mentoring",
+      "Semifinals in Boston, Munich and Singapore"
+    ],
+    "eligibilityNote": "Student-led teams from any university worldwide.",
+    "source": "curated",
+    "sourceUrl": "https://cep.mit.edu/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "mit-solve-sanofi-climate-health-youth",
+    "name": "Sanofi Foundation: Climate-Health Resilience for Youth Challenge",
+    "org": "MIT Solve and Sanofi Foundation",
+    "type": "grant",
+    "summary": "Prize challenge for youth-led solutions that protect young people's health from climate change in India and Brazil. Up to 6 winning teams share the prize pool.",
+    "amount": "$325,000 prize pool across up to 6 teams",
+    "equity": "None",
+    "sectors": [
+      "climate",
+      "health",
+      "social-impact"
+    ],
+    "stages": [
+      "seed",
+      "series-a",
+      "growth"
+    ],
+    "regions": [
+      "india",
+      "latam"
+    ],
+    "places": [
+      "IN",
+      "BR"
+    ],
+    "audience": [
+      "young"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-20",
+    "opensAt": null,
+    "website": "https://solve.mit.edu/challenges/climate-health-resilience-for-youth",
+    "applyUrl": "https://solve.mit.edu/challenges/climate-health-resilience-for-youth",
+    "contacts": [],
+    "requirements": [
+      "Youth-led or youth-driven organisation (ages 15 to 24)",
+      "Based in or operating in India or Brazil",
+      "Pilot stage or later; concepts and prototypes are not eligible",
+      "Registered non-profit, for-profit or hybrid"
+    ],
+    "perks": [
+      "Prize funding",
+      "Support and peer connections from Sanofi Foundation"
+    ],
+    "eligibilityNote": "Youth-led registered organisations working in India or Brazil, with a team lead aged 18 or older. This is a competition.",
+    "source": "curated",
+    "sourceUrl": "https://solve.mit.edu/challenges/climate-health-resilience-for-youth",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "monaco-ocean-protection-challenge",
+    "name": "Monaco Ocean Protection Challenge 2027",
+    "org": "Monaco Ocean Protection Challenge",
+    "type": "grant",
+    "summary": "An international competition for students, young graduates and startups working on ocean protection and the sustainable blue economy, with cash prizes and mentoring.",
+    "amount": "Not published for 2027 (2026 startup winner received €7,000)",
+    "equity": "Not published",
+    "sectors": [
+      "climate"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-31",
+    "opensAt": null,
+    "website": "https://www.monaco-opc.com",
+    "applyUrl": "https://portal.monaco-opc.com/apply",
+    "contacts": [],
+    "requirements": [
+      "Business Concepts category for students and recent graduates without a company",
+      "Startups category for companies registered less than three years",
+      "Individuals or teams from any country"
+    ],
+    "perks": [
+      "Finalists present in Monaco",
+      "Mentorship and acceleration for winners",
+      "International visibility"
+    ],
+    "eligibilityNote": "Open worldwide to students, young graduates and startups under three years old.",
+    "source": "curated",
+    "sourceUrl": "https://portal.monaco-opc.com/apply",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "monak",
+    "name": "Monak pre-seed and seed investment",
+    "org": "Monak",
+    "type": "venture",
+    "summary": "Firm investing its own capital in startups building agentic commerce, machine trust and DeFi infrastructure for AI agents.",
+    "amount": "$100K–$1M",
+    "amountUsd": 1000000,
+    "equity": "Not published",
+    "sectors": [
+      "ai",
+      "fintech",
+      "web3"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://monak.vc",
+    "applyUrl": "https://monak.vc/os/monak/pitch",
+    "contacts": [],
+    "requirements": [
+      "Building for agentic commerce, machine trust or DeFi rails",
+      "Submit a deck through the application form"
+    ],
+    "perks": [
+      "Reply within 5 business days",
+      "Decision aimed within 2 weeks of the first call"
+    ],
+    "eligibilityNote": "Pre-seed and seed founders in the firm's thesis areas.",
+    "source": "curated",
+    "sourceUrl": "https://monak.vc/about",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "motivate-venture-capital",
+    "name": "Motivate Venture Capital pre-seed and seed",
+    "org": "Motivate Venture Capital",
+    "type": "venture",
+    "summary": "Chicago generalist firm investing before Series A in US and Canadian startups, and comfortable being the first institutional money.",
+    "amount": "$250K–$750K pre-seed, $1.5M–$3M seed",
+    "amountUsd": 3000000,
+    "equity": "Negotiated",
+    "sectors": [],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "us",
+      "canada"
+    ],
+    "places": [
+      "US",
+      "CA"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://motivate.vc",
+    "applyUrl": "https://motivate.vc/funding-inquiry/",
+    "contacts": [],
+    "requirements": [
+      "Located and domiciled in the US or Canada",
+      "Round before Series A",
+      "Rarely invests in an idea alone unless they know the founder"
+    ],
+    "perks": [
+      "Follow-on reserves",
+      "Introductions to co-investors and founders"
+    ],
+    "eligibilityNote": "Founders located and domiciled in the US or Canada, raising before a Series A.",
+    "source": "curated",
+    "sourceUrl": "https://motivate.vc/faq/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "oceans-oasis-blue-economy-accelerator",
+    "name": "Blue Economy Accelerator",
+    "org": "Ocean's Oasis",
+    "type": "accelerator",
+    "summary": "Accelerator in Costa Rica for ocean-positive startups focused on Latin America, with a US$30-50K investment, lab access and mentoring.",
+    "amount": "US$30K-50K per startup",
+    "amountUsd": 50000,
+    "equity": "Not published",
+    "sectors": [
+      "climate",
+      "biotech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "latam"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2026-12-31",
+    "opensAt": null,
+    "website": "https://oceansoasis.org/blue-economy-accelerator/",
+    "applyUrl": "https://oceansoasis.org/blue-economy-accelerator/",
+    "contacts": [],
+    "requirements": [
+      "Ocean-positive startup, company, cooperative or social entrepreneur",
+      "Focus on the tropics of Latin America",
+      "Scalable business model and committed team"
+    ],
+    "perks": [
+      "Investment ticket",
+      "Lab and testing access",
+      "Mentorship and investor connections"
+    ],
+    "eligibilityNote": "Ocean startups benefiting the Latin American tropics; the page says the next cohort begins in February '2026', which looks like a typo.",
+    "source": "curated",
+    "sourceUrl": "https://oceansoasis.org/blue-economy-accelerator/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "olivent-ventures",
+    "name": "Olivent Venture Capital seed checks",
+    "org": "Olivent Venture Capital",
+    "type": "venture",
+    "summary": "US seed fund writing first checks to Israeli founders in AI infrastructure, defense and cybersecurity.",
+    "amount": "$250K–$1M",
+    "amountUsd": 1000000,
+    "equity": "Not published",
+    "sectors": [
+      "ai",
+      "defense",
+      "security",
+      "deeptech",
+      "fintech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "mena",
+      "us"
+    ],
+    "places": [
+      "IL"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://oliventvc.com",
+    "applyUrl": "https://oliventvc.com/founders/apply",
+    "contacts": [],
+    "requirements": [
+      "Israeli founders",
+      "Seed, with some pre-seed",
+      "AI, defense, cybersecurity, fintech or consumer internet"
+    ],
+    "perks": [
+      "Fast response",
+      "US incorporation, banking and market entry help"
+    ],
+    "eligibilityNote": "Israeli founders raising pre-seed or seed.",
+    "source": "curated",
+    "sourceUrl": "https://oliventvc.com",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "oshaughnessy-fellowship-2027",
+    "name": "O'Shaughnessy Fellowship",
+    "org": "O'Shaughnessy Ventures",
+    "type": "fellowship",
+    "summary": "One-year equity-free fellowship of up to $100,000 for individuals pursuing ambitious work in science, technology, engineering, art and media.",
+    "amount": "Up to $100,000",
+    "amountUsd": 100000,
+    "equity": "None",
+    "sectors": [],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "batch",
+    "status": "upcoming",
+    "deadline": "2027-02-15",
+    "opensAt": "2027-01-01",
+    "website": "https://www.osvfellowship.com/",
+    "applyUrl": "https://www.osvfellowship.com/",
+    "contacts": [],
+    "requirements": [
+      "Adults anywhere in the world",
+      "Teams apply through one main applicant",
+      "Venture-backed startups are directed to OSV's venture arm instead"
+    ],
+    "perks": [
+      "No equity taken",
+      "Introductions and advice",
+      "Remote; no need to move"
+    ],
+    "eligibilityNote": "Adults worldwide with any background.",
+    "source": "curated",
+    "sourceUrl": "https://www.osvfellowship.com/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "our-shared-ocean-project-awards",
+    "name": "Our Shared Ocean Direct Funded Project Awards 2026",
+    "org": "Marine Institute (Ireland) and Irish Aid",
+    "type": "grant",
+    "summary": "Grants for 12 to 18 month ocean, climate and blue economy projects led by organisations in Small Island Developing States.",
+    "amount": "Up to €150,000 (8 awards)",
+    "amountUsd": 165000,
+    "equity": "None",
+    "sectors": [
+      "climate",
+      "social-impact"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed",
+      "series-a",
+      "growth"
+    ],
+    "regions": [
+      "oceania",
+      "latam",
+      "africa",
+      "asia"
+    ],
+    "audience": [
+      "researchers",
+      "nonprofit"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-02-25",
+    "opensAt": null,
+    "website": "https://oursharedocean.ie/open-call/direct-funded-project-award/",
+    "applyUrl": "https://www.marine.ie/site-area/research-funding/research-funding/our-shared-ocean-direct-funding-project-awards-2026",
+    "contacts": [],
+    "requirements": [
+      "Lead partner is a public research body, university, NGO or non-profit in an eligible SIDS",
+      "Private companies cannot lead but may be subcontractors",
+      "At least 2-3 years of externally funded research activity",
+      "Submit through the Marine Institute RIMS system"
+    ],
+    "perks": [
+      "Up to €150,000 per project",
+      "Optional co-lead from a SIDS or Irish organisation"
+    ],
+    "eligibilityNote": "Research organisations and non-profits in Small Island Developing States; closes 25 February 2027 at 16:00 Irish time.",
+    "source": "curated",
+    "sourceUrl": "https://www.marine.ie/site-area/research-funding/research-funding/our-shared-ocean-direct-funding-project-awards-2026",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "paystand-impact-foundation-fund-2027",
+    "name": "Paystand Impact Foundation Fund 2027",
+    "org": "Paystand Impact Foundation",
+    "type": "grant",
+    "summary": "Grants and advisory support for nonprofits building Bitcoin-based circular economies in underserved communities.",
+    "amount": "$3,000 to $25,000",
+    "amountUsd": 25000,
+    "equity": "None",
+    "sectors": [
+      "web3",
+      "fintech",
+      "social-impact"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed",
+      "growth"
+    ],
+    "regions": [
+      "global"
+    ],
+    "audience": [
+      "nonprofit"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2026-12-31",
+    "opensAt": "2026-11-19",
+    "website": "https://www.paystand.org/grantapplication",
+    "applyUrl": "https://www.paystand.org/grantapplication",
+    "contacts": [],
+    "requirements": [
+      "Nonprofit organization",
+      "Project uses Bitcoin for a practical community purpose",
+      "One measurable result with a 12-month target"
+    ],
+    "perks": [
+      "One-on-one advisory and mentorship",
+      "Support from Paystand volunteers"
+    ],
+    "eligibilityNote": "Nonprofit organizations worldwide can apply, including projects less than a year old.",
+    "source": "curated",
+    "sourceUrl": "https://www.paystand.org/grants-terms-and-conditions",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "photonqboost-open-call-2",
+    "name": "PhotonQBoost Open Call OC2-2026",
+    "org": "PhotonQBoost",
+    "type": "grant",
+    "summary": "EU-funded support for European SMEs working with photonics or quantum technologies: pilots, solution development, training and matchmaking missions.",
+    "amount": "Up to €50K (pilots); up to €40K (solutions); up to €10K (training and services)",
+    "amountUsd": 58000,
+    "equity": "None",
+    "sectors": [
+      "deeptech",
+      "hardware"
+    ],
+    "stages": [
+      "seed",
+      "series-a",
+      "growth"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-01-19",
+    "opensAt": null,
+    "website": "https://photonqboost.eu/oc2-2026/",
+    "applyUrl": "https://photonqboost.eu/oc2-2026/",
+    "contacts": [],
+    "requirements": [
+      "SME registered in an EU state or Horizon Europe associated country",
+      "Established on or before 19 July 2026",
+      "Works in or integrates photonics or quantum technology"
+    ],
+    "perks": [
+      "Mentoring and coaching",
+      "Matchmaking missions in Lithuania and France"
+    ],
+    "eligibilityNote": "European SMEs in photonics or quantum, or integrating these technologies.",
+    "source": "curated",
+    "sourceUrl": "https://photonqboost.eu/oc2-2026/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "pragati-ai-for-impact-seed-grant",
+    "name": "Pragati AI for Impact Seed Grant",
+    "org": "the^delta with Meta",
+    "type": "grant",
+    "summary": "Grants for Indian non-profits to build and pilot AI solutions in livelihoods, skilling, health, agriculture and education, with mentorship.",
+    "amount": "Up to ₹1 crore",
+    "amountUsd": 115000,
+    "equity": "None",
+    "sectors": [
+      "ai",
+      "social-impact",
+      "edtech",
+      "health"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "india"
+    ],
+    "places": [
+      "IN"
+    ],
+    "audience": [
+      "nonprofit"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2026-12-28",
+    "opensAt": null,
+    "website": "https://thedelta.org.in/pragati/",
+    "applyUrl": "https://forms.thedelta.org.in/thedelta1/form/PT2/formperma/vA6IsJvWkbtNbt4mu3j2xflbS1qIaOc0XQtlrLaJry8",
+    "contacts": [],
+    "requirements": [
+      "Registered Indian non-profit (Trust, Section 8 company or Society), 1 to 10 years old",
+      "Annual budget of at least ₹1 crore",
+      "Working AI prototype, pilot or proof of concept",
+      "Solution must be non-commercial"
+    ],
+    "perks": [
+      "Grant of up to ₹1 crore",
+      "Technology mentorship",
+      "Possible follow-on scale grant of up to ₹2 crore by selection"
+    ],
+    "eligibilityNote": "Only registered Indian non-profits; for-profit startups cannot apply.",
+    "source": "curated",
+    "sourceUrl": "https://thedelta.org.in/pragati/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "preference-model-safety-fellowship",
+    "name": "Alignment & Safety Research Fellowship",
+    "org": "Preference Model",
+    "type": "fellowship",
+    "summary": "Paid research fellowship of at least 12 weeks in San Francisco on AI alignment and safety problems such as reward hacking, with a mentor and compute budget.",
+    "amount": "$15,400/month plus up to $10K/month compute",
+    "amountUsd": 46000,
+    "equity": "None",
+    "sectors": [
+      "ai",
+      "security"
+    ],
+    "stages": [
+      "idea"
+    ],
+    "regions": [
+      "us"
+    ],
+    "places": [
+      "US"
+    ],
+    "audience": [
+      "researchers"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-16",
+    "opensAt": null,
+    "website": "https://jobs.ashbyhq.com/Preference-Model/07bb70fd-6851-4991-9f09-266a4eb44fa4",
+    "applyUrl": "https://jobs.ashbyhq.com/Preference-Model/07bb70fd-6851-4991-9f09-266a4eb44fa4",
+    "contacts": [],
+    "requirements": [
+      "Authorized to work in the US (CPT/OPT accepted, no new visas)",
+      "Onsite in San Francisco",
+      "Cohorts start February 2027 or June 2027"
+    ],
+    "perks": [
+      "Compute up to $10,000 per month",
+      "Fellows may be considered for full-time roles"
+    ],
+    "eligibilityNote": "Researchers authorized to work in the US.",
+    "source": "curated",
+    "sourceUrl": "https://jobs.ashbyhq.com/Preference-Model/07bb70fd-6851-4991-9f09-266a4eb44fa4",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "progressive-ventures",
+    "name": "Progressive Ventures",
+    "org": "Progressive Ventures",
+    "type": "venture",
+    "summary": "Silicon Valley seed fund backing B2B AI founders, investing around accelerators such as Y Combinator, StartX and Berkeley SkyDeck before Demo Day.",
+    "amount": "$200K to $250K checks",
+    "amountUsd": 250000,
+    "equity": "Not published",
+    "sectors": [
+      "ai",
+      "b2b-saas"
+    ],
+    "stages": [
+      "seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "cadence": "always",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://progressive.vc",
+    "applyUrl": "https://progressive.decilehub.com/submit_your_company",
+    "contacts": [],
+    "requirements": [
+      "B2B AI startup at seed stage",
+      "The site looks for $500K to $1M ARR in the first year"
+    ],
+    "perks": [
+      "Access to the firm's founder and investor network"
+    ],
+    "eligibilityNote": "B2B AI founders; the fund focuses on Silicon Valley accelerator companies.",
+    "source": "curated",
+    "sourceUrl": "https://www.globenewswire.com/news-release/2026/11/18/3405461/0/en/progressive-ventures-closes-12-24-million-fund-i-to-back-b2b-ai-founders-before-demo-day.html",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "proveg-fast-track-to-impact",
+    "name": "ProVeg Incubator Fast-track To Impact",
+    "org": "ProVeg Incubator",
+    "type": "accelerator",
+    "summary": "Free, fully online program for alternative-protein companies, with tailored training, one-on-one mentoring and investor networking.",
+    "amount": "Free program; no cash stated",
+    "equity": "Not published",
+    "sectors": [
+      "climate",
+      "biotech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://proveg.org/incubator/programme/",
+    "applyUrl": "https://proveg.org/incubator/application/",
+    "contacts": [],
+    "requirements": [
+      "Registered company",
+      "At least a minimum viable alternative protein product"
+    ],
+    "perks": [
+      "One-on-one mentoring",
+      "Virtual investor and industry mixers",
+      "Demo Day pitch for top startups"
+    ],
+    "eligibilityNote": "Alternative-protein startups worldwide; applications are reviewed during scouting periods for cohorts twice a year.",
+    "source": "curated",
+    "sourceUrl": "https://proveg.org/incubator/application/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "qualcomm-make-in-africa",
+    "name": "Qualcomm Make in Africa Startup Mentorship Program 2027",
+    "org": "Qualcomm",
+    "type": "accelerator",
+    "summary": "An equity-free mentorship program for up to 10 early-stage African startups building hardware and connected-systems products, with engineering help, IP support and a stipend.",
+    "amount": "US$5,000 stipend plus up to US$5,000 patent reimbursement",
+    "amountUsd": 5000,
+    "equity": "None",
+    "sectors": [
+      "hardware",
+      "deeptech",
+      "ai",
+      "robotics"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "africa"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-24",
+    "opensAt": null,
+    "website": "https://www.qualcomm.com/company/locations/africa/qualcomm-make-in-africa",
+    "applyUrl": "https://www.qualcomm.com/company/locations/africa/qualcomm-make-in-africa",
+    "contacts": [],
+    "requirements": [
+      "Company registered with operations in Africa",
+      "Early-stage startup applying advanced connectivity and processing technology",
+      "Program runs April to October 2027"
+    ],
+    "perks": [
+      "1:1 mentoring from Qualcomm experts",
+      "$5,000 stipend on completing program requirements",
+      "Social Impact Fund grant for one startup",
+      "Patent filing reimbursement up to $5,000"
+    ],
+    "eligibilityNote": "Early-stage startups registered and operating in Africa.",
+    "source": "curated",
+    "sourceUrl": "https://www.qualcomm.com/company/locations/africa/qualcomm-make-in-africa",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "r-squared-ventures",
+    "name": "R-Squared Ventures pre-seed and seed fund",
+    "org": "R-Squared Ventures",
+    "type": "venture",
+    "summary": "California fund for B2B startups in vertical AI, regulated industries, data, deep tech and physical AI, mainly in the US and Israel.",
+    "amount": "$500K–$2M",
+    "amountUsd": 2000000,
+    "equity": "Not published",
+    "sectors": [
+      "ai",
+      "deeptech",
+      "b2b-saas"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "us",
+      "mena"
+    ],
+    "places": [
+      "US",
+      "IL"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://r2vc.com",
+    "applyUrl": "https://r2vc.com",
+    "contacts": [],
+    "requirements": [
+      "Pre-seed or seed stage",
+      "B2B company",
+      "Based in the US or Israel"
+    ],
+    "perks": [
+      "Help entering the US market",
+      "Operator and investor LP network"
+    ],
+    "eligibilityNote": "B2B founders in the US and Israel; pitches go to the founders inbox shown on the site.",
+    "source": "curated",
+    "sourceUrl": "https://r2vc.com",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "redbud-vc",
+    "name": "Redbud VC pre-seed investment",
+    "org": "Redbud VC",
+    "type": "venture",
+    "summary": "Missouri-based fund writing first and pre-seed checks to tech founders in any sector. No introduction needed.",
+    "amount": "Typically $250K–$500K",
+    "amountUsd": 500000,
+    "equity": "Not published",
+    "sectors": [],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://redbud.vc",
+    "applyUrl": "https://redbud.vc/pitch",
+    "contacts": [],
+    "requirements": [
+      "First check to pre-seed round",
+      "Tech company",
+      "No warm intro required"
+    ],
+    "perks": [
+      "Decision in 3 weeks or less",
+      "Operator support and introductions"
+    ],
+    "eligibilityNote": "Open to founders anywhere, with the strongest network in the US Midwest.",
+    "source": "curated",
+    "sourceUrl": "https://redbud.vc/latest/how-to-raise-a-first-check",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "right-side-capital",
+    "name": "Right Side Capital pre-seed investment",
+    "org": "Right Side Capital Management",
+    "type": "venture",
+    "summary": "Quantitative pre-seed investor for US and Canadian startups with early revenue. Writes $150K to $300K checks and usually answers in about a week.",
+    "amount": "$150K–$300K",
+    "amountUsd": 300000,
+    "equity": "Negotiated",
+    "sectors": [],
+    "stages": [
+      "pre-seed"
+    ],
+    "regions": [
+      "us",
+      "canada"
+    ],
+    "places": [
+      "US",
+      "CA"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.rightsidecapital.com",
+    "applyUrl": "https://www.rightsidecapital.com/submit",
+    "contacts": [],
+    "requirements": [
+      "US or Canadian startup with a revenue-generating product",
+      "Typical MRR of $5K to $30K or more",
+      "Round size of $1M or less and valuation of $6M or less",
+      "At least one founder full time"
+    ],
+    "perks": [
+      "Yes or no in about a week",
+      "Introductions to later-stage investors",
+      "Sales and marketing support"
+    ],
+    "eligibilityNote": "US and Canadian founders raising small rounds, typically with early revenue.",
+    "source": "curated",
+    "sourceUrl": "https://www.rightsidecapital.com/faq",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "rji-fellowship",
+    "name": "RJI Professional Innovation Fellowships 2027-28",
+    "org": "Reynolds Journalism Institute",
+    "type": "fellowship",
+    "summary": "Eight-month remote fellowship to build a free tool or resource that helps journalists and newsrooms. Individual, institutional and emerging technology tracks.",
+    "amount": "$75K; $100K emerging technology track",
+    "amountUsd": 100000,
+    "equity": "None",
+    "sectors": [
+      "ai",
+      "social-impact"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-08",
+    "opensAt": null,
+    "website": "https://rjionline.org/about-rji-fellowships/",
+    "applyUrl": "https://rji.submittable.com/submit",
+    "contacts": [],
+    "requirements": [
+      "Project must be built and launched within the fellowship",
+      "The result must be free, accessible and open source for journalists"
+    ],
+    "perks": [
+      "Stipend paid in three payments",
+      "Travel to RJI covered"
+    ],
+    "eligibilityNote": "Open to anyone anywhere; no age, background or journalism job required.",
+    "source": "curated",
+    "sourceUrl": "https://rjionline.org/about-rji-fellowships/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "road-to-sweat",
+    "name": "Road to SWEAT 2027",
+    "org": "SWEAT Africa",
+    "type": "grant",
+    "summary": "A free-to-enter pitch competition for pre-seed and seed startups from anywhere, with online heats and finals at the SWEAT Africa festival in Stellenbosch, South Africa.",
+    "amount": "Share of up to R1,000,000 prize pool (estimate)",
+    "equity": "Not published",
+    "sectors": [],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global",
+      "africa"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-22",
+    "opensAt": null,
+    "website": "https://sweat.africa",
+    "applyUrl": "https://sweat.africa/apply-to-pitch",
+    "contacts": [],
+    "requirements": [
+      "Under US$1.2M equity raised and under US$750,000 revenue in the last 12 months",
+      "Founders and team own at least 50%",
+      "At least one proof point such as a paying customer",
+      "Raising now or within 12 months"
+    ],
+    "perks": [
+      "Top 100 pitch in online heats",
+      "Five Grand Finalists pitch privately to investors",
+      "Two free tickets for each of 15 semi-finalists"
+    ],
+    "eligibilityNote": "Pre-seed or seed companies from any country; semi-finalists cover their own travel and accommodation.",
+    "source": "curated",
+    "sourceUrl": "https://sweat.africa/apply-to-pitch",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "scale-asia-ventures",
+    "name": "Scale Asia Ventures (SAV)",
+    "org": "Scale Asia Ventures",
+    "type": "venture",
+    "summary": "Silicon Valley venture firm investing from pre-seed in enterprise AI startups and connecting them with corporate partners in Asia.",
+    "amount": "$100K to $1M early-stage checks",
+    "amountUsd": 1000000,
+    "equity": "Not published",
+    "sectors": [
+      "ai",
+      "b2b-saas",
+      "biotech",
+      "deeptech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "global",
+      "us",
+      "asia"
+    ],
+    "cadence": "always",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.sav.vc",
+    "applyUrl": "https://www.sav.vc/contact",
+    "contacts": [],
+    "requirements": [
+      "Enterprise-focused AI startup",
+      "Early Stage Fund covers pre-seed to Series A"
+    ],
+    "perks": [
+      "Introductions to strategic partners in Japan, Korea and elsewhere in Asia"
+    ],
+    "eligibilityNote": "Early-stage enterprise AI and frontier technology startups.",
+    "source": "curated",
+    "sourceUrl": "https://www.sav.vc",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "seaworthy-ocean-enterprise-studio-incubator",
+    "name": "Continuum Ocean Enterprise Studio & Incubator",
+    "org": "Seaworthy Collective",
+    "type": "accelerator",
+    "summary": "3-month program for US founders building ocean data technologies and services, for existing early-stage startups and aspiring founders. NOAA scholarships cover the cost.",
+    "amount": "No-cost program (scholarship valued at $25,000, not cash)",
+    "equity": "None",
+    "sectors": [
+      "climate",
+      "deeptech"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "places": [
+      "US"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-20",
+    "opensAt": null,
+    "website": "https://www.seaworthycollective.com/seachange",
+    "applyUrl": "https://www.f6s.com/seaworthy-collective-startup-studio-c8/apply",
+    "contacts": [],
+    "requirements": [
+      "US-based",
+      "Ocean data technology or service",
+      "Separate application for aspiring founders"
+    ],
+    "perks": [
+      "NOAA supported scholarship",
+      "Tailored support and network connections"
+    ],
+    "eligibilityNote": "US-based early-stage ocean data startups and aspiring founders.",
+    "source": "curated",
+    "sourceUrl": "https://www.seaworthycollective.com/seachange",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "siddaganga-tbi-nidhi-itbi-ignition-grant",
+    "name": "DST NIDHI-iTBI Ignition Grant (Siddaganga TBI)",
+    "org": "Siddaganga Incubation Foundation",
+    "type": "grant",
+    "summary": "Seed grant for innovators and early startups in India to build a physical product prototype, hosted at SIT Tumkur.",
+    "amount": "Up to ₹5 lakh",
+    "amountUsd": 5800,
+    "equity": "Not published",
+    "sectors": [
+      "deeptech",
+      "hardware",
+      "health"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "india"
+    ],
+    "places": [
+      "IN"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2026-12-25",
+    "opensAt": null,
+    "website": "https://www.siddagangatbi.com/dst_nidhi_itbi.php",
+    "applyUrl": "https://forms.gle/xjWsyhDxJVK2Jxqq5",
+    "contacts": [],
+    "requirements": [
+      "Indian citizen aged 18 or older",
+      "Prototype must be a physical product; pure software, app and service projects are not considered",
+      "A startup must be under 2 years old, 51% Indian-held, with turnover under ₹25 lakh"
+    ],
+    "perks": [
+      "Grant for a 12 to 14 month prototype",
+      "IP vests with the innovator or startup"
+    ],
+    "eligibilityNote": "Individual Indian innovators or founders of early startups; focus on agriculture, healthcare, food processing and critical minerals.",
+    "source": "curated",
+    "sourceUrl": "https://www.siddagangatbi.com/dst_nidhi_itbi.php",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "siic-iit-kanpur-5g-6g-coe-cohort-2",
+    "name": "5G/6G Centre of Excellence Cohort 2",
+    "org": "SIIC, IIT Kanpur",
+    "type": "grant",
+    "summary": "Fellowship and prototype grants for founders building 5G and 6G solutions in Uttar Pradesh, backed by the state's startup policy.",
+    "amount": "EiR fellowship up to ₹4 lakh; MVP grant up to ₹6 lakh",
+    "amountUsd": 7000,
+    "equity": "Not published",
+    "sectors": [
+      "deeptech",
+      "hardware",
+      "ai"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "india"
+    ],
+    "places": [
+      "IN"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2026-12-30",
+    "opensAt": null,
+    "website": "https://program.siicincubator.com/programs/apply/5g61833/5g6g-center-of-excellence-coe-cohort-2",
+    "applyUrl": "https://program.siicincubator.com/programs/apply/5g61833/5g6g-center-of-excellence-coe-cohort-2",
+    "contacts": [],
+    "requirements": [
+      "Incorporated startups should be registered in Uttar Pradesh",
+      "EiR applicants need a concept note and must register a company in Uttar Pradesh within 60 days of fund sanction",
+      "MVP grant applicants need a working prototype"
+    ],
+    "perks": [
+      "Grant or fellowship funding",
+      "Incubation at IIT Kanpur"
+    ],
+    "eligibilityNote": "Founders and startups in Uttar Pradesh working on 5G/6G and related uses.",
+    "source": "curated",
+    "sourceUrl": "https://program.siicincubator.com/programs/apply/5g61833/5g6g-center-of-excellence-coe-cohort-2",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "solana-builder-program",
+    "name": "Solana Builder Program",
+    "org": "Solana",
+    "type": "grant",
+    "summary": "Support for founders building one of the ideas on Solana's Request for Startups page: grants, go-to-market help, builder tools, hiring help and credits.",
+    "amount": "Not published",
+    "equity": "Not published",
+    "sectors": [
+      "web3",
+      "ai",
+      "fintech",
+      "consumer",
+      "security"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "always",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://solana.com/request-for-startups",
+    "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLScOeyOQcW2VK271z9EexZXk3xuEkBpKSALLTc4IP4Fd4A-a7g/viewform",
+    "contacts": [],
+    "requirements": [
+      "Build one of the startup requests on Solana",
+      "Apply once you have something to show"
+    ],
+    "perks": [
+      "Grants",
+      "Go-to-market support",
+      "Builder tools, hiring help and credits"
+    ],
+    "eligibilityNote": "Open to builders with early work on Solana; no deadline is published.",
+    "source": "curated",
+    "sourceUrl": "https://solana.com/request-for-startups.md",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "solana-mobile-builder-grants",
+    "name": "Solana Mobile Builder Grants",
+    "org": "Solana Mobile",
+    "type": "grant",
+    "summary": "Milestone-based grants for teams building mobile-first Android apps and infrastructure that use the Solana Mobile Stack.",
+    "amount": "Not published",
+    "equity": "Not published",
+    "sectors": [
+      "web3",
+      "consumer",
+      "devtools"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "always",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://solanamobile.com/grants",
+    "applyUrl": "https://airtable.com/appw7jfRXG6Joia2b/pagGNMPX6qleBYHNp/form",
+    "contacts": [],
+    "requirements": [
+      "Mobile-first Android experience",
+      "Uses the Solana Mobile Stack",
+      "Milestone plan and detailed budget"
+    ],
+    "perks": [
+      "Milestone-based funding",
+      "Technical guidance",
+      "Co-marketing and launch support"
+    ],
+    "eligibilityNote": "Open to any individual, team or organisation building for Solana Mobile.",
+    "source": "curated",
+    "sourceUrl": "https://solanamobile.com/grants",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "starknet-growth-grants",
+    "name": "Starknet Growth Grants",
+    "org": "Starknet Foundation",
+    "type": "grant",
+    "summary": "Non-dilutive grants for later-stage teams with a live product and real usage that are building on Starknet.",
+    "amount": "Up to $1M in STRK",
+    "amountUsd": 1000000,
+    "equity": "None",
+    "sectors": [
+      "web3"
+    ],
+    "stages": [
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.starknet.io/grants/growth-grants/",
+    "applyUrl": "https://www.starknet.io/grants/growth-grants/",
+    "contacts": [],
+    "requirements": [
+      "Live, reliable product with significant onchain usage",
+      "Active involvement in the Starknet community",
+      "Plan showing use of the grant within three months"
+    ],
+    "perks": [
+      "Responses in about a month",
+      "Support and guidance from Starknet Foundation"
+    ],
+    "eligibilityNote": "Teams with an established product in the Starknet ecosystem.",
+    "source": "curated",
+    "sourceUrl": "https://www.starknet.io/grants/growth-grants/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "startupbootcamp-india-sprint2frontier",
+    "name": "Sprint2Frontier (Launch Acceleration Program 2027)",
+    "org": "Startupbootcamp India",
+    "type": "accelerator",
+    "summary": "A 12-week accelerator from February 2027 for pre-Series A startups in deep tech, defence and aerospace, climate and enterprise AI.",
+    "amount": "Up to ₹5 crore in strategic funding",
+    "amountUsd": 575000,
+    "equity": "Not published",
+    "sectors": [
+      "deeptech",
+      "defense",
+      "climate",
+      "ai"
+    ],
+    "stages": [
+      "seed"
+    ],
+    "regions": [
+      "india"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2026-12-31",
+    "opensAt": null,
+    "website": "https://www.startupbootcamp.in/programs/sbc-sprint-2-launch-acceleration-program-2027",
+    "applyUrl": "https://www.startupbootcamp.in/programs/sbc-sprint-2-launch-acceleration-program-2027",
+    "contacts": [],
+    "requirements": [
+      "Pre-Series A startup",
+      "Tested or proven technology, ideally above TRL 6",
+      "At least two committed team members take part"
+    ],
+    "perks": [
+      "Investor and client matchmaking",
+      "Mentors",
+      "Impact Day with investors and corporates"
+    ],
+    "eligibilityNote": "Pre-Series A startups with validated technology; bootstrapped and funded companies are both eligible.",
+    "source": "curated",
+    "sourceUrl": "https://www.startupbootcamp.in/programs/sbc-sprint-2-launch-acceleration-program-2027",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "startups-exchange-startsmart-cee",
+    "name": "Startups Exchange (Go2Sweden and Go2Berlin)",
+    "org": "StartSmart CEE",
+    "type": "accelerator",
+    "summary": "PARP co-funded accelerator that helps Polish growth-stage startups enter Sweden (climate and health) or Germany (life sciences and robotics), with a support package including a small equity-free grant.",
+    "amount": "PLN 100,000 package incl. PLN 20,000 grant",
+    "amountUsd": 5500,
+    "equity": "None",
+    "sectors": [
+      "climate",
+      "health",
+      "biotech",
+      "robotics",
+      "ai"
+    ],
+    "stages": [
+      "seed",
+      "growth"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "places": [
+      "PL"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-01-18",
+    "opensAt": null,
+    "website": "https://startsmartcee.org/startups/the-startups-exchange-program/",
+    "applyUrl": "https://startsmartcee.org/industries/sweden/",
+    "contacts": [],
+    "requirements": [
+      "Registered in Poland, up to 5 years old, micro or small enterprise",
+      "Validated product with sales or customer pilots",
+      "English-fluent team, two founders travel",
+      "Sector must match the Sweden or Berlin track"
+    ],
+    "perks": [
+      "PLN 20,000 net equity-free grant",
+      "Travel, accommodation and conference passes for two",
+      "20 hours of 1:1 mentoring and pitch coaching",
+      "Curated meetings and investor exposure"
+    ],
+    "eligibilityNote": "Polish growth-stage startups; Go2Sweden covers climate and health, Go2Berlin covers life sciences, biotech and robotics.",
+    "source": "curated",
+    "sourceUrl": "https://startsmartcee.org/industries/sweden/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "stpi-finglobe-open-challenge-programme-3",
+    "name": "FinGlobe Open Challenge Programme (OCP) 3.0",
+    "org": "STPI FinGlobe CoE",
+    "type": "accelerator",
+    "summary": "Incubation at GIFT City for Indian fintech startups, with workspace, mentoring, access to payment APIs and sandbox facilities, and seed funding assistance subject to approval.",
+    "amount": "Not published",
+    "equity": "Not published",
+    "sectors": [
+      "fintech"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "india"
+    ],
+    "places": [
+      "IN"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2026-12-25",
+    "opensAt": null,
+    "website": "https://gandhinagar.stpi.in/en/whats-new/build-future-finance-apply-finglobe-ocp-30",
+    "applyUrl": "https://sayuj.net/apply-contest/finglobe-ocp3",
+    "contacts": [],
+    "requirements": [
+      "Indian startup",
+      "Building in FinTech, TechFin or financial services, including banking, payments, lending, trading, remittance or RegTech"
+    ],
+    "perks": [
+      "Plug-and-play incubation space",
+      "Mentorship",
+      "APIs, payment gateway and sandbox access",
+      "Seed funding assistance, subject to approval"
+    ],
+    "eligibilityNote": "Indian startups in fintech and allied areas.",
+    "source": "curated",
+    "sourceUrl": "https://gandhinagar.stpi.in/en/whats-new/build-future-finance-apply-finglobe-ocp-30",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "substance-first-check",
+    "name": "Substance first-check partnership",
+    "org": "Substance",
+    "type": "venture",
+    "summary": "$300K first check for experienced operators starting their first company, with up to 12 months of one-on-one help to reach a seed round.",
+    "amount": "$300K",
+    "amountUsd": 300000,
+    "equity": "SAFE",
+    "sectors": [
+      "ai",
+      "robotics",
+      "devtools",
+      "b2b-saas"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "places": [
+      "US"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://substance.fund",
+    "applyUrl": "https://substance.fund/apply",
+    "contacts": [],
+    "requirements": [
+      "US-based company and founders",
+      "At least one technical founder",
+      "A specific problem you have seen in your own work"
+    ],
+    "perks": [
+      "$300K on a post-money SAFE at a $5M cap",
+      "Up to 12 months of hands-on support",
+      "Seed fundraising help"
+    ],
+    "eligibilityNote": "Experienced operators in the US, solo founders included.",
+    "source": "curated",
+    "sourceUrl": "https://substance.fund/apply",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "tenwest-ideafunding",
+    "name": "IdeaFunding Pitch Competition 2027",
+    "org": "Startup Tucson and University of Arizona Center for Innovation (TENWEST)",
+    "type": "grant",
+    "summary": "A pitch competition for early-stage Arizona companies with more than $50,000 in non-dilutive prizes, mentoring and pitch training.",
+    "amount": "$50,000+ prize pool; top awards $10,000",
+    "amountUsd": 10000,
+    "equity": "None",
+    "sectors": [],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "places": [
+      "US"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-19",
+    "opensAt": null,
+    "website": "https://www.tenwest.com/ideafunding",
+    "applyUrl": "https://www.tenwest.com/ideafunding",
+    "contacts": [],
+    "requirements": [
+      "Company primarily based in Arizona",
+      "No more than 10 full-time employees",
+      "Revenue and outside funding under the track limits",
+      "Pitch deck of no more than 12 slides"
+    ],
+    "perks": [
+      "At least $1,000 for every company pitching at the final showcase",
+      "One year of UACI incubation for Catalyst and Vision Award winners",
+      "Mentorship and pitch training"
+    ],
+    "eligibilityNote": "Arizona-based early-stage ventures in the Tech & Science or Main Street, Consumer & Community tracks.",
+    "source": "curated",
+    "sourceUrl": "https://www.tenwest.com/s/IdeaFunding-2027-Pitch-Competition-Training-Schedule.pdf",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "thuringen-fue-individuell",
+    "name": "Thüringen FuE individuell (FTI-Thüringen TECHNOLOGIE)",
+    "org": "Thüringer Aufbaubank (State of Thuringia)",
+    "type": "grant",
+    "summary": "Grant for a single company's R&D project carried out in Thuringia, Germany.",
+    "amount": "Up to €1M per project",
+    "amountUsd": 1075000,
+    "equity": "None",
+    "sectors": [
+      "deeptech"
+    ],
+    "stages": [
+      "seed",
+      "series-a",
+      "growth"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "places": [
+      "DE"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.aufbaubank.de/Foerderprogramme/FTI-Thueringen-TECHNOLOGIE",
+    "applyUrl": "https://www.aufbaubank.de/Foerderprogramme/FTI-Thueringen-TECHNOLOGIE",
+    "contacts": [],
+    "requirements": [
+      "Project carried out in Thuringia and matching one of the state's innovation fields",
+      "Must reach minimum scores on innovation and commercial potential",
+      "Apply through the Thüringer Förderportal"
+    ],
+    "perks": [
+      "Non-repayable grant"
+    ],
+    "eligibilityNote": "Companies with R&D projects in Thuringia; applications can be filed continuously under a guideline that currently runs to 30 June 2027.",
+    "source": "curated",
+    "sourceUrl": "https://dokumente.aufbaubank.de/11152-FTI-Thueringen-TECHNOLOGIE-Richtlinie.pdf",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "untethered-ventures",
+    "name": "Untethered Ventures",
+    "org": "Untethered Ventures",
+    "type": "venture",
+    "summary": "Venture fund based in Athens and San Francisco backing startups that apply AI and frontier technology to healthcare and life sciences, from pre-seed to Series A.",
+    "amount": "€500K to €2.5M first checks",
+    "amountUsd": 2900000,
+    "equity": "Not published",
+    "sectors": [
+      "health",
+      "biotech",
+      "ai"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "europe",
+      "us"
+    ],
+    "cadence": "always",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://untethered.ventures",
+    "applyUrl": "https://untethered.ventures/contact",
+    "contacts": [],
+    "requirements": [
+      "Healthcare or life sciences startup using AI or frontier technology",
+      "Pre-seed to Series A"
+    ],
+    "perks": [
+      "Network of clinicians, health systems and customers"
+    ],
+    "eligibilityNote": "Early-stage healthcare and life sciences founders, mainly linking the US and Europe.",
+    "source": "curated",
+    "sourceUrl": "https://www.prnewswire.com/news-releases/untethered-ventures-launches-a-40-million-fund-to-back-tech-companies-forging-the-future-of-human-health-302957017.html",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "venture-kick",
+    "name": "Venture Kick",
+    "org": "Venture Kick",
+    "type": "grant",
+    "summary": "Three-stage funding for pre-incorporation startups linked to Swiss universities: a CHF 10,000 grant, then convertible loans of CHF 40,000 and CHF 100,000, won at jury pitches.",
+    "amount": "Up to CHF 150,000 (CHF 10K grant plus convertible loans)",
+    "amountUsd": 185000,
+    "equity": "Negotiated",
+    "sectors": [
+      "deeptech"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "europe"
+    ],
+    "places": [
+      "CH"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.venturekick.ch",
+    "applyUrl": "https://www.venturekick.ch/getthekick",
+    "contacts": [],
+    "requirements": [
+      "Founder currently or recently (within 6 months) affiliated with a Swiss academic institution",
+      "Company will be established in Switzerland",
+      "No employees or commercial revenue yet",
+      "No professional investor funding"
+    ],
+    "perks": [
+      "Kickers camps and business development support",
+      "Possible CHF 150,000 InnoBooster grant after stage 2",
+      "Access to up to CHF 850,000 from Kickfund after stage 3"
+    ],
+    "eligibilityNote": "Swiss academic startups that have not launched their company yet.",
+    "source": "curated",
+    "sourceUrl": "https://www.venturekick.ch/getthekick",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "venturewell-e-team",
+    "name": "E-Team Program",
+    "org": "VentureWell",
+    "type": "accelerator",
+    "summary": "Staged program for US student invention teams with a social, health or environmental impact, combining non-dilutive grants with training and mentoring.",
+    "amount": "Up to $25,000 in grants",
+    "amountUsd": 25000,
+    "equity": "None",
+    "sectors": [
+      "climate",
+      "health",
+      "hardware",
+      "social-impact"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "places": [
+      "US"
+    ],
+    "audience": [
+      "students"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-25",
+    "opensAt": null,
+    "website": "https://venturewell.org/e-team-program/",
+    "applyUrl": "https://venturewell.org/e-team-program/",
+    "contacts": [],
+    "requirements": [
+      "Team of two or more students with a faculty advisor",
+      "Enrolled at a US-based institution",
+      "Science or engineering based invention"
+    ],
+    "perks": [
+      "$5,000 at the Pioneer stage and $20,000 at Propel",
+      "Training workshops and mentoring"
+    ],
+    "eligibilityNote": "Student teams at US institutions; new teams start at the Pioneer stage.",
+    "source": "curated",
+    "sourceUrl": "https://venturewell.org/e-team-program/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "venturise-2027",
+    "name": "VentuRISE'27",
+    "org": "Government of Karnataka with TiE Bangalore",
+    "type": "grant",
+    "summary": "A global startup competition in electronics, aerospace and defence, and clean mobility, with US$300,000 in total prize money. Finalists pitch in Bengaluru in April 2027.",
+    "amount": "US$300K total prize pool",
+    "equity": "Not published",
+    "sectors": [
+      "hardware",
+      "deeptech",
+      "defense",
+      "climate"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "global",
+      "india"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2026-12-31",
+    "opensAt": null,
+    "website": "https://bangalore.tie.org/venturise.php",
+    "applyUrl": "https://www.f6s.com/venturise-2027/apply",
+    "contacts": [],
+    "requirements": [
+      "Startup working in ESDM, aerospace and defence, or auto and clean mobility",
+      "At least a working prototype",
+      "Shortlisted startups pitch in person in Bengaluru, 20-22 April 2027"
+    ],
+    "perks": [
+      "Share of the prize pool",
+      "Investor and corporate 1:1 meetings",
+      "Mentoring",
+      "Free to apply"
+    ],
+    "eligibilityNote": "Startups from any country with a working prototype in one of the three tracks.",
+    "source": "curated",
+    "sourceUrl": "https://bangalore.tie.org/venturise.php",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "wa-commercialisation-bridge-grant",
+    "name": "Commercialisation Bridge Grant (Round 4)",
+    "org": "Government of Western Australia",
+    "type": "grant",
+    "summary": "Competitive matching grant for Western Australian startups and small businesses to move an existing innovation from early commercialisation towards scale.",
+    "amount": "A$50,000 to A$250,000",
+    "amountUsd": 165000,
+    "equity": "None",
+    "sectors": [],
+    "stages": [
+      "seed",
+      "series-a"
+    ],
+    "regions": [
+      "oceania"
+    ],
+    "places": [
+      "AU"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-02-09",
+    "opensAt": "2026-12-08",
+    "website": "https://www.wa.gov.au/government/publications/commercialisation-bridge-grant-application-information",
+    "applyUrl": "https://www.wa.gov.au/government/publications/commercialisation-bridge-grant-application-information",
+    "contacts": [],
+    "requirements": [
+      "WA-registered business with 1 to 50 people",
+      "Innovation is post-revenue or post-production",
+      "Trading for at least six months with no significant capital raised",
+      "Cash co-contribution of 25% or 35% of project costs"
+    ],
+    "perks": [
+      "Lower matching for regional, First Nations and female-founded businesses"
+    ],
+    "eligibilityNote": "Post-revenue startups and small businesses based in Western Australia can apply.",
+    "source": "curated",
+    "sourceUrl": "https://www.wa.gov.au/system/files/2026-12/cbg_round_4_guidelines.pdf",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "wri-prize-for-cities",
+    "name": "WRI Ross Center Prize for Cities 2027-2028",
+    "org": "World Resources Institute",
+    "type": "grant",
+    "summary": "Competition award for proven projects that make cities more sustainable and inclusive. One $250,000 grand prize and four $25,000 finalist awards.",
+    "amount": "$250,000 grand prize; $25,000 for finalists",
+    "amountUsd": 250000,
+    "equity": "None",
+    "sectors": [
+      "climate",
+      "social-impact"
+    ],
+    "stages": [
+      "seed",
+      "growth"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rounds",
+    "status": "open",
+    "deadline": "2027-01-13",
+    "opensAt": null,
+    "website": "https://prizeforcities.org/",
+    "applyUrl": "https://prizeforcities.org/apply",
+    "contacts": [],
+    "requirements": [
+      "An existing project with impact on a city",
+      "Businesses, NGOs, community groups, local governments and collaborations may apply"
+    ],
+    "perks": [
+      "International media exposure and a jury of urban experts",
+      "Network of urban changemakers"
+    ],
+    "eligibilityNote": "Organisations of any sector with a proven urban project.",
+    "source": "curated",
+    "sourceUrl": "https://prizeforcities.org/",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  },
+  {
+    "slug": "xfund",
+    "name": "Xfund",
+    "org": "Xfund",
+    "type": "venture",
+    "summary": "Early-stage VC firm investing at pre-seed and seed from its $120M Xfund 3, open to all founders.",
+    "amount": "$120M fund; check size not published",
+    "equity": "Not published",
+    "sectors": [],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.xfund.com/pitch",
+    "applyUrl": "https://www.xfund.com/pitch",
+    "contacts": [],
+    "requirements": [
+      "Pre-seed or seed stage company"
+    ],
+    "perks": [
+      "Network of investors and experts"
+    ],
+    "eligibilityNote": "Open to everyone, not only university founders.",
+    "source": "curated",
+    "sourceUrl": "https://www.xfund.com/pitch",
+    "lastVerified": "2026-12-23",
+    "addedAt": "2026-12-23"
+  }
+]

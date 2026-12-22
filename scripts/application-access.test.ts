@@ -4,7 +4,7 @@ import test from "node:test";
 import { getApplicationAccess, getSavedApplication, saveApplication } from "../src/lib/application-access";
 import { CompanySchema, type Draft } from "../src/lib/auto-apply";
 import { getSql } from "../src/lib/db";
-import { LIFETIME, MONTHLY } from "../src/lib/credit-packs";
+import { FREE_MONTHLY, LIFETIME, MONTHLY } from "../src/lib/credit-packs";
 import { SITE } from "../src/lib/site";
 import { localPostgres } from "./test-postgres";
 
@@ -16,6 +16,7 @@ delete process.env.PRO_EMAILS;
 test("unavailable storage cannot grant free drafts or debit credits", async () => {
   const access = await getApplicationAccess("nobody@example.invalid");
   assert.equal(access.available, false);
+  assert.equal(access.freeRemaining, 0);
   assert.equal(access.allowed, false);
   assert.equal(access.requiresCredit, false);
 });
@@ -60,13 +61,23 @@ test("draft access and billing transactions", async (t) => {
   const buy = (user: string, credits: number) =>
     sql`insert into credit_purchases(payment_id,user_email,credits) values(${randomUUID()},${user},${credits})`;
 
-  await t.test("parallel first requests save exactly one free program and allow its revision", async () => {
-    assert.equal((await getApplicationAccess(email)).free, true);
-    const results = await Promise.all([save("one"), save("two", { email: email.toUpperCase() })]);
-    assert.equal(results.filter((row) => row.saved).length, 1);
-    const { freeSlug } = await getApplicationAccess(email);
+  await t.test("five distinct free programs per account, including concurrent and aliased requests", async () => {
+    const fresh = await getApplicationAccess(email);
+    assert.deepEqual([fresh.free, fresh.limit, fresh.freeUsed, fresh.freeRemaining], [true, 0, 0, 5]);
+    const canonical = "birac-big-biotechnology-ignition-grant";
+    const duplicate = await Promise.all([
+      save(canonical),
+      save("biotechnology-ignition-grant-scheme", { email: email.toUpperCase() }),
+    ]);
+    assert.ok(duplicate.every((row) => row.saved && row.free));
+    assert.equal((await getApplicationAccess(email)).freeUsed, 1);
+    const results = await Promise.all(Array.from({ length: FREE_MONTHLY + 1 }, (_, i) =>
+      save("draft-" + i, { email: i % 2 ? email : email.toUpperCase() })));
+    assert.equal(results.filter((row) => row.saved).length, FREE_MONTHLY - 1);
+    const { freeSlug, freeUsed, freeRemaining, allowed } = await getApplicationAccess(email, "another");
     assert.ok(freeSlug);
-    assert.equal((await getApplicationAccess(email, "another")).allowed, false);
+    assert.deepEqual([freeUsed, freeRemaining, allowed], [5, 0, false]);
+    assert.equal((await getApplicationAccess(email, canonical)).free, true);
     const revision = {
       ...profile,
       traction: "6 users",
@@ -83,6 +94,21 @@ test("draft access and billing transactions", async (t) => {
       status: "needs_input",
     });
     assert.equal(await getSavedApplication(proEmail, freeSlug), null);
+    assert.equal((await getApplicationAccess(email)).freeUsed, FREE_MONTHLY);
+  });
+
+  await t.test("each free slot reopens 30 days after creation and revisions never restart the clock", async () => {
+    const canonical = "birac-big-biotechnology-ignition-grant";
+    await sql`update applications set created_at=now() - interval '29 days 23 hours'
+      where user_email=${email} and program_slug=${canonical}`;
+    assert.equal((await getApplicationAccess(email)).freeRemaining, 0);
+    await sql`update applications set created_at=now() - interval '30 days'
+      where user_email=${email} and program_slug=${canonical}`;
+    assert.equal((await save(canonical)).saved, true);
+    const reopened = await getApplicationAccess(email, canonical);
+    assert.deepEqual([reopened.free, reopened.freeUsed, reopened.freeRemaining], [true, 4, 1]);
+    assert.equal((await save("next")).free, true);
+    assert.equal((await save("extra")).saved, false);
   });
 
   await t.test("paid drafts need explicit consent, failed saves cost nothing, revisions are free", async () => {
@@ -116,7 +142,8 @@ test("draft access and billing transactions", async (t) => {
     assert.equal(active.credits, 15);
     await sql`update lifetime_purchases set refunded=true where user_email=${lifetimeEmail}`;
     const revoked = await getApplicationAccess(lifetimeEmail);
-    assert.ok(!revoked.lifetime && revoked.requiresCredit);
+    assert.ok(!revoked.lifetime && revoked.free && !revoked.requiresCredit);
+    assert.equal(revoked.freeRemaining, FREE_MONTHLY - 1);
     assert.equal((await save("program-1", owner)).saved, true);
     assert.equal((await getApplicationAccess(lifetimeEmail)).credits, 15);
   });
@@ -141,7 +168,8 @@ test("draft access and billing transactions", async (t) => {
       sql`update subscriptions set refunded=false, paid_until=now() - interval '4 days' where user_email=${monthlyEmail}`]) {
       await change;
       const ended = await getApplicationAccess(monthlyEmail);
-      assert.ok(!ended.monthly && !ended.allowed && ended.limit === 0);
+      assert.ok(!ended.monthly && ended.free && ended.limit === 0);
+      assert.equal(ended.freeRemaining, FREE_MONTHLY);
     }
   });
 

@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { auth } from "@/auth";
 import { getApplicationAccess, getSavedApplication } from "@/lib/application-access";
+import { contactTier, programForViewer } from "@/lib/program-contacts";
 import { getProgram, getProgramCards } from "@/lib/programs";
 import { getCompanyProfile } from "@/lib/company-profile";
 import { Workspace } from "./workspace";
@@ -47,6 +48,12 @@ async function Gate({ searchParams }: { searchParams: PageProps<"/auto-apply">["
     getCompanyProfile(email).catch(() => null),
   ]);
 
+  const tier = contactTier(access);
+  // Keep a founder’s saved text when their subscription ends, without sending the directory address.
+  const edits = saved?.draft.edits;
+  const visibleSaved = saved && edits?.partner && tier === "free"
+    ? { ...saved, draft: { ...saved.draft, edits: { ...edits, partner: undefined } } }
+    : saved;
   const now = new Date();
   const ended = !!program && programPhase(program, now).phase === "ended";
   return (
@@ -58,8 +65,8 @@ async function Gate({ searchParams }: { searchParams: PageProps<"/auto-apply">["
       initialCompany={company}
       key={email + ":" + slug}
       access={access}
-      saved={saved}
-      program={program ?? null}
+      saved={visibleSaved}
+      program={program ? programForViewer(program, tier) : null}
       options={cards.filter((c) => c.slug === slug || programPhase(c, now).phase !== "ended")
         .map((c) => ({ slug: c.slug, name: c.name, type: c.type }))}
     />

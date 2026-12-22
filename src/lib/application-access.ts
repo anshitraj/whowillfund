@@ -1,6 +1,6 @@
 import { CompanySchema, SavedDraftSchema, type Company, type Draft } from "./auto-apply";
 import { getPlan } from "./billing";
-import { LIFETIME, MONTHLY } from "./credit-packs";
+import { FREE_MONTHLY, LIFETIME, MONTHLY } from "./credit-packs";
 import { getSql } from "./db";
 import { SITE } from "./site";
 import { programId, programKeys } from "./program-identity";
@@ -13,9 +13,13 @@ export type ApplicationAccess = {
   /** New applications included in any 30 days, and how many were used. */
   limit: number;
   used: number;
+  /** Only newly created free applications in the rolling 30-day window. */
+  freeUsed: number;
+  freeRemaining: number;
   free: boolean;
   allowed: boolean;
   available: boolean;
+  /** Most recently updated free draft, including drafts outside the allowance window. */
   freeSlug: string | null;
   credits: number;
   existing: boolean;
@@ -32,8 +36,11 @@ function entitlement(sql: Sql, email: string, slug: string, pro: boolean) {
           filter (where program_slug = any(${programKeys(slug)}::text[])))[1] as existing_email,
         (array_agg(program_slug order by updated_at desc, id desc)
           filter (where program_slug = any(${programKeys(slug)}::text[])))[1] as existing_slug,
-        max(program_slug) filter (where billing_source = 'free') as free_slug,
-        count(*) as total,
+        (array_agg(program_slug order by updated_at desc, id desc)
+          filter (where billing_source = 'free'))[1] as free_slug,
+        bool_or(billing_source = 'free' and program_slug = any(${programKeys(slug)}::text[])) as existing_free,
+        count(*) filter (where billing_source = 'free'
+          and created_at > now() - interval '30 days')::int as free_used,
         count(*) filter (where billing_source = 'credit') as spent,
         count(*) filter (where billing_source in ('legacy', 'pro')
           and created_at > now() - interval '30 days') as monthly
@@ -53,12 +60,13 @@ function entitlement(sql: Sql, email: string, slug: string, pro: boolean) {
         case when subscribed then ${MONTHLY.monthly}::int else 0 end) as allowance
       from balance
     )
-    select existing_email, existing_slug, free_slug, credits, lifetime, subscribed, allowance, monthly::int as used,
+    select existing_email, existing_slug, existing_free, free_slug, free_used,
+      credits, lifetime, subscribed, allowance, monthly::int as used,
       case
         when existing_email is not null then 'revision'
-        -- Every plan stores its included drafts as 'pro'.
+        -- Paid plans use their own allowance and cannot stack Free on top.
         when monthly < allowance then 'pro'
-        when total = 0 then 'free'
+        when allowance = 0 and free_used < ${FREE_MONTHLY}::int then 'free'
         when credits > 0 then 'credit'
       end as source
     from plan
@@ -78,7 +86,9 @@ export async function getApplicationAccess(email: string, slug = ""): Promise<Ap
         monthly: row.subscribed,
         limit: row.allowance,
         used: row.used,
-        free: row.source === "free" || (row.free_slug != null && programId(row.free_slug) === programId(slug)),
+        freeUsed: row.free_used,
+        freeRemaining: row.allowance ? 0 : Math.max(0, FREE_MONTHLY - row.free_used),
+        free: row.source === "free" || row.existing_free === true,
         allowed: row.source !== null,
         available: true,
         freeSlug: row.free_slug,
@@ -96,6 +106,8 @@ export async function getApplicationAccess(email: string, slug = ""): Promise<Ap
     monthly: false,
     limit: 0,
     used: 0,
+    freeUsed: 0,
+    freeRemaining: 0,
     free: false,
     allowed: false,
     available: false,

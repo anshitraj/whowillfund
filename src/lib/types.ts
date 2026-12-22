@@ -61,6 +61,9 @@ export interface Contact {
   url: string;
 }
 
+/** Only availability is included in the public index. */
+export type ContactOptions = { email: boolean; purpose?: string; x: boolean; call: boolean };
+
 export interface PitchPartner {
   name: string;
   email: string;
@@ -105,6 +108,7 @@ export interface Program {
   website: string;
   applyUrl: string;
   contacts: Contact[];
+  contactOptions?: ContactOptions;
   pitch?: PitchRoute;
   pitchPartners?: PitchPartner[];
   requirements: string[];
@@ -143,6 +147,7 @@ export type ProgramCard = Pick<
   | "website"
   | "applyUrl"
   | "addedAt"
+  | "contactOptions"
 > & { requirements?: string[]; hasPartnerPerks?: boolean };
 
 export interface StartupProfile {

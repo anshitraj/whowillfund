@@ -1,10 +1,10 @@
-import { LIFETIME, MONTHLY } from "@/lib/credit-packs";
+import { FREE_MONTHLY, LIFETIME, MONTHLY } from "@/lib/credit-packs";
 import { Reveal } from "./reveal";
 
 export const FAQS: { q: string; a: string }[] = [
   {
     q: "Is it really free?",
-    a: "Search, check eligibility and visit official application pages for free without an account. Sign in to prepare your first application for free. You can revise it as often as you like.",
+    a: `Search, check eligibility and visit official application pages for free without an account. Sign in to prepare ${FREE_MONTHLY} applications a month, revise them for free and opt into weekly email alerts.`,
   },
   {
     q: "How do you know what my startup does from just a domain?",
@@ -24,7 +24,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How much does it cost?",
-    a: `Your first application is free. Monthly is ${MONTHLY.price} a month for ${MONTHLY.monthly} applications. Lifetime is ${LIFETIME.price} once for ${LIFETIME.monthly} applications a month. Revisions are always free.`,
+    a: `You get ${FREE_MONTHLY} free applications every month. Monthly is ${MONTHLY.price} a month for ${MONTHLY.monthly} applications. Lifetime is ${LIFETIME.price} once for ${LIFETIME.monthly} applications a month. Revisions are always free.`,
   },
   {
     q: "I don't have a website yet. Can I still use it?",

@@ -23,6 +23,11 @@ const aliases = new Map([
   ["dow-dod-sbirsttr-program", "defense-sbirsttr"],
   ["reach-capital-venture-fund", "reach-capital"],
   ["kaust-university", "kaust-innovation-ventures"],
+  ["the-bridge", "ef-the-bridge-residency"],
+  ["physical-ai-fellowship", "massrobotics-physical-ai-fellowship"],
+  ["qualcomm-make-in-africa-startup-mentorship-program", "qualcomm-make-in-africa"],
+  ["the-continuum-ocean-enterprise-studio-and-incubator", "seaworthy-ocean-enterprise-studio-incubator"],
+  ["substance-first-check-partnership", "substance-first-check"],
 ]);
 
 export const programId = (slug: string) => aliases.get(slug) ?? slug;

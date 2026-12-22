@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Logo, TypeBadge } from "@/components/program-card";
 import { CompanyProfile } from "@/components/company-profile";
-import { PitchContact } from "@/components/pitch-contact";
+import { ContactUnlock } from "@/components/contact-unlock";
 import type { Company, Draft } from "@/lib/auto-apply";
 import { readJson } from "@/lib/read-json";
 import { Water } from "@/components/water";
@@ -91,7 +91,7 @@ export function Workspace({
         </div>
         <Link href="/dashboard" className="text-sm text-muted hover:underline">
           {access.limit ? `${Math.max(0, access.limit - access.used)} of ${access.limit} applications left · Dashboard ↗` : access.available
-            ? `${credits ? `${credits} paid applications · ` : ""}${access.free && !revise ? "First application free · " : ""}Dashboard ↗`
+            ? `${credits ? `${credits} paid applications · ` : ""}${access.free && !revise ? `${access.freeRemaining} free remaining · ` : ""}Dashboard ↗`
             : "Dashboard ↗"}
         </Link>
       </div>
@@ -128,7 +128,7 @@ export function Workspace({
                 </div>
                 <TypeBadge type={program.type} />
               </div>
-              <PitchContact program={program} />
+              <ContactUnlock program={program} />
               <h3 className="mt-6 text-xs font-medium text-fg">What to prepare</h3>
               <p className="mt-1 text-xs text-muted">Check the official application for current questions and eligibility.</p>
               <ul className="mt-3 space-y-2">
@@ -166,11 +166,11 @@ export function Workspace({
                 </>
               ) : (
                 <div className="mt-6 border-t border-line pt-5">
-                  <h3 className="font-medium">{access.limit ? "You’ve reached your limit" : "Choose a plan"}</h3>
+                  <h3 className="font-medium">{access.limit ? "You’ve reached your limit" : "You’ve used your free applications"}</h3>
                   <p className="mt-2 text-sm text-muted">
                     {access.limit
                       ? `You’ve prepared ${access.limit} new programs in the last 30 days. More open up as those pass 30 days. You can still revise saved drafts.`
-                      : `Prepare ${MONTHLY.monthly} new programs a month, or ${LIFETIME.monthly} a month for life.`}
+                      : `Each free application becomes available again after 30 days. You can still revise saved drafts or upgrade for ${MONTHLY.monthly} or ${LIFETIME.monthly} applications a month.`}
                   </p>
                   <div className="mt-4 grid gap-2 sm:grid-cols-2">
                     {PACKS.filter((pack) => !access.lifetime && !(pack.recurring && access.limit)).map((pack) => (

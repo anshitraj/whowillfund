@@ -9,14 +9,7 @@ import { track } from "@/lib/analytics";
 import { readConsent, subscribeConsent } from "@/lib/consent";
 import { Water } from "@/components/water";
 import Link from "next/link";
-
-const agents = [
-  ["Grok", "grok.png", "https://grok.com/"],
-  ["Muse", "muse.svg", "https://muse.ai/"],
-  ["Hermes", "hermes.png", "https://hermesagent.com/"],
-  ["Instinct", "instinct.png", "https://instinct.com/"],
-  ["Hark", "hark.png", "https://hark.com/"],
-];
+import { BROWSER_AGENTS } from "@/lib/browser-agents";
 
 function Copy({ text, label, secondary, icon }: { text: string; label: string; secondary?: boolean; icon?: string }) {
   const [state, setState] = useState<"idle" | "copied" | "manual">("idle");
@@ -166,7 +159,7 @@ export function DraftView({
       <div className="space-y-1 text-sm leading-relaxed wrap-anywhere text-muted">
         {selected && <p className="font-medium text-fg">{selected.name} · {selected.focus}</p>}
         {selected && <p>{selected.invitation}</p>}
-        {!dm && <p>{recipient ? `To ${recipient}` : viaForm ? "Copy your pitch into the firm’s form." : "Choose a recipient yourself. We couldn’t confirm a pitch inbox."}</p>}
+        {!dm && <p>{recipient ? `To ${recipient}` : viaForm ? "Copy your pitch into the firm’s form." : program.contactOptions?.email ? "Use Unlock email to check the published contact and its instructions." : "Choose a recipient yourself. We couldn’t confirm a pitch inbox."}</p>}
         {!selected && route?.note && <p>{route.note}</p>}
         {source && <a className="inline-block underline underline-offset-4" href={source} target="_blank" rel="noopener noreferrer">
           {selected ? "Read the invitation" : "View official instructions"} ↗
@@ -234,7 +227,7 @@ export function DraftView({
       </details>
       <Copy text={prompt} label="Copy application prompt" />
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        {agents.map(([name, icon, url]) => (
+        {BROWSER_AGENTS.map(([name, icon, url]) => (
           <div className="flex items-center gap-1" key={name}>
             <div className="min-w-0 flex-1">
               <Copy icon={icon} text={prompt.trim() ? name + ",\n\n" + prompt : ""} label={`Copy for ${name}`} secondary />

@@ -57,14 +57,13 @@ export default function PrivacyPage() {
               reopen and revise them. Include only information you’re comfortable sharing.
             </li>
             <li>
-              <strong>Email alerts.</strong> On a paid plan, we match your saved profile with our listings and email you
+              <strong>Email alerts.</strong> If you opt in on Free or have alerts enabled on a paid plan, we match your saved profile with our listings and email you
               new matches and deadlines through Resend. We record which programs we told you about so we don’t repeat them.
               Turn alerts off from any alert email or your dashboard.
             </li>
             <li>
               <strong>Payments and plans.</strong> Dodo Payments handles one-time purchases and
-              subscriptions. We use payment records to confirm your plan and count your applications. We record which program
-              used your free application so you can revise it for free. We don’t store your card
+              subscriptions. We use payment records to confirm your plan and count your applications. We track which programs you’ve drafted for so that revisions stay free. We don’t store your card
               details.
             </li>
             <li>

@@ -150,7 +150,7 @@ export function PlanPictures() {
         </Item>
         <Item className="md:col-span-2" picture={<WhatsAppPicture />}
           title={<><WhatsAppIcon className="mr-2 inline size-5 align-[-4px]" />WhatsApp alerts<SoonTag /></>}>
-          Get the same alerts on your phone. This isn’t available yet.
+          Lifetime members will be able to get the same alerts on their phone.
         </Item>
       </div>
       <p className="mt-8 text-xs leading-relaxed text-subtle max-sm:mt-6">

@@ -1,6 +1,6 @@
 import type { Program } from "@/lib/types";
 
-export function PitchContact({ program }: { program: Program }) {
+export function PitchContact({ program }: { program: Pick<Program, "type" | "pitch" | "pitchPartners"> }) {
   if (program.type !== "venture") return null;
   const route = program.pitch;
   const people = program.pitchPartners;

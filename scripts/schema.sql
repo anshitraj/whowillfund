@@ -52,8 +52,10 @@ create index if not exists applications_status_idx on applications (status);
 -- Pre-existing subscription drafts must never debit newly purchased credits.
 alter table applications add column if not exists billing_source text not null default 'legacy'
   check (billing_source in ('legacy', 'free', 'credit', 'pro'));
-create unique index if not exists applications_first_free_idx
-  on applications (lower(user_email)) where billing_source = 'free';
+-- Free now permits five distinct programs per rolling 30 days. Writes are locked per account.
+drop index if exists applications_first_free_idx;
+create index if not exists applications_free_usage_idx
+  on applications (lower(user_email), created_at) where billing_source = 'free';
 create index if not exists applications_account_idx on applications (lower(user_email), program_slug);
 
 -- Saved companies per user (profile used to tailor applications).
@@ -135,8 +137,11 @@ create index if not exists subscriptions_user_idx on subscriptions (user_email);
 create table if not exists alert_settings (
   user_email text primary key,
   enabled    boolean not null default true,
+  explicit_opt_in boolean not null default false,
   token      uuid not null unique default gen_random_uuid()
 );
+
+alter table alert_settings add column if not exists explicit_opt_in boolean not null default false;
 
 -- What each account was already told about, so no program is sent twice for the same reason.
 create table if not exists alert_log (

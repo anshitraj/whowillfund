@@ -25,7 +25,7 @@ function denied(limit: number, needsConsent: boolean) {
       { status: 429 },
     );
   }
-  return NextResponse.json({ error: "Choose Monthly or Lifetime to draft another application.", upgrade: true }, { status: 402 });
+  return NextResponse.json({ error: "Each free application renews after 30 days. Revise a saved draft or upgrade to start another one today.", upgrade: true }, { status: 402 });
 }
 
 export async function POST(req: Request) {

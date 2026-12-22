@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContactUnlock } from "./contact-unlock";
 import { WhoCanApply } from "./places";
 import { DeadlineValue } from "./program-phase";
 import { Logo } from "./program-logo";
@@ -88,7 +89,9 @@ export function ProgramTags({ card, full = false }: { card: Card; full?: boolean
 export function ProgramCard({ card, match }: { card: Card; match?: Match }) {
   return (
     <article className="program-card group relative flex h-full min-w-0 flex-col rounded-2xl border border-line bg-bg transition-colors hover:border-line-strong">
-      <ProgramBand card={card} />
+      <ProgramBand card={card}>
+        <ContactUnlock program={card} compact />
+      </ProgramBand>
       <div className="program-card-body flex flex-1 flex-col px-5 pb-5 xl:px-6 xl:pb-6">
         <div className="program-logo relative -mt-8 w-fit rounded-2xl bg-bg p-1">
           <Logo slug={card.slug} name={card.name} url={card.website} size={54} />

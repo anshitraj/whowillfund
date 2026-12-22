@@ -47,9 +47,11 @@ export function pickAlerts(company: Company, cards: ProgramCard[], sent: Set<str
   return [...first, ...fresh].slice(0, PER_EMAIL);
 }
 
-/** Emails every paid account that has a pitch profile, alerts on and something new to hear about. */
+/** Signed-up Free accounts join the paid Monday digest. Thursday is paid only. */
 export async function sendAlerts({ now = new Date(), budgetMs = 240_000, programs }:
   { now?: Date; budgetMs?: number; programs?: ProgramCard[] } = {}) {
+  const weekday = now.getUTCDay();
+  if (weekday !== 1 && weekday !== 4) return { accounts: 0, sent: 0, failed: 0 };
   const sql = getSql();
   if (!sql || !mailConfigured()) throw new Error("Alerts need the database and email settings.");
   const stopAt = Date.now() + budgetMs;
@@ -63,7 +65,8 @@ export async function sendAlerts({ now = new Date(), budgetMs = 240_000, program
       coalesce((select jsonb_agg(kind || ':' || program_slug) from alert_log l where l.user_email = s.user_email), '[]'::jsonb) as sent
     from alert_settings s join companies c using (user_email)
     where s.enabled and (
-      exists(select 1 from lifetime_purchases p where p.user_email = s.user_email and not p.refunded)
+      (${weekday === 1}::boolean and s.explicit_opt_in)
+      or exists(select 1 from lifetime_purchases p where p.user_email = s.user_email and not p.refunded)
       or exists(select 1 from subscriptions p where p.user_email = s.user_email and p.status = 'active'
         and not p.refunded and p.paid_until > now() - interval '3 days'))`;
   const report = { accounts: accounts.length, sent: 0, failed: 0 };
@@ -87,8 +90,9 @@ export async function sendAlerts({ now = new Date(), budgetMs = 240_000, program
   return report;
 }
 
-export async function alertsEnabled(email: string) {
+/** A default paid enrollment is not consent to keep mailing after the plan ends. */
+export async function alertPreference(email: string) {
   const sql = getSql();
-  const [row] = sql ? await sql`select enabled from alert_settings where user_email=${email.trim().toLowerCase()}` : [];
-  return row ? (row.enabled as boolean) : true;
+  const [row] = sql ? await sql`select enabled, explicit_opt_in from alert_settings where user_email=${email.trim().toLowerCase()}` : [];
+  return row ? { enabled: Boolean(row.enabled), optedIn: Boolean(row.explicit_opt_in) } : null;
 }

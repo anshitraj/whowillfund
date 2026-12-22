@@ -1,7 +1,7 @@
 # Who Will Fund
 
 Enter a startup domain or idea to find grants, fellowships, accelerators and VC funds that may fit.
-Free to search and prepare the first application. Monthly is $4.99 for 30 applications a month. Lifetime is $19 once for 100 applications a month. Both include email alerts.
+Free to search and draft five applications per rolling 30 days. Revisions are free. Monthly is $4.99 for 30 applications a month. Lifetime is $19 once for 100 applications a month. Both include email alerts.
 
 ## How it works
 
@@ -68,7 +68,7 @@ Sign in with Google or a six-digit email code. From the dashboard, choose **Add 
 5. Test both purchases. Only verified webhook delivery grants access. A full refund or lost dispute revokes the purchase and stops a Monthly renewal. Review partial refunds manually. Buying Lifetime stops an active Monthly renewal.
 6. After website approval, use a separate live configuration with `DODO_PAYMENTS_ENVIRONMENT=live_mode` and run `npm run dodo:setup -- --live --webhook` for the live products and webhook.
 
-Paid accounts with a saved profile get an email on Mondays and Thursdays at 08:00 UTC when there is a new match or a deadline within 10 days (`vercel.json` → `schedules.send-alerts`). `alert_log` prevents repeats.
+Free accounts can opt into Monday email alerts with a saved profile. Paid accounts with a saved profile get an email on Mondays and Thursdays at 08:00 UTC when there is a new match or a deadline within 10 days (`vercel.json` → `schedules.send-alerts`). `alert_log` prevents repeats.
 
 For local sandbox checkout, you can keep the app on localhost and set `DODO_TEST_WEBHOOK_ORIGIN` to your public HTTPS tunnel origin forwarding `/api/billing/webhook`. Run `npm run dodo:setup -- --webhook` in test mode. This override is ignored in live mode.
 

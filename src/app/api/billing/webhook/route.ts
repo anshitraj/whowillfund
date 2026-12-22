@@ -35,6 +35,9 @@ export async function POST(request: Request) {
   } catch {
     return new Response("Invalid webhook", { status: 400 });
   }
+  // The merchant also has other brands. Ignore their events before looking up orders.
+  if (process.env.DODO_BRAND_ID && "brand_id" in event.data && event.data.brand_id !== process.env.DODO_BRAND_ID)
+    return new Response(null, { status: 204 });
   const notify = process.env.DODO_PAYMENTS_ENVIRONMENT === "live_mode" && mailConfigured();
   if (event.type.startsWith("subscription.") && "subscription_id" in event.data && event.data.subscription_id) {
     try {

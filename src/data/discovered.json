@@ -3238,7 +3238,7 @@
     "org": "Innovate UK",
     "type": "grant",
     "summary": "Innovate UK is offering funding to support the development of innovative AI hardware technologies, improving performance, energy efficiency, and scalability.",
-    "amount": "£100,000 to £500,000",
+    "amount": "£100,000 to £500,000 in phase one; up to £3M in phase two",
     "amountUsd": 650000,
     "equity": "None",
     "sectors": [
@@ -3258,12 +3258,12 @@
     "status": "open",
     "deadline": "2027-01-20",
     "opensAt": null,
-    "website": "https://www.ukri.org",
-    "applyUrl": "https://freetender.net/tender/open-call-increasing-energy-efficiency-of-ai-systems-strand-1-united-kingdom-open-call-increasing-energy-efficiency-of-ai-systems-strand-1-united-kingdom",
+    "website": "https://www.ukri.org/opportunity/increasing-energy-efficiency-of-ai-systems-strand-one/",
+    "applyUrl": "https://apply-for-innovation-funding.service.gov.uk/competition/2623/overview/56eca707-9b29-493a-b192-a2b19bcdf7ce",
     "contacts": [
       {
         "label": "Website",
-        "url": "https://www.ukri.org"
+        "url": "https://www.ukri.org/opportunity/increasing-energy-efficiency-of-ai-systems-strand-one/"
       }
     ],
     "requirements": [
@@ -3278,8 +3278,8 @@
     "eligibilityNote": "Open to startups, spinouts, universities, and UK-registered SMEs.",
     "notability": "Found by crawler: official host ukri.org",
     "source": "curated",
-    "sourceUrl": "https://freetender.net/tender/open-call-increasing-energy-efficiency-of-ai-systems-strand-1-united-kingdom-open-call-increasing-energy-efficiency-of-ai-systems-strand-1-united-kingdom",
-    "lastVerified": "2026-12-20",
+    "sourceUrl": "https://www.ukri.org/opportunity/increasing-energy-efficiency-of-ai-systems-strand-one/",
+    "lastVerified": "2026-12-23",
     "addedAt": "2026-12-20"
   },
   {
@@ -7366,8 +7366,8 @@
       "open-source"
     ],
     "cadence": "rounds",
-    "status": "upcoming",
-    "deadline": null,
+    "status": "open",
+    "deadline": "2027-01-31",
     "opensAt": null,
     "website": "https://www.unicefventurefund.org/",
     "applyUrl": "https://www.unicefventurefund.org/apply-funding",
@@ -7388,11 +7388,11 @@
       "Testing environments and pilots with UNICEF country offices",
       "Access to UNICEF corporate partners for follow-on funding"
     ],
-    "eligibilityNote": "Funding comes through themed calls; none is open right now, but the fund has run calls every year since 2016 and launched a five-year Climate Ventures programme in 2026.",
+    "eligibilityNote": "For-profit startups registered in UNICEF programme countries, building open-source technology. The current call closes 31 January 2027 at 23:59 CET.",
     "notability": "Run by UNICEF (UN agency) for 10+ years; strategic partners include the foreign ministries of Finland and Denmark, Takeda and Walt Disney",
     "source": "curated",
     "sourceUrl": "https://www.unicefventurefund.org/",
-    "lastVerified": "2026-12-20",
+    "lastVerified": "2026-12-23",
     "addedAt": "2026-12-20"
   },
   {

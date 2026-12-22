@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
 import test from "node:test";
 import { Webhook } from "standardwebhooks";
-import { LIFETIME, MONTHLY } from "../src/lib/credit-packs";
+import { FREE_MONTHLY, LIFETIME, MONTHLY } from "../src/lib/credit-packs";
 import { dodo, productId } from "../src/lib/billing";
 import { getSql } from "../src/lib/db";
 import { getApplicationAccess, getSavedApplication } from "../src/lib/application-access";
@@ -173,7 +173,9 @@ test("support, draft edits, checkout and signed payment events on an isolated da
       await sql`insert into subscriptions(subscription_id,user_email,customer_id,status,paid_until)
         values ('sub-2',${email},'c1','on_hold',now())`;
       assert.equal((await start()).headers.get("location"), "https://checkout.example.invalid/pay");
-      assert.equal((await getApplicationAccess(email)).allowed, false);
+      const beforePayment = await getApplicationAccess(email);
+      assert.ok(beforePayment.free && !beforePayment.lifetime);
+      assert.equal(beforePayment.freeRemaining, FREE_MONTHLY - 1);
       async function deliver(type: string) {
         const body = JSON.stringify({ type, data: { payment_id: order.payment_id, is_partial: false } });
         const id = randomUUID();
@@ -199,7 +201,9 @@ test("support, draft edits, checkout and signed payment events on an isolated da
       assert.equal(notifications.length, 1);
       assert.deepEqual(notifications[0].to, [email]);
       assert.ok(notifications[0].text.includes(pack.price));
-      assert.equal((await getApplicationAccess(email)).allowed, false);
+      const refunded = await getApplicationAccess(email);
+      assert.ok(!refunded.lifetime && refunded.free);
+      assert.equal(refunded.freeRemaining, beforePayment.freeRemaining);
     });
   }
 });

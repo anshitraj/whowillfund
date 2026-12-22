@@ -1,3 +1,4 @@
+import { FREE_MONTHLY } from "@/lib/credit-packs";
 import { countrySlug } from "@/lib/countries";
 import { getCountryStats, getIndexStats, getProgramCards } from "@/lib/programs";
 import { absoluteUrl } from "@/lib/seo";
@@ -27,7 +28,7 @@ export async function GET() {
     [
       link("Match a startup", "/", "enter a website domain to get eligible programs"),
       link("Describe an idea", "/idea", "for founders without a website"),
-      link("Pricing", "/pricing", "search is free; drafting help is paid after the first application"),
+      link("Pricing", "/pricing", `free search and ${FREE_MONTHLY} free applications a month`),
       link("Contact", "/contact"),
     ].join("\n"),
   ].join("\n\n");

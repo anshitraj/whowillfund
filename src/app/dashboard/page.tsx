@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { auth, signOut } from "@/auth";
 import { Logo } from "@/components/program-card";
 import { getApplicationAccess } from "@/lib/application-access";
+import { FREE_MONTHLY } from "@/lib/credit-packs";
 import { getSql } from "@/lib/db";
 import { getAllPrograms } from "@/lib/programs";
 import { programId } from "@/lib/program-identity";
@@ -14,7 +15,7 @@ import { CompanyProfile, PaymentRefresh } from "@/components/company-profile";
 import { getCompanyProfile } from "@/lib/company-profile";
 import { PasskeySettings } from "@/components/passkeys";
 import { AlertSettings } from "@/components/alert-settings";
-import { alertsEnabled } from "@/lib/alerts";
+import { alertPreference } from "@/lib/alerts";
 
 export const metadata: Metadata = { title: "Dashboard", robots: { index: false } };
 
@@ -52,11 +53,13 @@ async function Dashboard({ searchParams }: Pick<PageProps<"/dashboard">, "search
       ? sql`select 1 from fundscout_passkeys where user_id = ${session.user.id} limit 1`.catch(() => null)
       : null,
     getCompanyProfile(email).catch(() => null),
-    alertsEnabled(email).catch(() => true),
+    alertPreference(email).catch(() => null),
   ]);
   const rows = (rawRows ?? []) as { program_slug: string; status: string; updated_at: string }[];
   const bySlug = new Map(programs.map((p) => [p.slug, p]));
   const paid = access.limit > 0 || access.credits > 0;
+  const twiceWeekly = access.lifetime || access.monthly;
+  const alertsOn = alerts ? alerts.enabled && (twiceWeekly || alerts.optedIn) : twiceWeekly;
   const needsPlan = access.available && !access.allowed && !access.limit;
   const plan = access.lifetime ? "Lifetime" : access.pro ? "Legacy Pro" : access.monthly ? "Monthly" : null;
 
@@ -101,9 +104,9 @@ async function Dashboard({ searchParams }: Pick<PageProps<"/dashboard">, "search
       <div className="mt-8 grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-surface sm:grid-cols-3">
         <div className="col-span-2 flex flex-wrap items-center justify-between gap-2 border-b border-line p-5 sm:col-span-1 sm:block sm:border-r sm:border-b-0">
           <div>
-            <p className="text-xs text-subtle">{plan ? "Plan" : "First application"}</p>
+            <p className="text-xs text-subtle">Plan</p>
             <p className="mt-1 font-display text-xl font-medium">
-              {plan ?? (!access.available ? "—" : access.free ? "Free" : "Used")}
+              {plan ?? (access.available ? "Free" : "—")}
             </p>
           </div>
           {access.pro || access.monthly ? (
@@ -116,16 +119,16 @@ async function Dashboard({ searchParams }: Pick<PageProps<"/dashboard">, "search
               href={`/auto-apply?p=${encodeURIComponent(access.freeSlug)}`}
               className="inline-block text-sm text-muted underline underline-offset-4 hover:text-fg sm:mt-2"
             >
-              Reopen free draft
+              Latest free draft
             </Link>
           ) : null}
         </div>
         <div className="border-r border-line p-5">
-          <p className="text-xs text-subtle">{plan ? "Used in the last 30 days" : "Paid applications"}</p>
+          <p className="text-xs text-subtle">{plan ? "Used in the last 30 days" : "Free applications left"}</p>
           <p className="mt-1 font-mono text-xl">
-            {!access.available ? "—" : plan ? `${Math.min(access.used, access.limit)} of ${access.limit}` : access.credits}
+            {!access.available ? "—" : plan ? `${Math.min(access.used, access.limit)} of ${access.limit}` : `${access.freeRemaining} of ${FREE_MONTHLY}`}
           </p>
-          {plan ? (
+          {plan || access.credits ? (
             <p className="mt-2 text-sm text-muted">{access.credits ? `${access.credits} extra saved` : "New programs only"}</p>
           ) : <Link
             href="/pricing"
@@ -145,7 +148,8 @@ async function Dashboard({ searchParams }: Pick<PageProps<"/dashboard">, "search
         <CompanyProfile key={email + String(paid)} account={{ email, name: session.user.name }}
           initial={company} openInitially={paid && !company} />
       </div>
-      {(access.lifetime || access.monthly) && <AlertSettings enabled={alerts} hasProfile={!!company} />}
+      <AlertSettings key={email + String(twiceWeekly)} enabled={alertsOn} hasProfile={!!company}
+        twiceWeekly={twiceWeekly} lifetime={access.lifetime} />
       <section className="mt-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-xl font-medium tracking-tight">Your applications</h2>
@@ -154,13 +158,15 @@ async function Dashboard({ searchParams }: Pick<PageProps<"/dashboard">, "search
               href={needsPlan ? "/pricing" : "/auto-apply"}
               className="rounded-lg bg-fg px-4 py-2.5 text-sm font-medium text-bg hover:opacity-85"
             >
-              {needsPlan ? "View plans" : access.free && !plan ? "Start free application" : "New application"}
+              {needsPlan ? "View plans" : !plan && access.freeRemaining > 0 ? "Start free application" : "New application"}
             </Link>
           )}
         </div>
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          {plan ? `Your plan includes ${access.limit} new programs in any 30 days. Revisions don’t count. `
-            : access.credits ? "Each new program uses one of your paid applications. " : "Your first application is free. "}
+          {plan ? `Your plan includes ${access.limit} new programs in any 30 days. `
+            : `You can apply to ${FREE_MONTHLY} new programs for free in any 30 days. `}
+          {needsPlan && "Each free application becomes available again 30 days after you use it. "}
+          Revisions are free.{" "}
           Review your draft, then submit it yourself on the official site or by email.
         </p>
         {!rawRows ? (

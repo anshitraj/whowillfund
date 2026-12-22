@@ -7,7 +7,7 @@ import { SEED_PROGRAMS } from "../src/data/programs";
 import type { ProgramType } from "../src/lib/types";
 
 const noPitch = Object.fromEntries(["intro", "tagline", "headline", "proof0", "proof1", "proof2", "built0", "built1", "built2",
-  "background", "whyNow"].map((key) => [key, null as string | null]));
+  "background", "subjectCredential", "whyNow"].map((key) => [key, null as string | null]));
 const result = {
   answers: { ...noPitch, ...Object.fromEntries(Array.from({ length: 10 }, (_, i) => ["answer" + i, i ? null : "Scheduling software"])) },
   fit: "Your work in scheduling software is why I’m writing.",
@@ -52,6 +52,7 @@ test("the eight outreach formats use only supplied facts and the selected recipi
   assert.ok(examples[4].body.includes(extra.ask));
   assert.equal(examples[5].subject, "");
   assert.equal(examples[6].subject, "Re: Example");
+  assert.equal(renderPitch(program, company, 7).body, "");
   assert.ok(examples[7].body.includes(extra.next));
   const sparse = CompanySchema.parse({ name: "Example", oneLiner: "Scheduling software" });
   assert.equal(defaultFormat(sparse), 2);
@@ -127,4 +128,76 @@ test("a product without users gets the before-traction email, built from the che
   const grant = renderPitch({ ...program, type: "grant" }, company, 2, "", undefined, {}, copy).body;
   assert.match(grant, /one-page summary/);
   assert.doesNotMatch(grant, /raising|10 minutes/);
+});
+
+test("checked pre-traction drafts lead with the credential and keep dates separate from demand", async () => {
+  const { CompanySchema, draftApplication } = await import("../src/lib/auto-apply");
+  const company = CompanySchema.parse({
+    name: "Bakery Tools", founderName: "Ada", credential: "I owned a bakery for eight years.",
+    oneLiner: "We help bakeries order ingredients.", milestones: "Released the order planner in May.",
+    availability: "Tuesday or Wednesday, 1 pm GMT",
+  });
+  const original = model.doGenerate;
+  const base = await model.doGenerate({ prompt: [] } as never);
+  const answers = { ...result.answers, answer0: company.oneLiner, intro: company.oneLiner, background: company.credential,
+    subjectCredential: "Former bakery owner", tagline: "ordering tools for bakeries", built0: company.milestones };
+  model.doGenerate = async () => ({
+    ...base, content: [{ type: "text", text: JSON.stringify({ answers, fit: null, missing: [] }) }],
+  });
+  try {
+    const program = SEED_PROGRAMS.find((p) => p.type === "venture")!;
+    const draft = await draftApplication(program, company);
+    assert.equal(draft.format, 2);
+    assert.equal(draft.email?.subject, "Former bakery owner building ordering tools for bakeries");
+    assert.match(draft.email!.body, /I owned a bakery for eight years/);
+    assert.match(draft.email!.body, /Released the order planner in May/);
+    assert.match(draft.email!.body, /10 minutes.+Tuesday or Wednesday/);
+    assert.doesNotMatch(draft.email!.body, /traction|paying customers|20 minutes/i);
+    assert.deepEqual(renderPitch(program, company, 2, "", undefined, {}, draft.pitch), draft.email);
+  } finally {
+    model.doGenerate = original;
+  }
+});
+
+test("YC and speedrun share the accelerator outline but keep their own guidance and supported answers", async () => {
+  const { CompanySchema, draftApplication } = await import("../src/lib/auto-apply");
+  const company = CompanySchema.parse({
+    name: "Daybook", oneLiner: "Scheduling software for clinics", round: "$120K",
+    traction: "In May, 20 clinics paid $50 each for a month. $1,000 MRR.",
+  });
+  const original = model.doGenerate;
+  const base = await model.doGenerate({ prompt: [] } as never);
+  const prompts: string[] = [];
+  let supplemental: Record<string, string> = {};
+  model.doGenerate = async (options) => {
+    prompts.push(JSON.stringify(options.prompt));
+    return { ...base, content: [{ type: "text", text: JSON.stringify({
+      answers: { ...result.answers, answer0: company.oneLiner, answer2: company.traction,
+        headline: "$12,000 ARR", proof0: "$12,000 annual recurring revenue", proof1: "$1,000 MRR in May", ...supplemental },
+      fit: null, missing: [],
+    }) }] };
+  };
+  try {
+    for (const slug of ["y-combinator", "a16z-speedrun"]) {
+      const program = SEED_PROGRAMS.find((p) => p.slug === slug)!;
+      const yc = slug === "y-combinator";
+      supplemental = yc ? { answer7: "We charge $50 per clinic per month." } : { answer8: "We are raising $120K." };
+      const draft = await draftApplication(program, company);
+      const prompt = applicationPrompt(program, company, draft);
+      for (const text of [prompts.at(-2)!, prompt]) {
+        assert.match(text, yc ? /50-character description/ : /how the founders have worked together/);
+        assert.match(text, /MRR versus ARR/);
+      }
+      assert.match(prompts.at(-1)!, /Omit any annualization/);
+      assert.equal(draft.answers.length, 8);
+      assert.equal(draft.answers.at(-1)?.question, yc ? "How do you make money?" : "Current fundraising round");
+      assert.ok(draft.answers.every((a) => a.question !== "Funding history" && !a.question.includes("last applied")));
+      assert.match(prompt, /Never click Submit/);
+      assert.match(prompt, /\$1,000 MRR/);
+      assert.doesNotMatch(JSON.stringify(draft), /12,000|ARR|annual recurring revenue/);
+      assert.match(draft.email!.body, /\$1,000 MRR in May/);
+    }
+  } finally {
+    model.doGenerate = original;
+  }
 });

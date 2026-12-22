@@ -12,6 +12,9 @@ import type {
 import discovered from "./discovered.json";
 import { withPlaces } from "./program-places";
 import { withPitchRoute } from "./venture-intake";
+import newGrants from "./new-grants.json";
+import newVentures from "./new-ventures.json";
+import newRound4 from "./new-round4.json";
 
 /**
  * Curated seed index. Every entry links to the program's official page.
@@ -742,8 +745,9 @@ const grants: Seed[] = [
     stages: EARLY_SEED,
     regions: ["us"],
     cadence: "rounds",
+    deadline: "2027-01-05",
     website: "https://seed.nih.gov",
-    eligibilityNote: "U.S. small businesses only.",
+    eligibilityNote: "U.S. small businesses only. Standard due dates are 5 January, 5 April and 5 September.",
   },
   {
     name: "EIC Accelerator",
@@ -883,6 +887,8 @@ const grants: Seed[] = [
     regions: ["europe"],
     audience: ["open-source", "solo"],
     cadence: "rounds",
+    status: "closed",
+    deadline: "2026-11-30",
     website: "https://prototypefund.de",
   },
   {
@@ -1155,5 +1161,6 @@ export const CURATED_PROGRAMS: Program[] = [
  */
 export const SEED_PROGRAMS: Program[] = [
   ...CURATED_PROGRAMS,
+  ...([...newGrants, ...newVentures, ...newRound4] as Program[]).map(withPitchRoute),
   ...(discovered as unknown as Program[]).map(withPitchRoute),
 ].map(withPlaces);

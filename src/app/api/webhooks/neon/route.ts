@@ -7,6 +7,7 @@ const eventSchema = z.discriminatedUnion("event_type", [
   z.object({
     event_id: z.uuid(),
     event_type: z.literal("send.otp"),
+    timestamp: z.iso.datetime({ offset: true }).optional(),
     // A first-time sign-in has an address but may not have a user ID yet.
     user: z.object({ email: z.email() }),
     event_data: z.object({
@@ -74,7 +75,7 @@ export async function POST(request: Request) {
       const { otp_code, otp_type, expires_at } = event.event_data;
       const expiry = new Date(expires_at);
       if (expiry.getTime() <= Date.now()) return new Response(null, { status: 400 });
-      await sendEmail(event.user.email, codeEmail(otp_code, expiry, otp_type), "otp/" + event.event_id);
+      await sendEmail(event.user.email, codeEmail(otp_code, expiry, otp_type, event.timestamp ? new Date(event.timestamp) : undefined), "otp/" + event.event_id);
     } else if (event.user.email_verified && !event.user.banned) {
       await sendEmail(event.user.email, welcomeEmail(), "welcome/" + event.user.id);
     }

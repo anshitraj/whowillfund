@@ -8,6 +8,36 @@ export const outreachFormats = [
   "Angel investor", "LinkedIn or X message", "One follow-up", "Monthly update",
 ] as const;
 
+// Editorial guidance from the application examples. The live form determines the actual questions.
+export function acceleratorGuidance(slug?: string) {
+  switch (slug) {
+    case "y-combinator":
+      return "For YC, use a product category and a specific customer in the 50-character description. For a revenue question, use stated prices and volumes. For a reapplication, describe what changed since the previous application only if the founder supplied that history.";
+    case "a16z-speedrun":
+      return "For a16z speedrun, lead the team answer with who built what and how the founders have worked together. Separate repeat usage and paying customers from shipping speed. Explain what the team learned that changed a product decision when there is evidence.";
+    default:
+      return "";
+  }
+}
+
+/** Additional answers from the guide appear only for founders who provided the evidence. */
+export function optionalAnswers(slug: string): [question: string, guide: string][] {
+  switch (slug) {
+    case "y-combinator":
+      return [
+        ["How do you make money?", "State the pricing model if supplied. Use the stated price and volume for a bottom-up calculation only when they cover the same period."],
+        ["What changed since you last applied?", "Only if a previous YC application is explicitly mentioned. Show the specific change and dated evidence of progress."],
+      ];
+    case "a16z-speedrun":
+      return [
+        ["Funding history", "Only amounts actually received, with the dates and sources when stated. Exclude the target round."],
+        ["Current fundraising round", "The stated amount being sought and what the founders would spend it on. Omit without a stated raise."],
+      ];
+    default:
+      return [];
+  }
+}
+
 /** Each field pairs the question shown to the founder with what a strong answer contains, from the same guide. */
 export function applicationFormat(type: ProgramType) {
   const layout = (id: number, title: string, rows: [string, string][]) =>
@@ -15,11 +45,11 @@ export function applicationFormat(type: ProgramType) {
   switch (type) {
     case "accelerator": return layout(9, "Accelerator application", [
       ["50-character description", "What it does and for whom, in 50 characters or fewer. No company name."],
-      ["What are you making?", "The product in plain words, starting with what a user does and gets. Then the hardest thing already built or secured."],
-      ["Traction", "Exact numbers with dates, even small ones, with honest context. Without stated users or revenue, describe only what is live."],
-      ["Why this idea and team?", "How the founder met the problem, evidence people want it, and what the founder personally built."],
-      ["Insight others miss", "One sharp, specific truth about the market that the founder has stated."],
-      ["Competitors", "Name them and say exactly what they do not do for these users."],
+      ["What are you making?", "Start with the concrete job a customer does with the product. Add the prior workaround and its cost if supplied, then the hardest thing already built or secured."],
+      ["Traction", "Lead with dated evidence of demand. Show a change from one value to another over a stated period when possible. Distinguish paying customers, pilots and waitlists. With no demand data, describe only shipped work and dates."],
+      ["Why this idea and team?", "What each founder personally built or learned from the problem, including customer interviews or prior work if stated."],
+      ["Insight others miss", "A specific observation from the founders and the decision it led to. Ease of use alone is not an insight."],
+      ["Competitors", "Name the alternatives and the specific obstacle to serving these customers, only when the founders supplied it."],
       ["Biggest risk", "One candid risk, then what the company is doing about it if stated."],
     ]);
     case "grant": return layout(10, "Grant proposal", [
@@ -54,6 +84,7 @@ export function applicationFormat(type: ProgramType) {
 /** Email building blocks written once per draft, so every format reuses the same checked facts. */
 export type PitchCopy = {
   intro: string; tagline: string; headline: string; background: string; whyNow: string;
+  subjectCredential?: string;
   proof: string[]; built: string[];
 };
 
@@ -95,7 +126,7 @@ export function renderPitch(
   const name = c.founderName || c.name;
   const sign = join([name, c.website], " · ");
   const stage = STAGE_LABEL[c.stage as keyof typeof STAGE_LABEL] ?? "";
-  const product = sentence(copy?.intro || (/^(we|our|i)\b/i.test(c.oneLiner.trim()) || !c.oneLiner.trim() ? c.oneLiner : "What we do: " + c.oneLiner.trim()));
+  const product = sentence(copy?.intro || c.oneLiner);
   const results = copy ? [...copy.proof, ...copy.built] : [first(c.traction), first(c.growth), first(c.customers)].filter(Boolean);
   const metric = results[0] || "";
   const second = copy ? copy.proof[1] || "" : first(c.growth);
@@ -126,15 +157,18 @@ export function renderPitch(
       body = join([greeting, join([c.founderName && `I’m ${name}, founder of ${c.name}.`, product], " "),
         facts && "Where we are:\n" + facts, why, join([raise, deck], " "), ask, signature]);
       break;
-    case 2:
-      subject = !copy && track ? short(track, 58) + " building " + c.name : join([c.name, what, headline, stage], " -- ");
+    case 2: {
+      // The before-traction template leads with a founder credential, including in AI drafts.
+      const credential = copy ? copy.subjectCredential : short(track, 58);
+      subject = credential && track ? credential + " building " + (copy?.tagline || c.name) : join([c.name, what, headline, stage], " -- ");
       body = join([greeting,
         join([c.founderName && `I’m ${name}, founder of ${c.name}.`, sentence(track)], " "),
         join([product, sentence(copy ? copy.whyNow : c.whyNow)], " "),
         done.some(Boolean) && "What’s done so far:\n" + bullet(done.filter(Boolean).slice(0, 3)),
         why, join([raise, deck], " "),
-        c.availability || !investor ? ask : "I’d need 10 minutes of your time to show you why it’s worth a deeper look. Tell me what works and I’ll fit your schedule.", signature]);
+        !investor ? ask : join([`Would you have 10 minutes to discuss ${c.name}?`, c.availability], " "), signature]);
       break;
+    }
     case 3:
       body = join([join([hi + " — I’m building " + c.name + ".", product, sentence(metric), second !== metric && sentence(second)], " "),
         join([why, raise], " "), "Worth a 20-minute call?", sign], "\n");
@@ -144,7 +178,7 @@ export function renderPitch(
       body = join([greeting, join([extra.role && `I work with ${c.name} as ${extra.role}.`,
         `I think ${name} would be a great person for you to meet.`, product.replace(/^We\b/, "They").replace(/^Our\b/, "Their"),
         c.round && sentence("They’re raising " + c.round)], " "),
-        facts && "Summary of their traction:\n" + facts,
+        facts && "A few facts about the team and product:\n" + facts,
         `Would you be open to meeting ${name}${c.availability ? " during " + c.availability : ""}? I’m happy to coordinate.`,
         join(["Thanks,", extra.sender], "\n")]);
       break;
@@ -160,12 +194,12 @@ export function renderPitch(
       break;
     case 7:
       subject = "Re: " + (extra.original || summary).replace(/^Re:\s*/i, "");
-      body = join([hi + " — quick update since my last note: " + sentence(extra.update),
-        "Still happy to share more if it’s of interest.", name]);
+      body = extra.update?.trim() ? join([hi + " — quick update since my last note: " + sentence(extra.update),
+        "Still happy to share more if it’s of interest.", name]) : "";
       break;
     case 8:
       subject = join([c.name, (extra.month || "Monthly") + " update"], " — ") + (headline ? ": " + headline : "");
-      body = join([greeting, "Short update since we last spoke:\n" + bullet([extra.update || "", first(c.customers), extra.next || ""]),
+      body = join([greeting, "Short update since we last spoke:\n" + bullet([extra.update || "", extra.next || ""]),
         extra.ask && "One thing you could help with: " + sentence(extra.ask) + " No pressure either way.", name]);
       break;
     default: throw new Error("Unknown outreach format");

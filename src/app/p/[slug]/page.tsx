@@ -10,7 +10,8 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { programId } from "@/lib/program-identity";
 import { Suspense } from "react";
 import { DomainSearch } from "@/components/domain-search";
-import { PitchContact } from "@/components/pitch-contact";
+import { ContactUnlock } from "@/components/contact-unlock";
+import { programForViewer } from "@/lib/program-contacts";
 import { Chip, hostOf, Logo, ProgramBand, ProgramCard, ProgramTags, stageRange } from "@/components/program-card";
 import { benefits, considerations, partnerOffers } from "@/lib/program-details";
 import { SEED_PROGRAMS } from "@/data/programs";
@@ -43,8 +44,9 @@ export default function ProgramPage({ params }: PageProps<"/p/[slug]">) {
 async function Detail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (slug !== programId(slug)) permanentRedirect(`/p/${programId(slug)}`);
-  const p = await getProgram(slug);
-  if (!p) notFound();
+  const record = await getProgram(slug);
+  if (!record) notFound();
+  const p = programForViewer(record);
 
   const all = await getAllPrograms();
   const similar = all
@@ -266,9 +268,9 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
               )}
               {id === "contact" && (
                 <>
-                  <PitchContact program={p} />
+                  <ContactUnlock program={p} />
                   <div className="flex flex-wrap gap-3">
-                    {p.contacts.filter((c) => !p.pitch?.email || c.url !== `mailto:${p.pitch.email}`).map((c) => (
+                    {p.contacts.map((c) => (
                       <a
                         key={c.url}
                         href={c.url}

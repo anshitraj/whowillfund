@@ -9,7 +9,7 @@ export async function POST(request: Request) {
   const sql = getSql();
   if (!token.success) return new Response("Invalid link", { status: 400 });
   if (!sql) return new Response("Try again later", { status: 503 });
-  await sql`update alert_settings set enabled=false where token=${token.data}`;
+  await sql`update alert_settings set enabled=false, explicit_opt_in=false where token=${token.data}`;
   return Response.redirect(`${url.origin}/alerts?off=1`, 303);
 }
 
@@ -21,7 +21,8 @@ export async function PUT(request: Request) {
   if (!body.success) return Response.json({ error: "Choose on or off." }, { status: 400 });
   const sql = getSql();
   if (!sql) return Response.json({ error: "Your choice wasn’t saved. Please retry." }, { status: 503 });
-  await sql`insert into alert_settings (user_email, enabled) values (${email}, ${body.data.enabled})
-    on conflict (user_email) do update set enabled=excluded.enabled`;
+  await sql`insert into alert_settings (user_email, enabled, explicit_opt_in)
+    values (${email}, ${body.data.enabled}, ${body.data.enabled})
+    on conflict (user_email) do update set enabled=excluded.enabled, explicit_opt_in=excluded.explicit_opt_in`;
   return Response.json(body.data);
 }

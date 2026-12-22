@@ -3,6 +3,7 @@ import { SEED_PROGRAMS } from "@/data/programs";
 import { withPitchRoute } from "@/data/venture-intake";
 import { COUNTRIES, placesOf, programsIn, reach } from "./countries";
 import { hasPartnerPerks } from "./program-details";
+import { contactOptions } from "./program-contacts";
 import { getSql } from "@/lib/db";
 import { programPhase } from "./deadline";
 import { mergeProgram, programId, uniquePrograms } from "./program-identity";
@@ -63,6 +64,7 @@ export function toCard(p: Program): ProgramCard {
   return {
     slug: p.slug,
     name: p.name,
+    contactOptions: contactOptions(p),
     org: p.org,
     type: p.type,
     summary: p.summary,

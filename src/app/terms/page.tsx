@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LIFETIME, MONTHLY } from "@/lib/credit-packs";
+import { FREE_MONTHLY, LIFETIME, MONTHLY } from "@/lib/credit-packs";
 import { SITE } from "@/lib/site";
 
 export const metadata = { title: "Terms of service" };
@@ -32,11 +32,11 @@ export default function TermsPage() {
       </p>
       <h2>Monthly and Lifetime plans</h2>
       <p>
-        Your first program draft is free. Monthly includes {MONTHLY.monthly} new programs in any 30 days and renews
+        Free includes {FREE_MONTHLY} new program drafts in any 30 days. Monthly includes {MONTHLY.monthly} new programs in any 30 days and renews
         every month until you cancel. Lifetime is one payment and includes {LIFETIME.monthly} new programs in any 30 days
         for one account, for the operating life of {SITE.name}. Revisions of a saved draft don’t count, and unused
         applications don’t carry over. Credits bought earlier don’t expire. Short-term rate limits apply to all plans.
-        Paid plans include email alerts, which you can turn off at any time. We don’t promise that WhatsApp alerts
+        You can opt into weekly email alerts on Free. Paid plans include twice-weekly alerts. You can turn alerts off at any time. We don’t promise that WhatsApp alerts
         will launch by a set date, so don’t buy a plan only for them.
       </p>
       <h2>Payments and support</h2>

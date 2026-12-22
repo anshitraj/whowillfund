@@ -11,7 +11,7 @@ test("messages read well without images or HTML and distinguish the products", (
   const code = codeEmail("001927", new Date("2030-01-01T14:18Z"), "sign-in");
   const credits = paymentEmail(15, 499);
   const lifetime = paymentEmail(null, 1900);
-  for (const mail of [code, welcomeEmail(), subscriptionEmail(), monthlyEmail(), credits, lifetime]) {
+  for (const mail of [welcomeEmail(), subscriptionEmail(), monthlyEmail(), credits, lifetime]) {
     assert.match(mail.html, /<h1/);
     assert.doesNotMatch(mail.html, /<script/);
     // Only our own images. The GitHub icon is decorative; the rest say what they show.
@@ -27,6 +27,15 @@ test("messages read well without images or HTML and distinguish the products", (
     assert.match(mail.text, /\/contact/);
   }
   assert.match(code.text, /14:18 UTC/);
+  const sample = codeEmail("001927", new Date("2030-01-01T14:18Z"), "sign-in", new Date("2030-01-01T14:08Z"));
+  assert.match(sample.html, /Your sign-in code/);
+  assert.match(sample.html, /expires in 10 minutes/);
+  assert.match(sample.html, /bgcolor="#111111"/);
+  assert.match(sample.html, /logo-square-light.png/);
+  assert.match(sample.html, /Who Will Fund/);
+  assert.doesNotMatch(sample.html, /venture-database|<script|Built by|github.com/i);
+  assert.equal(sample.html.match(/001927/g)?.length, 1);
+  assert.throws(() => codeEmail("12345a", new Date(), "sign-in"));
   assert.match(code.html, /001927/);
   assert.doesNotMatch(code.subject, /001927/);
   assert.match(credits.text, /15 credits[\s\S]+\$4\.99 USD/);
@@ -42,7 +51,7 @@ test("signed Neon deliveries send codes and verified welcomes only, with stable 
   Object.assign(process.env, { NEON_AUTH_BASE_URL: base, RESEND_API_KEY: "fake", EMAIL_FROM: "Who Will Fund <hello@example.invalid>" });
   const { publicKey, privateKey } = await generateKeyPair("EdDSA");
   const jwk = { ...await exportJWK(publicKey), kid: "fixture", alg: "EdDSA", use: "sig" };
-  const sent: { key: string | null; to: string[]; text: string }[] = [];
+  const sent: { key: string | null; to: string[]; text: string; html: string }[] = [];
   let fail = false;
   t.mock.method(globalThis, "fetch", async (url: URL | string, init: RequestInit) => {
     if (String(url) === base + "/.well-known/jwks.json") return Response.json({ keys: [jwk] });
@@ -81,6 +90,8 @@ test("signed Neon deliveries send codes and verified welcomes only, with stable 
   assert.equal(sent[1].key, sent[0].key);
   assert.deepEqual(sent[1].to, [email]);
   assert.match(sent[1].text, /001927/);
+  assert.match(sent[1].html, /Your sign-in code/);
+  assert.doesNotMatch(sent[1].html, /venture-database/i);
   assert.equal((await deliver(created)).status, 204);
   assert.equal(sent[2].key, "welcome/abc");
   assert.match(sent[2].text, /Welcome/);

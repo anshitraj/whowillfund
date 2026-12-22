@@ -9,7 +9,6 @@ type Email = {
   intro: string;
   note: string;
   action?: { label: string; path: string };
-  code?: string;
   rows?: [string, string][];
   programs?: { name: string; detail: string; label: string; urgent: boolean; path: string }[];
   /** Path that turns this kind of email off. */
@@ -23,13 +22,13 @@ const escape = (value: string) => value.replace(/[&<>"']/g, (c) =>
 
 // Inline styles and presentation tables keep the layout legible in email clients without web fonts. Every
 // image has text that stands in for it, because many inboxes block images at first.
-function compose({ subject, title, intro, note, action, code, rows, steps, programs, unsubscribe }: Email) {
+function compose({ subject, title, intro, note, action, rows, steps, programs, unsubscribe }: Email) {
   const url = (path: string) => new URL(path, SITE.url).href;
   const href = action && url(action.path);
   const support = url("/contact");
   const name = escape(SITE.name);
   const text = [
-    SITE.name, title, intro, code, rows?.map(([label, value]) => label + "  " + value).join("\n"),
+    SITE.name, title, intro, rows?.map(([label, value]) => label + "  " + value).join("\n"),
     programs?.map((p) => `${p.label}: ${p.name}\n${p.detail}\n${url(p.path)}`).join("\n\n"),
     steps?.map(({ title, body }, i) => `${i + 1}. ${title}\n${body}`).join("\n\n"),
     action && action.label + "  " + href, note, "Help  " + support,
@@ -47,7 +46,6 @@ function compose({ subject, title, intro, note, action, code, rows, steps, progr
 <img src="${escape(url("/brand/email-logo.png"))}" width="149" alt="${name}" style="display:block;border:0;width:149px;height:auto;margin-left:-4px;font:700 20px/33px Arial,Helvetica,sans-serif;color:#171715">
 <h1 style="margin:28px 0 12px;font-size:27px;letter-spacing:-0.95px;line-height:1.2">${escape(title)}</h1>
 <p style="margin:0;color:#41454a;line-height:1.55">${escape(intro)}</p>
-${code ? `<div dir="ltr" style="margin-top:24px;padding:19px 0;background:#f6f6f3;border:1px solid #e9e9e4;border-radius:6px;text-align:center;font:bold 32px/1.2 'Courier New',monospace;letter-spacing:6px;user-select:all">${escape(code)}</div>` : ""}
 ${rows ? `<table width="100%" cellspacing="0" cellpadding="0" style="margin-top:20px;font-size:14px">${rows.map(([key, value]) =>
  `<tr><th align="left" scope="row" style="font-weight:400;color:#646762;padding:10px 0;border-top:1px solid #e6e6e1">${escape(key)}</th>
 <td align="right" style="padding:10px 0 10px 12px;font-weight:600;border-top:1px solid #e6e6e1">${escape(value)}</td></tr>`).join("")}</table>` : ""}
@@ -88,18 +86,54 @@ export function welcomeEmail() {
         body: "We draft the answers from your profile. You check them, edit them and send them yourself." },
     ],
     action: { label: "Find my matches", path: "/" },
-    note: "Your first application or pitch draft is free. No card needed. Programs shown are examples and aren’t affiliated with us.",
+    note: "Your free plan includes five new applications every 30 days. No card needed. Programs shown are examples and aren’t affiliated with us.",
   });
 }
 
 export type CodePurpose = "sign-in" | "email-verification" | "forget-password";
-export function codeEmail(code: string, expires: Date, purpose: CodePurpose) {
+export function codeEmail(code: string, expires: Date, purpose: CodePurpose, issued?: Date) {
+  if (!/^\d{6}$/.test(code)) throw new Error("A six-digit code is required");
   const label = { "sign-in": "sign-in", "email-verification": "verification", "forget-password": "password reset" }[purpose];
-  return compose({
-    subject: `Your ${SITE.name} ${label} code`, title: `Your ${label} code`,
-    intro: `Enter this code in ${SITE.name} by ${expires.toISOString().slice(11, 16)} UTC. It works once.`,
-    code, note: "Keep this code private. If you didn’t request it, you can ignore this email.",
-  });
+  const action = {
+    "sign-in": "sign in to " + SITE.name,
+    "email-verification": "verify your email for " + SITE.name,
+    "forget-password": "reset your " + SITE.name + " password",
+  }[purpose];
+  const title = "Your " + label + " code";
+  const time = expires.toISOString().slice(11, 16) + " UTC";
+  const minutes = issued ? Math.round((expires.getTime() - issued.getTime()) / 60_000) : 0;
+  const validity = minutes > 0 && minutes <= 60
+    ? "It expires in " + minutes + (minutes === 1 ? " minute." : " minutes.")
+    : "It expires at " + time + ".";
+  const intro = "Enter this code to " + action + ". " + validity;
+  const note = "Keep this code private. If you didn’t request it, you can safely ignore this email.";
+  const footer = "You received this email because someone entered your address on " + SITE.name + ".";
+  const logo = new URL("/brand/logo-square-light.png", SITE.url).href;
+  // Keep the digits together as selectable text, even when a mail client blocks images.
+  const html = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark">
+<title>${escape(title)}</title></head>
+<body style="margin:0;padding:0;background-color:#232322;color:#fff;font-family:Arial,Helvetica,sans-serif">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${escape(intro)} Keep your code private.</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#232322">
+<tr><td align="center" style="padding:36px 5%">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:448px">
+<tr><td align="left" bgcolor="#111111" style="padding:26px 9% 30px;border:1px solid #393938;border-radius:20px;color:#fff">
+<table role="presentation" cellspacing="0" cellpadding="0"><tr>
+<td><img src="${escape(logo)}" width="28" height="28" alt="" style="display:block;background:#fff;border-radius:7px;border:0"></td>
+<td style="padding-left:9px;color:#fff;font-size:18px;font-weight:bold">${escape(SITE.name)}</td>
+</tr></table>
+<h1 style="margin:28px 0 10px;color:#fff;font-size:22px;line-height:1.3;letter-spacing:-.5px">${escape(title)}</h1>
+<p style="margin:0 0 22px;color:#bdbdbd;font-size:16px;line-height:1.55">${escape(intro)}</p>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+<tr><td dir="ltr" align="center" bgcolor="#242423" style="padding:20px 0 20px 8px;border-radius:14px;font:normal 34px/1.2 'Courier New',monospace;color:#fff;letter-spacing:8px;white-space:nowrap;user-select:all">${code}</td></tr>
+</table>
+<p style="margin:21px 0 0;color:#b5b5b5;font-size:14px;line-height:1.55">${escape(note)}</p>
+</td></tr>
+<tr><td align="center" style="padding:18px 4% 0;color:#aaa;font-size:13px;line-height:1.55">${escape(footer)}</td></tr>
+</table></td></tr></table></body></html>`;
+  return { subject: "Your " + SITE.name + " " + label + " code", html, text: [SITE.name, title, intro, code, note, footer].join("\n\n") };
 }
 
 export function subscriptionEmail() {
