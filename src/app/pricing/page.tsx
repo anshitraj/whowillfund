@@ -50,7 +50,7 @@ export default function PricingPage() {
           <section
             key={pack.id}
             id={`plan-${pack.id}`}
-            className={`flex min-w-0 scroll-mt-20 flex-col rounded-xl border p-4 lg:p-6 ${pack.id === "lifetime" ? "border-fg" : "border-line-strong"}`}
+            className={`flex min-w-0 scroll-mt-20 flex-col rounded-xl border p-4 target:ring-2 target:ring-fg target:ring-offset-2 lg:p-6 ${pack.id === "lifetime" ? "border-fg" : "border-line-strong"}`}
           >
             <div className="flex min-h-7 flex-wrap items-center justify-between gap-2">
               <h2 className="font-display text-xl max-sm:text-lg font-semibold">{pack.name}</h2>
@@ -86,7 +86,7 @@ export default function PricingPage() {
         ))}
       </div>
       <p className="mt-5 text-center text-sm max-sm:text-xs text-muted">
-        Launch pricing in USD. Crossed-out amounts are planned regular prices. An application is one new program. Revisions are free.
+        Prices are listed in USD. Checkout shows your local total where supported, including INR in India. Crossed-out amounts are planned regular prices. An application is one new program. Revisions are free.
         {" "}Contact options depend on what each program publishes.
         {" "}<Link className="underline" href="/terms">Terms</Link> · <Link className="underline" href="/refund">Refund policy</Link>
       </p>

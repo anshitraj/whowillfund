@@ -135,7 +135,7 @@ test("support, draft edits, checkout and signed payment events on an isolated da
     sub.mock.method(client.payments, "retrieve", async () => ({ payment_id: "p-sub", subscription_id: "sub-1", metadata: {} }));
     sub.mock.method(client.products, "retrieve", async () => ({ brand_id: "test", price: { type: "recurring_price", price: 499,
       currency: "USD", payment_frequency_interval: "Month", payment_frequency_count: 1 } }));
-    sub.mock.method(client.checkoutSessions, "create", async () => ({ checkout_url: "https://checkout.example.invalid/pay" }));
+    sub.mock.method(client.checkoutSessions, "create", async () => ({ session_id: "cs-" + plan.subscription_id, checkout_url: "https://checkout.example.invalid/pay" }));
     const buy = () => checkout(new Request(site + "/api/billing/checkout", { method: "POST", body: new URLSearchParams({ pack: "monthly" }) }));
     assert.equal((await buy()).headers.get("location"), "https://checkout.example.invalid/pay");
     assert.equal((await getApplicationAccess(email)).monthly, false);
@@ -162,8 +162,9 @@ test("support, draft edits, checkout and signed payment events on an isolated da
     assert.equal((await getApplicationAccess(email)).monthly, false);
   });
 
-  for (const pack of [LIFETIME]) {
-    await t.test(pack.name + " requires confirmation and stays revoked after delayed payment retries", async (sub) => {
+  for (const currency of ["USD", "INR"]) {
+    const pack = LIFETIME;
+    await t.test(pack.name + " in " + currency + " requires confirmation and stays revoked after delayed payment retries", async (sub) => {
       const client = dodo();
       const notifications: { to: string[]; text: string }[] = [];
       // Dodo is mocked and all outbound HTTP is intercepted in this isolated process.
@@ -178,17 +179,17 @@ test("support, draft edits, checkout and signed payment events on an isolated da
       sub.mock.method(client.products, "retrieve", async () => ({
         brand_id: "test", price: { type: "one_time_price", price: pack.cents, currency: "USD" },
       }));
-      const order = { payment_id: randomUUID(), customer: { email }, total_amount: pack.cents,
-        status: "succeeded", currency: "USD", metadata: { app_user_email: email, fundscout_pack: pack.id },
+      const order = { payment_id: randomUUID(), customer: { email }, total_amount: currency === "INR" ? 183262 : pack.cents,
+        status: "succeeded", currency, checkout_session_id: "cs-" + currency, metadata: { app_user_email: email, fundscout_pack: pack.id },
         product_cart: [{ product_id: productId(pack), quantity: 1 }] };
-      sub.mock.method(client.checkoutSessions, "create", async () => ({ checkout_url: "https://checkout.example.invalid/pay" }));
+      sub.mock.method(client.checkoutSessions, "create", async () => ({ session_id: order.checkout_session_id, checkout_url: "https://checkout.example.invalid/pay" }));
       sub.mock.method(client.payments, "retrieve", async () => order);
       const start = () => checkout(new Request(site + "/api/billing/checkout", {
         method: "POST", body: new URLSearchParams({ pack: pack.id }),
       }));
       const renewals = sub.mock.method(client.subscriptions, "update", async () => ({}));
       await sql`insert into subscriptions(subscription_id,user_email,customer_id,status,paid_until)
-        values ('sub-2',${email},'c1','on_hold',now())`;
+        values ('sub-2',${email},'c1','on_hold',now()) on conflict (subscription_id) do nothing`;
       assert.equal((await start()).headers.get("location"), "https://checkout.example.invalid/pay");
       const beforePayment = await getApplicationAccess(email);
       assert.ok(beforePayment.free && !beforePayment.lifetime);
@@ -217,7 +218,7 @@ test("support, draft edits, checkout and signed payment events on an isolated da
       await deliver("payment.succeeded");
       assert.equal(notifications.length, 1);
       assert.deepEqual(notifications[0].to, [email]);
-      assert.ok(notifications[0].text.includes(pack.price));
+      assert.ok(notifications[0].text.includes(currency === "INR" ? "₹1,832.62 INR" : pack.price));
       const refunded = await getApplicationAccess(email);
       assert.ok(!refunded.lifetime && refunded.free);
       assert.equal(refunded.freeRemaining, beforePayment.freeRemaining);

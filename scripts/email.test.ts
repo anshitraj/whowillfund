@@ -11,6 +11,8 @@ test("messages read well without images or HTML and distinguish the products", (
   const code = codeEmail("001927", new Date("2030-01-01T14:18Z"), "sign-in");
   const credits = paymentEmail(15, 499);
   const lifetime = paymentEmail(null, 1900);
+  assert.match(monthlyEmail({ currency: "INR", recurring_pre_tax_amount: 48130, tax_inclusive: true }).text, /₹481\.30 INR/);
+  assert.match(paymentEmail(null, 183262, "INR").text, /₹1,832\.62 INR/);
   for (const mail of [welcomeEmail(), subscriptionEmail(), monthlyEmail(), credits, lifetime]) {
     assert.match(mail.html, /<h1/);
     assert.doesNotMatch(mail.html, /<script/);

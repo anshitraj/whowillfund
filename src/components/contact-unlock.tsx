@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PACKS } from "@/lib/credit-packs";
-import { CheckoutForm } from "./checkout-form";
+import { PlanLink } from "./plan-link";
 import { Logo } from "./program-logo";
 import type { ProgramCard } from "@/lib/types";
 import type { ProgramContacts } from "@/lib/program-contacts";
@@ -46,7 +46,7 @@ export function ContactUnlock({ program, compact = false }: { program: Listing; 
 function ContactDialog({ program, onClose }: { program: Listing; onClose: () => void }) {
   const title = useId();
   const ref = useRef<HTMLDialogElement>(null);
-  const [result, setResult] = useState<{ contacts?: ProgramContacts; availablePacks: string[] } | "error">();
+  const [result, setResult] = useState<ProgramContacts | "signin" | "error">();
   const [attempt, setAttempt] = useState(0);
   const { name, slug, contactOptions: options } = program;
   const email = options?.email;
@@ -71,21 +71,18 @@ function ContactDialog({ program, onClose }: { program: Listing; onClose: () => 
       const res = await fetch("/api/programs/" + encodeURIComponent(slug) + "/contacts", {
         cache: "no-store", signal: controller.signal,
       });
-      if (!res.ok && res.status !== 401 && res.status !== 403) throw new Error();
-      const { availablePacks, ...contacts } = await res.json();
-      if (!controller.signal.aborted) {
-        setResult({
-          availablePacks: availablePacks ?? [],
-          contacts: res.status === 401 ? undefined : res.status === 403 ? { tier: "free" } : contacts,
-        });
-      }
+      if (res.status === 401) return setResult("signin");
+      if (res.status === 403) return setResult({ tier: "free" });
+      if (!res.ok) throw new Error();
+      const contacts = await res.json();
+      if (!controller.signal.aborted) setResult(contacts);
     }
     load().catch(() => { if (!controller.signal.aborted) setResult("error"); });
     return () => controller.abort();
   }, [slug, available, attempt]);
 
-  const loaded = typeof result === "object" ? result : undefined;
-  const data = loaded?.contacts;
+  const data = typeof result === "object" ? result : undefined;
+  const loaded = data || result === "signin";
   const locked = !data || data.tier === "free";
   const showPlans = available && (locked || (data.tier === "monthly" && direct));
   const showPro = locked && email;
@@ -159,7 +156,7 @@ function ContactDialog({ program, onClose }: { program: Listing; onClose: () => 
                     <span className="font-display text-xl leading-tight font-semibold tracking-tight text-fg sm:text-2xl">{pack.price}</span>
                     {pack.recurring ? "a month" : "once"}
                   </p>
-                  <CheckoutForm pack={pack} ready={loaded.availablePacks.includes(pack.id)} />
+                  <PlanLink pack={pack} />
                 </div>
               ))}
             </div>
@@ -167,7 +164,7 @@ function ContactDialog({ program, onClose }: { program: Listing; onClose: () => 
         )}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 text-[13px] text-muted">
           <a className="py-1 hover:text-fg hover:underline" target="_blank" rel="noreferrer" href={program.applyUrl}>Official application page ↗</a>
-          {loaded && !data && <Link className="py-1 font-medium text-fg hover:underline" href={"/login?next=" + encodeURIComponent("/p/" + slug + "#contact")}>Sign in to unlock</Link>}
+          {result === "signin" && <Link className="py-1 font-medium text-fg hover:underline" href={"/login?next=" + encodeURIComponent("/p/" + slug + "#contact")}>Sign in to unlock</Link>}
         </div>
       </div>
     </dialog>

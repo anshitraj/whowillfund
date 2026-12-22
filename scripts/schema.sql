@@ -75,6 +75,15 @@ create table if not exists credit_purchases (
 );
 create index if not exists credit_purchases_user_idx on credit_purchases (user_email);
 
+-- Match locally converted charges to the original fixed-price checkout.
+create table if not exists lifetime_checkouts (
+  session_id text primary key,
+  user_email text not null,
+  product_id text not null,
+  usd_cents integer not null check (usd_cents > 0),
+  created_at timestamptz not null default now()
+);
+
 -- Lifetime access is a one-time purchase, independent of the credit balance.
 create table if not exists lifetime_purchases (
   payment_id text primary key,

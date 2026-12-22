@@ -5,12 +5,12 @@ import { useRef } from "react";
 import { checkoutAnalyticsId, track } from "@/lib/analytics";
 import type { Plan } from "@/lib/credit-packs";
 
-export function CheckoutForm({ pack, ready, compact = false }: { pack: Plan; ready: boolean; compact?: boolean }) {
+export function CheckoutForm({ pack, ready }: { pack: Plan; ready: boolean }) {
   const id = useRef<HTMLInputElement>(null);
-  const style = `action w-full ${!compact && pack.id === "lifetime" ? "action-dark" : ""}`;
+  const style = `action w-full ${pack.id === "lifetime" ? "action-dark" : ""}`;
   if (!ready) return (
     <Link className={style} href={`/contact?topic=availability&pack=${pack.id}`}>
-      {compact ? `${pack.name} · Notify me` : "Notify me when available"}
+      Notify me when available
     </Link>
   );
   return (
@@ -21,7 +21,7 @@ export function CheckoutForm({ pack, ready, compact = false }: { pack: Plan; rea
       <input type="hidden" name="pack" value={pack.id} />
       <input type="hidden" name="analytics_id" ref={id} />
       <button className={style} type="submit">
-        {compact ? `${pack.name} · ${pack.price}${pack.recurring ? "/month" : ""}` : `Get ${pack.name}`}
+        {pack.recurring ? "Subscribe to Pro" : "Buy Lifetime"}
       </button>
     </form>
   );

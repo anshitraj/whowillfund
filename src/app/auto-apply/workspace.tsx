@@ -12,7 +12,7 @@ import { Water } from "@/components/water";
 import { LIFETIME, MONTHLY, PACKS } from "@/lib/credit-packs";
 import type { ApplicationAccess } from "@/lib/application-access";
 import { DraftView } from "./draft-view";
-import { CheckoutForm } from "@/components/checkout-form";
+import { PlanLink } from "@/components/plan-link";
 import { track } from "@/lib/analytics";
 import type { Program, ProgramType } from "@/lib/types";
 
@@ -25,10 +25,8 @@ export function Workspace({
   program,
   options,
   ended,
-  availablePacks,
 }: {
   ended: boolean;
-  availablePacks: string[];
   email: string;
   userName: string | null;
   initialCompany: Company | null;
@@ -174,7 +172,7 @@ export function Workspace({
                   </p>
                   <div className="mt-4 grid gap-2 sm:grid-cols-2">
                     {PACKS.filter((pack) => !access.lifetime && !(pack.recurring && access.limit)).map((pack) => (
-                      <CheckoutForm key={pack.id} pack={pack} ready={availablePacks.includes(pack.id)} compact />
+                      <PlanLink key={pack.id} pack={pack} />
                     ))}
                   </div>
                   <a

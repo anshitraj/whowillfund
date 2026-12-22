@@ -84,6 +84,7 @@ export async function createCheckoutSession(
   origin: string,
   pack: Plan,
   visitor?: string,
+  country?: string,
 ) {
   const product_id = productId(pack);
   if (!product_id) throw new Error("Missing pack product");
@@ -92,14 +93,19 @@ export async function createCheckoutSession(
   const session = await dodo().checkoutSessions.create({
     product_cart: [{ product_id, quantity: 1 }],
     customer: { email, name: name ?? undefined },
-    feature_flags: { allow_customer_editing_email: false, allow_discount_code: false, allow_currency_selection: false },
-    billing_currency: "USD",
+    // Dodo's Adaptive Currency prices the cart from the buyer's billing country.
+    // The India hint comes from the storefront request, never our server's IP.
+    ...(country === "IN" ? { billing_address: { country: "IN" as const } } : {}),
+    feature_flags: {
+      allow_customer_editing_email: false, allow_discount_code: false,
+      allow_currency_selection: true, allow_customer_editing_country: true,
+    },
     return_url: `${origin}/dashboard?checkout=return`,
     metadata: { app_user_email: email.toLowerCase(), fundscout_pack: pack.id,
       ...(analyticsId(visitor) ? { fundscout_visitor: visitor! } : {}) },
   });
-  if (!session.checkout_url) throw new Error("Missing checkout URL");
-  return session.checkout_url;
+  if (!session.checkout_url || !session.session_id) throw new Error("Incomplete checkout session");
+  return { url: session.checkout_url, id: session.session_id, productId: product_id };
 }
 
 type Receipt = Pick<
@@ -114,9 +120,19 @@ type Receipt = Pick<
   | "customer"
   | "refund_status"
   | "subscription_id"
+  | "checkout_session_id"
+  | "discount_id"
+  | "discounts"
 >;
 
-export function packReceipt(payment: Receipt) {
+export type LifetimeCheckout = {
+  session_id: string;
+  user_email: string;
+  product_id: string;
+  usd_cents: number;
+};
+
+export function packReceipt(payment: Receipt, checkout?: LifetimeCheckout) {
   const pack = RECEIPT_PRODUCTS.find((p) => p.id === payment.metadata?.fundscout_pack);
   const owner = payment.metadata?.app_user_email;
   const email = typeof owner === "string" ? owner.trim().toLowerCase() : "";
@@ -128,8 +144,8 @@ export function packReceipt(payment: Receipt) {
     payment.customer?.email?.toLowerCase() !== email ||
     payment.status !== "succeeded" ||
     payment.subscription_id ||
-    payment.currency !== "USD" ||
-    (payment.total_amount !== pack.cents && payment.total_amount - (payment.tax ?? 0) !== pack.cents) ||
+    !Number.isSafeInteger(payment.total_amount) || payment.total_amount <= 0 ||
+    payment.discount_id || payment.discounts?.length ||
     payment.product_cart?.length !== 1 ||
     !item ||
     item.quantity !== 1 ||
@@ -137,6 +153,16 @@ export function packReceipt(payment: Receipt) {
     item.product_id !== productId(pack)
   )
     return null;
+  if (payment.currency === "USD") {
+    // Includes checkouts created before local currencies were enabled.
+    if (payment.total_amount !== pack.cents && payment.total_amount - (payment.tax ?? 0) !== pack.cents) return null;
+  } else {
+    // Dodo sets the exchange rate and local tax. Match the retrieved payment to
+    // the exact server-created session for the verified fixed-price product.
+    if (pack.id !== "lifetime" || !payment.currency || !payment.checkout_session_id ||
+        checkout?.session_id !== payment.checkout_session_id || checkout.user_email !== email ||
+        checkout.product_id !== item.product_id || checkout.usd_cents !== pack.cents) return null;
+  }
   return { paymentId: payment.payment_id, email, credits: pack.credits, refunded: payment.refund_status === "full" };
 }
 

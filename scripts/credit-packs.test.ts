@@ -31,11 +31,18 @@ test("plan selection sends the exact product and rejects one billed the wrong wa
     },
   }));
   const sessions = t.mock.method(client.checkoutSessions, "create", async () => ({
-    checkout_url: "https://example.com/pay",
+    session_id: "cs-test", checkout_url: "https://example.com/pay",
   }));
   for (const pack of PACKS) {
-    await createCheckoutSession(email, null, "http://localhost:3000", pack);
-    const body = sessions.mock.calls.at(-1)!.arguments[0] as { product_cart: unknown; metadata: unknown };
+    await createCheckoutSession(email, null, "http://localhost:3000", pack, undefined, pack.recurring ? "IN" : "US");
+    const body = sessions.mock.calls.at(-1)!.arguments[0] as {
+      product_cart: unknown; metadata: unknown; billing_currency?: string; billing_address?: { country: string };
+      feature_flags: { allow_currency_selection: boolean; allow_customer_editing_country: boolean };
+    };
+    assert.equal(body.billing_currency, undefined);
+    assert.deepEqual(body.billing_address, pack.recurring ? { country: "IN" } : undefined);
+    assert.equal(body.feature_flags.allow_currency_selection, true);
+    assert.equal(body.feature_flags.allow_customer_editing_country, true);
     assert.deepEqual(body.product_cart, [{ product_id: productId(pack), quantity: 1 }]);
     assert.deepEqual(body.metadata, { app_user_email: email, fundscout_pack: pack.id });
   }
@@ -71,6 +78,16 @@ test("only a successfully paid, matching pack for the account can create a recei
     assert.equal(packReceipt({ ...order, refund_status: "full" })?.refunded, true);
     assert.equal(packReceipt({ ...order, status: "failed" }), null);
     assert.equal(packReceipt({ ...order, total_amount: 1 }), null);
+    const converted = { ...order, checkout_session_id: "cs-1", currency: "INR" as const, total_amount: 183262 };
+    const checkout = { session_id: "cs-1", user_email: email, product_id: productId(pack)!, usd_cents: pack.cents };
+    assert.equal(packReceipt(converted), null);
+    assert.equal(Boolean(packReceipt(converted, checkout)), pack.id === "lifetime");
+    assert.equal(packReceipt(converted, { ...checkout, session_id: "different" }), null);
+    assert.equal(packReceipt(converted, { ...checkout, user_email: "other@example.com" }), null);
+    assert.equal(packReceipt(converted, { ...checkout, product_id: "other" }), null);
+    assert.equal(packReceipt(converted, { ...checkout, usd_cents: 5 }), null);
+    assert.equal(packReceipt({ ...converted, total_amount: 0 }, checkout), null);
+    assert.equal(packReceipt({ ...converted, discount_id: "unexpected" }, checkout), null);
     assert.equal(packReceipt({ ...order, subscription_id: "s1" }), null);
     assert.equal(
       packReceipt({ ...order, metadata: { ...order.metadata, app_user_email: "different@example.com" } }),

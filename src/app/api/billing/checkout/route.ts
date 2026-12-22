@@ -32,8 +32,15 @@ export async function POST(req: Request) {
       exists(select 1 from subscriptions where user_email=${account} and not refunded
         and status in ('active','past_due','on_hold','paused') and paid_until > now() - interval '30 days') as monthly`;
     if (owned.lifetime || (pack.recurring && owned.monthly)) return NextResponse.redirect(`${origin}/dashboard`, 303);
-    const url = await createCheckoutSession(email, session.user?.name, origin, pack, analyticsId(form?.get("analytics_id")));
-    return NextResponse.redirect(url, 303);
+    const checkout = await createCheckoutSession(
+      account, session.user?.name, origin, pack, analyticsId(form?.get("analytics_id")),
+      req.headers.get("x-vercel-ip-country") ?? undefined,
+    );
+    if (pack.id === "lifetime") {
+      await sql`insert into lifetime_checkouts (session_id, user_email, product_id, usd_cents)
+        values (${checkout.id}, ${account}, ${checkout.productId}, ${pack.cents})`;
+    }
+    return NextResponse.redirect(checkout.url, 303);
   } catch {
     return NextResponse.redirect(`${origin}/pricing?billing=error`, 303);
   }

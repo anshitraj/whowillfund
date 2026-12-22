@@ -10,8 +10,6 @@ import { getCompanyProfile } from "@/lib/company-profile";
 import { Workspace } from "./workspace";
 import { programId } from "@/lib/program-identity";
 import { programPhase } from "@/lib/deadline";
-import { PACKS } from "@/lib/credit-packs";
-import { checkoutReady } from "@/lib/billing";
 
 export const metadata: Metadata = { title: "Auto-apply", robots: { index: false } };
 
@@ -59,7 +57,6 @@ async function Gate({ searchParams }: { searchParams: PageProps<"/auto-apply">["
   return (
     <Workspace
       ended={ended}
-      availablePacks={PACKS.filter(checkoutReady).map((pack) => pack.id)}
       email={email}
       userName={session.user.name}
       initialCompany={company}

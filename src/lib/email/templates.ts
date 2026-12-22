@@ -147,25 +147,34 @@ export function subscriptionEmail() {
   });
 }
 
-export function monthlyEmail() {
+function amountPaid(minorUnits: number, currency: string) {
+  const formatter = new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US", { style: "currency", currency });
+  const digits = formatter.resolvedOptions().maximumFractionDigits ?? 2;
+  return `${formatter.format(minorUnits / 10 ** digits)} ${currency}`;
+}
+
+export function monthlyEmail(sub?: { currency: string; recurring_pre_tax_amount: number; tax_inclusive: boolean }) {
+  const price = sub?.currency && sub.currency !== "USD" && sub.recurring_pre_tax_amount > 0
+    ? amountPaid(sub.recurring_pre_tax_amount, sub.currency) + (sub.tax_inclusive ? "" : " before tax")
+    : MONTHLY.price + " USD";
   return compose({
     subject: `Your ${SITE.name} Pro plan is active`,
     title: "Your Pro plan is active",
     intro: "Your payment went through. Save your pitch profile so we can tailor your drafts and email you new matches.",
-    rows: [["Plan", "Pro (monthly)"], ["Applications", `${MONTHLY.monthly} new programs a month`], ["Price", `${MONTHLY.price} USD a month`]],
+    rows: [["Plan", "Pro (monthly)"], ["Applications", `${MONTHLY.monthly} new programs a month`], ["Monthly price", price]],
     action: { label: "Open my dashboard", path: "/dashboard" },
     note: "Your plan renews every month until you cancel. You can cancel from Manage billing on your dashboard.",
   });
 }
 
-export function paymentEmail(credits: number | null, totalCents: number) {
+export function paymentEmail(credits: number | null, totalMinorUnits: number, currency = "USD") {
   const lifetime = credits === null;
   return compose({
     subject: lifetime ? `Your ${SITE.name} Lifetime access is active` : `${credits} credits added to ${SITE.name}`,
     title: lifetime ? "Lifetime access is active" : `${credits} credits added`,
     intro: lifetime ? `Your payment went through. You can now prepare applications and investor pitches for ${LIFETIME.monthly} new programs a month, for life.`
       : "Your payment went through. Use one credit for each new program you apply to. Revising a draft is free.",
-    rows: [["Plan", lifetime ? "Lifetime" : `${credits} credits`], ["Amount paid", `$${(totalCents / 100).toFixed(2)} USD`]],
+    rows: [["Plan", lifetime ? "Lifetime" : `${credits} credits`], ["Amount paid", amountPaid(totalMinorUnits, currency)]],
     action: { label: "Open my dashboard", path: "/dashboard" },
     note: "This was a one-time payment. There’s no automatic renewal.",
   });

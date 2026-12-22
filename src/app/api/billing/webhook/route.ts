@@ -1,4 +1,4 @@
-import { dodo, monthlySubscription, packReceipt } from "@/lib/billing";
+import { dodo, monthlySubscription, packReceipt, type LifetimeCheckout } from "@/lib/billing";
 import { getSql } from "@/lib/db";
 import { after } from "next/server";
 import { analyticsId, posthogHost, projectToken } from "@/lib/posthog";
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
         if (event.type === "subscription.active" && plan.status === "active") {
           if (row.created) trackPurchase(analyticsId(sub.metadata?.fundscout_visitor), MONTHLY);
           // The key makes repeats a no-op at the mail provider. A mail failure must not undo access.
-          if (notify) await sendEmail(plan.email, monthlyEmail(), "subscription/" + plan.id)
+          if (notify) await sendEmail(plan.email, monthlyEmail(sub), "subscription/" + plan.id)
             .catch(() => console.warn("[billing] Subscription confirmed but email delivery failed."));
         }
       } else {
@@ -82,7 +82,11 @@ export async function POST(request: Request) {
       return new Response(null, { status: 204 });
     }
     if (!payment.metadata?.fundscout_pack) return new Response(null, { status: 204 });
-    const receipt = packReceipt(payment);
+    const [checkout] = payment.currency !== "USD" && payment.checkout_session_id
+      ? await sql`select session_id, user_email, product_id, usd_cents
+          from lifetime_checkouts where session_id=${payment.checkout_session_id}` as LifetimeCheckout[]
+      : [];
+    const receipt = packReceipt(payment, checkout);
     if (!receipt) return new Response("Unexpected order", { status: 422 });
     const revoked =
       receipt.refunded ||
@@ -100,7 +104,7 @@ export async function POST(request: Request) {
         where excluded.refunded and not credit_purchases.refunded returning payment_id`;
     if (changes.length && notify && event.type === "payment.succeeded" && !revoked) {
       // The purchase is already committed. A transient mail failure must never undo access.
-      const deliver = () => sendEmail(receipt.email, paymentEmail(receipt.credits, payment.total_amount),
+      const deliver = () => sendEmail(receipt.email, paymentEmail(receipt.credits, payment.total_amount, payment.currency),
         "payment/" + receipt.paymentId);
       try {
         await deliver().catch(deliver);
