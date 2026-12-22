@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getIndexStats } from "@/lib/programs";
-import { LOGO, NAME } from "@/lib/brand";
+import { INK, NAME } from "@/lib/brand";
 import { SITE } from "@/lib/site";
 
 export const alt = `${SITE.name} — grants, fellowships and VC funds matched to your startup`;
@@ -30,12 +30,9 @@ export default async function OgImage() {
         fontFamily: "sans-serif",
       }}
     >
-      <svg width={NAME.fullBox[2] * 1.6} height={NAME.fullBox[3] * 1.6} viewBox={NAME.fullBox.join(" ")} fill="none">
-        {NAME.shapes.map(({ d, color = LOGO.ink, stroke = 0, filled, opacity = 1 }) => (
-          <path
-            key={d} d={d} fill={filled ? color : "none"} stroke={color} strokeWidth={stroke}
-            strokeOpacity={opacity} strokeLinecap="round" strokeLinejoin="round"
-          />
+      <svg width={NAME.width * 2.2} height={NAME.height * 2.2} viewBox={`0 0 ${NAME.width} ${NAME.height}`}>
+        {NAME.shapes.map(({ d, stroke }) => (
+          <path key={d} d={d} fill={stroke ? "none" : INK} stroke={stroke ? INK : "none"} strokeWidth={stroke ?? 0} />
         ))}
       </svg>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>

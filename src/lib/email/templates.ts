@@ -37,7 +37,7 @@ function compose({ subject, title, intro, note, action, code, rows, steps }: Ema
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="padding:32px 12px">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:530px;background:#ffffff;border:1px solid #e6e6e1;border-radius:8px;text-align:left">
 <tr><td style="padding:30px 6% 0">
-<img src="${escape(url("/brand/email-logo.png"))}" width="196" alt="${name}" style="display:block;border:0;width:196px;height:auto;margin-left:-4px;font:700 20px/33px Arial,Helvetica,sans-serif;color:#171715">
+<img src="${escape(url("/brand/email-logo.png"))}" width="149" alt="${name}" style="display:block;border:0;width:149px;height:auto;margin-left:-4px;font:700 20px/33px Arial,Helvetica,sans-serif;color:#171715">
 <h1 style="margin:28px 0 12px;font-size:27px;letter-spacing:-0.95px;line-height:1.2">${escape(title)}</h1>
 <p style="margin:0;color:#41454a;line-height:1.55">${escape(intro)}</p>
 ${code ? `<div dir="ltr" style="margin-top:24px;padding:19px 0;background:#f6f6f3;border:1px solid #e9e9e4;border-radius:6px;text-align:center;font:bold 32px/1.2 'Courier New',monospace;letter-spacing:6px;user-select:all">${escape(code)}</div>` : ""}

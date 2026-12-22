@@ -9,28 +9,23 @@
   animation: exit 1.45s ease-in-out forwards;
 }
 
-/* A note folds into each W, the rest of the name appears, then the note takes off from the F as a plane. */
-.intro [data-fold], .pulse [data-fold] {
-  stroke-dasharray: 1 2;
-  animation: fold 170ms calc(var(--step) * 95ms) ease-out both;
-}
-
-.pulse [data-fold] {
-  animation: refold 1.7s calc(var(--step) * 120ms) ease-in-out infinite both;
-}
-
-.intro [data-letters] {
-  animation: appear 260ms 330ms ease-out both;
-}
-
-.intro [data-trail] {
+/* The logo turns into place, then the name appears. */
+.intro [data-mark], .pulse [data-mark] {
   transform-box: fill-box;
-  transform-origin: left bottom;
-  animation: sweep 240ms 420ms ease-out both;
+  transform-origin: center;
 }
 
-.intro [data-plane] {
-  animation: fly 360ms 460ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+.intro [data-mark] {
+  animation: turn 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* While matching, it moves on by one stroke at a time. */
+.pulse [data-mark] {
+  animation: step 700ms cubic-bezier(0.6, 0, 0.2, 1) infinite;
+}
+
+.intro [data-word] {
+  animation: appear 280ms 300ms ease-out both;
 }
 
 .intro > div {
@@ -42,25 +37,17 @@
   to { opacity: 0; transform: translateY(-6px); }
 }
 
-@keyframes fold {
-  from { opacity: 0; stroke-dashoffset: 1; }
-  30% { opacity: 1; }
-  to { opacity: 1; stroke-dashoffset: 0; }
+@keyframes turn {
+  from { opacity: 0; transform: rotate(-150deg) scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes step {
+  to { transform: rotate(60deg); }
 }
 
 @keyframes appear {
   from { opacity: 0; transform: translateX(-6px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes sweep {
-  from { opacity: 0; transform: scaleX(0.2); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes fly {
-  from { opacity: 0; transform: translate(-34px, 12px); }
-  40% { opacity: 1; }
   to { opacity: 1; transform: none; }
 }
 
@@ -69,16 +56,9 @@
   100% { opacity: 0; visibility: hidden; }
 }
 
-@keyframes refold {
-  0% { opacity: 0; stroke-dashoffset: 1; }
-  5%, 62% { opacity: 1; }
-  16%, 72% { stroke-dashoffset: 0; }
-  72%, 100% { opacity: 0; }
-}
-
 body:focus-within .intro:not([hidden]) { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .intro:not([hidden]) { display: none; }
-  .pulse [data-fold] { animation: none; }
+  .pulse [data-mark] { animation: none; }
 }
