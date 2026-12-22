@@ -1,5 +1,6 @@
 import { CompanySchema, SavedDraftSchema, type Company, type Draft } from "./auto-apply";
 import { getPlan } from "./billing";
+import { LIFETIME, MONTHLY } from "./credit-packs";
 import { getSql } from "./db";
 import { SITE } from "./site";
 import { programId, programKeys } from "./program-identity";
@@ -8,6 +9,10 @@ type Sql = NonNullable<ReturnType<typeof getSql>>;
 export type ApplicationAccess = {
   pro: boolean;
   lifetime: boolean;
+  monthly: boolean;
+  /** New applications included in any 30 days, and how many were used. */
+  limit: number;
+  used: number;
   free: boolean;
   allowed: boolean;
   available: boolean;
@@ -35,20 +40,28 @@ function entitlement(sql: Sql, email: string, slug: string, pro: boolean) {
       from applications where lower(user_email) = ${email}
     ), balance as (
       select usage.*, exists(select 1 from lifetime_purchases where user_email = ${email} and not refunded) as lifetime,
+        -- Three days cover a renewal notice that arrives late.
+        exists(select 1 from subscriptions where user_email = ${email} and status = 'active' and not refunded
+          and paid_until > now() - interval '3 days') as subscribed,
         greatest(0, (select coalesce(sum(credits), 0) from credit_purchases
           where user_email = ${email} and not refunded) - spent)::int as credits
       from usage
+    ), plan as (
+      select balance.*, greatest(
+        case when lifetime then ${LIFETIME.monthly}::int else 0 end,
+        case when ${pro}::boolean then ${SITE.proMonthlyApplications}::int else 0 end,
+        case when subscribed then ${MONTHLY.monthly}::int else 0 end) as allowance
+      from balance
     )
-    select existing_email, existing_slug, free_slug, credits, lifetime,
+    select existing_email, existing_slug, free_slug, credits, lifetime, subscribed, allowance, monthly::int as used,
       case
         when existing_email is not null then 'revision'
-        -- Both plans store included drafts as 'pro'. Only legacy subscribers have a cap.
-        when lifetime then 'pro'
-        when ${pro}::boolean and monthly < ${SITE.proMonthlyApplications} then 'pro'
+        -- Every plan stores its included drafts as 'pro'.
+        when monthly < allowance then 'pro'
         when total = 0 then 'free'
         when credits > 0 then 'credit'
       end as source
-    from balance
+    from plan
   `;
 }
 
@@ -62,6 +75,9 @@ export async function getApplicationAccess(email: string, slug = ""): Promise<Ap
       return {
         pro,
         lifetime: row.lifetime,
+        monthly: row.subscribed,
+        limit: row.allowance,
+        used: row.used,
         free: row.source === "free" || (row.free_slug != null && programId(row.free_slug) === programId(slug)),
         allowed: row.source !== null,
         available: true,
@@ -77,6 +93,9 @@ export async function getApplicationAccess(email: string, slug = ""): Promise<Ap
   return {
     pro,
     lifetime: false,
+    monthly: false,
+    limit: 0,
+    used: 0,
     free: false,
     allowed: false,
     available: false,

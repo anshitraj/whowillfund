@@ -3,7 +3,7 @@
 import type { CaptureResult, PostHog } from "posthog-js/dist/module.slim.no-external";
 import { readConsent } from "./consent";
 import { analyticsId, posthogHost, projectToken } from "./posthog";
-import type { CreditPack } from "./credit-packs";
+import type { Plan } from "./credit-packs";
 import type { ProgramType, StartupProfile } from "./types";
 
 type Search = { input_type: "idea" | "domain" };
@@ -23,7 +23,7 @@ type Events = {
   draft_saved: Draft;
   draft_failed: Draft;
   draft_feedback: { helpful: boolean; program_type: ProgramType };
-  checkout_clicked: { pack: CreditPack["id"] };
+  checkout_clicked: { pack: Plan["id"] };
 };
 
 // PostHog normally adds the full URL, page title, referrer and entry properties.

@@ -1,5 +1,4 @@
 import { generateText, Output } from "ai";
-import Exa from "exa-js";
 import { z } from "zod";
 import { SEED_PROGRAMS } from "@/data/programs";
 import { mergeProgram, programId, uniquePrograms } from "@/lib/program-identity";
@@ -9,7 +8,9 @@ import { safeFetchPage } from "@/lib/analyze/safe-fetch";
 import { registrableDomain } from "@/lib/analyze/domain";
 import { getSql } from "@/lib/db";
 import { REGIONS, SECTORS, STAGES, type Program } from "@/lib/types";
-import { checkNotability, NOTABILITY_KINDS, trustedDomains } from "./notability";
+import { exaSpend, getExa } from "./exa";
+import { applyFacts, ownSite, readFacts } from "./facts";
+import { checkNotability, isOfficialHost, NOTABILITY_KINDS, trustedDomains } from "./notability";
 import { pickQueries, type CrawlQuery } from "./queries";
 import { searchReddit, searchX } from "./sources";
 
@@ -123,11 +124,40 @@ async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>): Prom
   return out;
 }
 
+/** Scheduled runs are this far apart. Each one searches the next slice of the query list. */
+export const RUN_EVERY_MS = 12 * 3_600_000;
+
+/**
+ * News and listing sites announce programs, but founders need the official page.
+ * Returns the listing re-read from the organisation's own site, or null if none is found.
+ */
+export async function fromOfficialSite(e: Extracted, log: string[]): Promise<{ e: Extracted; c: Candidate } | null> {
+  const exa = getExa();
+  if (!exa) return null;
+  const res = await exa.search(`${e.name} ${e.org} official site apply`, {
+    numResults: 10,
+    contents: { text: { maxCharacters: 6000 } },
+  });
+  const own = res.results.filter((r) => {
+    const h = host(r.url);
+    return h && !SOCIAL.test(h) && (isOfficialHost(h) || ownSite(registrableDomain(h), e.name, e.org));
+  });
+  for (const r of own.slice(0, 3)) {
+    const c: Candidate = { url: r.url, title: r.title ?? "", text: (r as { text?: string }).text ?? "", source: "exa" };
+    if (c.text.length < 200) continue;
+    const match = (await extract(c, log)).find((x) => x.type === e.type && sameProgram(baseName(x.name), baseName(e.name)));
+    const site = match && registrableDomain(host(match.website));
+    if (match && site === registrableDomain(host(r.url))) {
+      const apply = registrableDomain(host(match.applyUrl));
+      return { e: { ...match, notability: e.notability, applyUrl: apply ? match.applyUrl : r.url }, c };
+    }
+  }
+  return null;
+}
+
 async function discover(queries: CrawlQuery[], log: string[]): Promise<Candidate[]> {
-  const key = process.env.EXA_API_KEY;
-  if (!key) log.push("EXA_API_KEY missing — web discovery skipped");
-  if (!process.env.X_BEARER_TOKEN) log.push("X_BEARER_TOKEN missing — X discovery skipped");
-  const exa = key ? new Exa(key) : null;
+  const exa = getExa();
+  if (!exa) log.push("EXA_API_KEY missing — web discovery skipped");
   const since = new Date(Date.now() - 21 * 86_400_000).toISOString();
 
   const results = await pool(queries, 4, async (q): Promise<Candidate[]> => {
@@ -169,7 +199,7 @@ export async function extract(c: Candidate, log: string[]): Promise<Extracted[]>
       output: Output.object({ schema: ExtractSchema }),
       system:
         "You extract startup funding programs (grants, fellowships, accelerators, VC funds) from web pages, tweets and Reddit posts. Only include programs founders can actually apply to or pitch, with an official website. Only include well-known, reputable programs: run by a government body, a major institution or foundation, a big tech company, a major blockchain ecosystem, an established VC firm with a recognisable portfolio, or an accelerator/fellowship with a multi-year track record. Skip obscure or brand-new programs, small or new crypto tokens, one-off hackathons/buildathons/pitch events, programs limited to one university's own students or staff, pay-to-apply schemes, loans or tax credits, generic advice, job posts, events without funding, and anything discontinued for good. Programs whose current round has closed but that run again (annual calls, cohorts) ARE included, with status 'closed', the last deadline, and the next opening date if stated. Never guess URLs: use ones present in the text. Return an empty list when unsure.",
-      prompt: `Source: ${c.source}\nURL: ${c.url}\nPublished: ${c.published ?? "unknown"}\nTitle: ${c.title}\n\n${c.text.slice(0, 6000)}`,
+      prompt: `Today: ${new Date().toISOString().slice(0, 10)}\nSource: ${c.source}\nURL: ${c.url}\nPublished: ${c.published ?? "unknown"}\nTitle: ${c.title}\n\n${c.text.slice(0, 6000)}`,
       abortSignal: AbortSignal.timeout(25_000),
       maxRetries: 1,
     });
@@ -189,7 +219,16 @@ export async function reachable(url: string) {
   }
 }
 
+/** Application form tools that programs use instead of a page of their own. */
+const FORM_HOST = /(^|\.)(typeform\.com|airtable\.com|forms\.gle|docs\.google\.com|tally\.so|jotform\.com|fillout\.com|paperform\.co|hsforms\.com|forms\.office\.com|submittable\.com|smapply\.(io|org)|f6s\.com|gust\.com|awardsplatform\.com|fluxx\.io|bit\.ly)$/;
+
 export function toProgram(e: Extracted, c: Candidate, today: string): Program {
+  // A closing date still ahead means the round is running, unless it has a later opening date.
+  const running = !!e.deadline && /^\d{4}-\d{2}-\d{2}$/.test(e.deadline) && e.deadline >= today && !(e.opensAt && e.opensAt > today);
+  const applyHost = host(e.applyUrl);
+  // Job boards and news sites are not where founders apply.
+  const applyUrl = FORM_HOST.test(applyHost) || registrableDomain(applyHost) === registrableDomain(host(e.website))
+    || ownSite(registrableDomain(applyHost), e.name, e.org) ? e.applyUrl : e.website;
   return {
     slug: slugify(baseName(e.name)),
     name: baseName(e.name),
@@ -204,11 +243,11 @@ export function toProgram(e: Extracted, c: Candidate, today: string): Program {
     regions: e.regions,
     places: cleanPlaces(e.countries),
     cadence: e.cadence,
-    status: e.status,
+    status: running ? "open" : e.status,
     deadline: e.deadline,
     opensAt: e.opensAt && /^\d{4}-\d{2}-\d{2}$/.test(e.opensAt) ? e.opensAt : null,
     website: e.website,
-    applyUrl: e.applyUrl || e.website,
+    applyUrl,
     contacts: [{ label: "Website", url: e.website }],
     requirements: e.requirements.length ? e.requirements : ["See the official page for requirements"],
     perks: [],
@@ -227,11 +266,19 @@ const HIJACKED_RE =
   /\b(online casino|casino bonus|slot (?:gacor|online)|judi online|sportsbook|betting odds|this domain (?:is|may be) for sale|buy this domain|domain is parked)\b/i;
 const OPEN_RE = /applications (?:are )?(?:now )?open|apply now|now accepting applications|accepting applications/i;
 
-/** Re-checks the least recently verified listings and updates their status. */
-async function verifyListings(existing: Program[], count: number, log: string[], runIndex: number) {
+const pageText = (html: string) =>
+  html.replace(/<(script|style|noscript|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;|&#160;/g, " ").replace(/&amp;/g, "&").replace(/&(?:rsquo|#8217|#39);/g, "’").replace(/&(?:ndash|#8211);/g, "–")
+    .replace(/&pound;/g, "£").replace(/&euro;/g, "€").replace(/\s+/g, " ").trim();
+const BLOCKED_RE = /checking your browser|verify you are human|enable javascript/i;
+
+/** Re-checks the least recently verified listings and refreshes their status, dates and missing amounts. */
+async function verifyListings(existing: Program[], count: number, log: string[], runIndex: number, stopAt: number) {
   const sql = getSql();
-  if (!sql) return { verified: 0, closed: 0 };
+  if (!sql) return { verified: 0, closed: 0, refreshed: 0 };
   const today = new Date().toISOString().slice(0, 10);
+  const exa = getExa();
+  let exaReads = 25; // pages that block us or need a browser to show their text
   // Rotate some slots so persistent network failures cannot starve the queue.
   const all = uniquePrograms(existing);
   const offset = (runIndex * count) % Math.max(1, all.length);
@@ -241,59 +288,88 @@ async function verifyListings(existing: Program[], count: number, log: string[],
     || a.lastVerified.localeCompare(b.lastVerified)).slice(0, count);
   let closed = 0;
   let verified = 0;
-  await pool(targets, 5, async (p) => {
+  let refreshed = 0;
+  await pool(targets, 8, async (p) => {
+    if (Date.now() > stopAt) return;
     let status = p.status;
+    let next = p;
+    let changes: string[] = [];
     try {
-      const page = await safeFetchPage(p.applyUrl, { timeoutMs: 8000, maxBytes: 400_000 });
-      const text = page.html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-      if (page.status === 404 || page.status === 410) {
+      const page = await safeFetchPage(p.applyUrl, { timeoutMs: 8000, maxBytes: 700_000 }).catch(() => null);
+      let text = page ? pageText(page.html) : "";
+      const missing = page?.status === 404 || page?.status === 410;
+      if (!missing && (page?.status !== 200 || text.length < 400 || BLOCKED_RE.test(text.slice(0, 1500)))) {
+        const read = exa && exaReads-- > 0
+          ? await exa.read(p.applyUrl).catch(() => null) : null;
+        text = (read?.results[0] as { text?: string } | undefined)?.text ?? "";
+        if (text.length < 200) {
+          log.push(`could not verify ${p.slug} (${page ? `HTTP ${page.status}` : "no response"})`);
+          return;
+        }
+      }
+      if (missing) {
         if (p.applyUrl !== p.website) {
-          log.push(`check application link: ${p.slug} (HTTP ${page.status})`);
+          log.push(`check application link: ${p.slug} (HTTP ${page?.status})`);
           return;
         }
         status = "closed";
-      } else if (page.status !== 200 || text.length < 100 || /checking your browser|verify you are human/i.test(text)) {
-        log.push(`could not verify ${p.slug} (HTTP ${page.status})`);
-        return;
       } else if (HIJACKED_RE.test(text)) {
         status = "closed";
         log.push(`hijacked domain, delisted: ${p.name} (${p.applyUrl})`);
-      } else if (CLOSED_RE.test(text) && !OPEN_RE.test(text)) {
-        status = "closed";
-      } else if (OPEN_RE.test(text) && p.status !== "open" && (!p.opensAt || p.opensAt <= today)) {
-        status = "open";
+      } else {
+        const facts = await readFacts(p, text, today).catch(() => null);
+        const checked = facts && applyFacts(p, facts, text, today);
+        if (checked) ({ program: next, changes } = checked);
+        // Page wording like "Apply now" decides only when the AI check could not run.
+        if (checked) status = checked.status ?? status;
+        else if (CLOSED_RE.test(text) && !OPEN_RE.test(text)) status = "closed";
+        else if (OPEN_RE.test(text) && p.status !== "open" && (!next.opensAt || next.opensAt <= today)) status = "open";
+        // Funds that invest all year have no rounds to close.
+        if (p.type === "venture" && p.cadence !== "batch" && p.cadence !== "rounds" && status !== "open") status = p.status;
       }
     } catch {
       log.push(`could not reach ${p.slug}`);
       return; // network blip — leave as is, retry next run
     }
-    if (p.deadline && p.deadline < today && p.cadence !== "rolling") status = "closed";
+    if (next.deadline && next.deadline < today && next.cadence !== "rolling") status = "closed";
+    if (status !== p.status) changes.push(`status ${p.status} → ${status}`);
     if (status === "closed" && p.status !== "closed") closed++;
+    // A later date than the seed's tells mergeProgram that these facts are newer.
+    const data = { ...next, status, ...(next !== p && changes.length ? { lastVerified: today } : {}) };
     await sql`
       insert into programs (slug, data, type, status, source, source_url, confidence, published, last_verified)
-      values (${p.slug}, ${JSON.stringify({ ...p, status })}, ${p.type}, ${status}, ${p.source}, ${p.sourceUrl ?? null}, 1, true, now())
-      on conflict (slug) do update set status = excluded.status, last_verified = now(), updated_at = now()
+      values (${p.slug}, ${JSON.stringify(data)}, ${p.type}, ${status}, ${p.source}, ${p.sourceUrl ?? null}, 1, true, now())
+      on conflict (slug) do update set status = excluded.status, last_verified = now(), updated_at = now(),
+        data = case when ${changes.length > 0} then excluded.data else programs.data end
     `;
+    if (changes.length) {
+      refreshed++;
+      log.push(`updated ${p.slug}: ${changes.join("; ")}`);
+    }
     verified++;
   });
-  log.push(`verified ${verified} of ${targets.length} listings, ${closed} newly closed`);
-  return { verified, closed };
+  log.push(`verified ${verified} of ${targets.length} listings, ${refreshed} updated, ${closed} newly closed`);
+  return { verified, closed, refreshed };
 }
 
 export async function runCrawl({
   maxPages = 30,
   verify = 25,
   runIndex,
-}: { maxPages?: number; verify?: number; runIndex?: number } = {}): Promise<CrawlReport> {
+  budgetMs = 240_000,
+}: { maxPages?: number; verify?: number; runIndex?: number; budgetMs?: number } = {}): Promise<CrawlReport> {
   const log: string[] = [];
+  const stopAt = Date.now() + budgetMs;
+  exaSpend.usd = 0;
   const started = new Date().toISOString();
   const sql = getSql();
   const today = new Date().toISOString().slice(0, 10);
-  const idx = runIndex ?? Math.floor(Date.now() / (6 * 3_600_000));
+  const idx = runIndex ?? Math.floor(Date.now() / RUN_EVERY_MS);
 
   // Existing index = curated seed + whatever the database already holds.
   const dbRows = sql
-    ? ((await sql`select data, status, last_verified from programs`) as {
+    ? ((await sql`select data, status, last_verified, published from programs`) as {
+        published: boolean;
         data: Program;
         status: Program["status"];
         last_verified: string;
@@ -303,7 +379,10 @@ export async function runCrawl({
   for (const r of dbRows) {
     existing.set(r.data.slug, mergeProgram(existing.get(r.data.slug), r.data, r.status, r.last_verified));
   }
-  const trusted = trustedDomains([...existing.values()].map((p) => p.website));
+  const unpublished = new Set(dbRows.filter((r) => !r.published).map((r) => r.data.slug));
+  // Only sites the organisation runs count: a news page listed by mistake must not vouch for the next one.
+  const trusted = trustedDomains([...existing.values()].filter((p) => !unpublished.has(p.slug)
+    && (p.source === "curated" || ownSite(registrableDomain(host(p.website)), p.name, p.org))).map((p) => p.website));
   const knownApply = new Set([...existing.values()].map((p) => `${host(p.applyUrl)}${new URL(p.applyUrl).pathname}`.replace(/\/$/, "")));
 
   // 1. Discover.
@@ -324,11 +403,29 @@ export async function runCrawl({
   let updated = 0;
   const accepted: CrawlReport["accepted"] = [];
   if (!getModel("fast")) log.push("No AI model configured — extraction skipped");
-  const extracted = await pool(candidates, 4, async (c) => ({ c, items: await extract(c, log) }));
+  const extractBy = Date.now() + budgetMs / 3;
+  const extracted = (await pool(candidates, 6, async (c) => Date.now() > extractBy ? null : { c, items: await extract(c, log) }))
+    .filter((x) => x !== null);
 
-  for (const { c, items } of extracted) {
-    for (const e of items) {
-      if (e.confidence < 0.6 || !e.website || SOCIAL.test(host(e.website))) continue;
+  const postponed = new Set<string>();
+  for (const { c: found, items } of extracted) {
+    for (const first of items) {
+      if (Date.now() > stopAt - budgetMs / 3) {
+        postponed.add(found.url); // out of time: leave it for a later run
+        break;
+      }
+      let e = first;
+      let c = found;
+      if (e.confidence < 0.6 || !e.website) continue;
+      const site = registrableDomain(host(e.website));
+      let official = isOfficialHost(host(e.website)) || trusted.has(site) || ownSite(site, e.name, e.org);
+      const known = existing.has(programId(slugify(baseName(e.name))));
+      if (!official && !known) {
+        const better = await fromOfficialSite(e, log).catch(() => null);
+        if (better) ({ e, c } = better);
+        official = !!better;
+      }
+      if (SOCIAL.test(host(e.website))) continue;
       const p = toProgram(e, c, today);
       let applyKey = "";
       try {
@@ -362,7 +459,9 @@ export async function runCrawl({
         continue;
       }
       // Quality gate: only programs with an official or independently corroborated footprint go live.
-      const notable = await checkNotability({ name: e.name, org: p.org, website: p.website, notability: e.notability, summary: p.summary }, trusted);
+      const notable = official
+        ? await checkNotability({ name: e.name, org: p.org, website: p.website, notability: e.notability, summary: p.summary }, trusted)
+        : { ok: false, reason: `no official site found, only ${host(p.website)}` };
       // Ended rounds of recurring programs are listed too (shown as "Ended").
       const published = notable.ok && e.confidence >= 0.75 && (p.status !== "closed" || p.cadence !== "rolling");
       if (sql) {
@@ -382,12 +481,15 @@ export async function runCrawl({
 
   if (sql && candidates.length) {
     for (const { c, items } of extracted) {
+      if (postponed.has(c.url)) continue;
       await sql`insert into crawl_seen (url, verdict) values (${c.url}, ${items.length ? "program" : "none"}) on conflict (url) do nothing`;
     }
   }
 
   // 6. Re-verify existing listings.
-  const { verified, closed } = await verifyListings([...existing.values()], verify, log, idx);
+  const { verified, closed, refreshed } = await verifyListings([...existing.values()].filter((p) => !unpublished.has(p.slug)), verify, log, idx, stopAt);
+  updated += refreshed;
+  log.push(`Exa cost $${exaSpend.usd.toFixed(3)}`);
 
   const report: CrawlReport = { discovered, processed: candidates.length, added, updated, closed, verified, log, accepted };
   if (sql) {

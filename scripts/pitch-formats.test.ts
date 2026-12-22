@@ -1,13 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { MockLanguageModelV4 } from "ai/test";
-import { applicationFormat, defaultFormat, outreachFormats, renderPitch } from "../src/lib/pitch-formats";
+import { applicationFormat, defaultFormat, outreachFormats, pitchGaps, renderPitch, type PitchCopy } from "../src/lib/pitch-formats";
 import { applicationPrompt } from "../src/lib/application-prompt";
 import { SEED_PROGRAMS } from "../src/data/programs";
 import type { ProgramType } from "../src/lib/types";
 
+const noPitch = Object.fromEntries(["intro", "tagline", "headline", "proof0", "proof1", "proof2", "built0", "built1", "built2",
+  "background", "whyNow"].map((key) => [key, null as string | null]));
 const result = {
-  answers: Object.fromEntries(Array.from({ length: 10 }, (_, i) => ["answer" + i, i ? null : "Scheduling software"])),
+  answers: { ...noPitch, ...Object.fromEntries(Array.from({ length: 10 }, (_, i) => ["answer" + i, i ? null : "Scheduling software"])) },
   fit: "Your work in scheduling software is why I’m writing.",
   missing: ["Dates"],
 };
@@ -44,6 +46,7 @@ test("the eight outreach formats use only supplied facts and the selected recipi
   assert.doesNotMatch(examples[0].body, /https:\/\/example.org\/deck/);
   assert.match(renderPitch(program, company, 1).body, /https:\/\/example.org\/deck/);
   assert.ok(examples[1].subject.startsWith("Built prior scheduling tools"));
+  assert.ok(examples[1].body.startsWith("Hi " + partner.name.split(" ")[0] + ",\n\nI’m Ada, founder of Example. Built prior"));
   assert.equal(examples[2].body.split("\n").length, 4);
   assert.ok(examples[3].body.endsWith("Jay"));
   assert.ok(examples[4].body.includes(extra.ask));
@@ -84,7 +87,7 @@ test("claims the profile does not support are cut before a draft is returned", a
   const reply = (money: string | null) => ({
     ...base,
     content: [{ type: "text" as const, text: JSON.stringify({
-      answers: { answer0: "We schedule appointments.", answer1: null, answer2: null, answer3: money, answer4: null }, fit: null, missing: [],
+      answers: { ...noPitch, answer0: "We schedule appointments.", answer1: null, answer2: null, answer3: money, answer4: null }, fit: null, missing: [],
     }) }],
   });
   model.doGenerate = async (options) => {
@@ -98,8 +101,30 @@ test("claims the profile does not support are cut before a draft is returned", a
     assert.match(prompts[1], /We have secured/);
     assert.equal(draft.answers[0].answer, "We schedule appointments.");
     assert.equal(draft.answers[3].answer, "Not provided");
-    assert.ok(draft.missing.includes(draft.answers[3].question));
+    assert.ok(draft.missing.at(-1)?.includes(draft.answers[3].question));
   } finally {
     model.doGenerate = original;
   }
+});
+
+test("a product without users gets the before-traction email, built from the checked facts", async () => {
+  const { CompanySchema } = await import("../src/lib/auto-apply");
+  const company = CompanySchema.parse({ name: "Example", founderName: "Ada", oneLiner: "Scheduling, matched to you.",
+    founders: "Ada - Founder", traction: "600 clinics listed", round: "$120K", stage: "pre-seed" });
+  const program = SEED_PROGRAMS.find((p) => p.type === "venture")!;
+  const copy: PitchCopy = { intro: "We help clinics fill empty slots.", tagline: "Scheduling for clinics", headline: "600 clinics listed",
+    background: "", whyNow: "", proof: [], built: ["Live at example.org with 600 clinics listed"] };
+  assert.equal(defaultFormat(company, copy), 2);
+  assert.equal(defaultFormat(company, { ...copy, proof: ["12 paying clinics"] }), 1);
+  const { subject, body } = renderPitch(program, company, 2, "", undefined, {}, copy);
+  assert.equal(subject, "Example -- Scheduling for clinics -- 600 clinics listed -- Pre-seed");
+  assert.match(body, /I’m Ada, founder of Example\.\n\nWe help clinics fill empty slots\./);
+  assert.match(body, /raising \$120K for our pre-seed round/);
+  // A bare title is not a track record, with or without checked facts.
+  for (const text of [body, renderPitch(program, company, 1).body]) assert.doesNotMatch(text, /Ada - Founder/);
+  assert.ok(pitchGaps(company, copy).some((gap) => gap.includes("One real result")));
+  // Grant and fellowship teams are not asked for a pitch meeting or told about a round.
+  const grant = renderPitch({ ...program, type: "grant" }, company, 2, "", undefined, {}, copy).body;
+  assert.match(grant, /one-page summary/);
+  assert.doesNotMatch(grant, /raising|10 minutes/);
 });

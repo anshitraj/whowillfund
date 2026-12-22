@@ -117,3 +117,32 @@ create table if not exists support_requests (
   resolved_at timestamptz
 );
 create index if not exists support_open_idx on support_requests (created_at) where resolved_at is null;
+
+-- Monthly plan. Webhooks copy the current state from Dodo, so order of delivery does not matter.
+create table if not exists subscriptions (
+  subscription_id text primary key,
+  user_email      text not null,
+  customer_id     text not null,
+  status          text not null,
+  paid_until      timestamptz not null,
+  refunded        boolean not null default false,
+  created_at      timestamptz not null default now(),
+  updated_at      timestamptz not null default now()
+);
+create index if not exists subscriptions_user_idx on subscriptions (user_email);
+
+-- Email alerts are on for paid accounts until switched off. The token works in the unsubscribe link.
+create table if not exists alert_settings (
+  user_email text primary key,
+  enabled    boolean not null default true,
+  token      uuid not null unique default gen_random_uuid()
+);
+
+-- What each account was already told about, so no program is sent twice for the same reason.
+create table if not exists alert_log (
+  user_email   text not null,
+  program_slug text not null,
+  kind         text not null check (kind in ('new', 'deadline')),
+  sent_at      timestamptz not null default now(),
+  primary key (user_email, program_slug, kind)
+);

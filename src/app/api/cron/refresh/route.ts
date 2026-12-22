@@ -10,7 +10,7 @@ export const maxDuration = 300;
  * Only Vercel's scheduler can invoke it, so there is no secret to check.
  */
 export const POST = handleSchedule(async (meta) => {
-  const report = await runCrawl({ maxPages: 12, verify: 25 });
+  const report = await runCrawl({ maxPages: 20, verify: 90 });
   if (!report.verified && !report.updated && !report.added) throw new Error("No program updates or successful checks.");
   revalidateTag(PROGRAMS_TAG, "max");
   console.log(

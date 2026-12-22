@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         <section>
           <h2>The short version</h2>
           <p>
-            You can browse {SITE.name} without an account. Sign in to save drafts and use credits. We don&apos;t show
+            You can browse {SITE.name} without an account. Sign in to save drafts and use a paid plan. We don&apos;t show
             ads or sell your data. We never send a pitch or submit an application for you.
           </p>
         </section>
@@ -57,9 +57,14 @@ export default function PrivacyPage() {
               reopen and revise them. Include only information you’re comfortable sharing.
             </li>
             <li>
-              <strong>Payments and credits.</strong> Dodo Payments handles one-time purchases and existing
-              subscriptions. We use payment records to confirm purchases and track your balance. We record which program
-              used your free application so you can revise it without spending credits. We don’t store your card
+              <strong>Email alerts.</strong> On a paid plan, we match your saved profile with our listings and email you
+              new matches and deadlines through Resend. We record which programs we told you about so we don’t repeat them.
+              Turn alerts off from any alert email or your dashboard.
+            </li>
+            <li>
+              <strong>Payments and plans.</strong> Dodo Payments handles one-time purchases and
+              subscriptions. We use payment records to confirm your plan and count your applications. We record which program
+              used your free application so you can revise it for free. We don’t store your card
               details.
             </li>
             <li>

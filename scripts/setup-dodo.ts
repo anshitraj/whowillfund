@@ -6,8 +6,9 @@ import { PACKS } from "../src/lib/credit-packs";
 config({ path: [".env.local", ".env"], quiet: true });
 const file = ".env.local";
 const siteName = process.env.NEXT_PUBLIC_SITE_NAME?.trim() || "Who Will Fund";
-const events = ["payment.succeeded", "refund.succeeded", "dispute.lost",
-  ...(process.env.DODO_PRO_PRODUCT_ID ? ["subscription.active" as const] : [])] as const;
+const events = ["payment.succeeded", "refund.succeeded", "dispute.lost", "subscription.active", "subscription.renewed",
+  "subscription.updated", "subscription.on_hold", "subscription.past_due", "subscription.paused", "subscription.unpaused",
+  "subscription.cancelled", "subscription.expired", "subscription.failed"] as const;
 
 class SetupError extends Error {}
 
@@ -46,7 +47,7 @@ async function main() {
   const brand_id = brands[0].brand_id;
   const settings: Record<string, string> = { DODO_BRAND_ID: brand_id };
   const products = [];
-  for await (const product of client.products.list({ brand_id, recurring: false, archived: false })) {
+  for await (const product of client.products.list({ brand_id, archived: false })) {
     products.push(product);
   }
   for (const pack of PACKS) {
@@ -61,12 +62,16 @@ async function main() {
       : await client.products.create({
           name, brand_id, tax_category: "saas",
           metadata: { fundscout_pack: pack.id },
-          price: { type: "one_time_price", price: pack.cents, currency: "USD", tax_inclusive: true },
+          price: pack.recurring
+            ? { type: "recurring_price", price: pack.cents, currency: "USD", tax_inclusive: true,
+                payment_frequency_count: 1, payment_frequency_interval: "Month",
+                subscription_period_count: 10, subscription_period_interval: "Year" }
+            : { type: "one_time_price", price: pack.cents, currency: "USD", tax_inclusive: true },
         }, { maxRetries: 0 });
     if (!matchesProduct(pack, product, brand_id))
-      throw new SetupError(`Check the brand and one-time USD price for ${pack.name}.`);
+      throw new SetupError(`Check the brand and USD price for ${pack.name}.`);
     settings[pack.productKey] = product.product_id;
-    console.log(`${name} · ${pack.price} one time · ${existing.length ? "verified" : "created"}`);
+    console.log(`${name} · ${pack.price} ${pack.recurring ? "a month" : "one time"} · ${existing.length ? "verified" : "created"}`);
   }
   saveSettings(settings);
   if (!webhook) {

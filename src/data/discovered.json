@@ -12567,10 +12567,10 @@
     "name": "Forum Ventures Accelerator & Fund",
     "org": "Forum Ventures",
     "type": "accelerator",
-    "summary": "Forum Ventures is an early-stage fund, accelerator, and community for B2B SaaS startups, offering funding and intensive programming.",
-    "amount": "$100K - $250K",
-    "amountUsd": 250000,
-    "equity": "Equity",
+    "summary": "Accelerator and pre-seed fund for B2B tech startups. Invests $100K and pairs each company with a managing director who works on sales, first customers and fundraising.",
+    "amount": "$100K",
+    "amountUsd": 100000,
+    "equity": "7.5% on a post-money SAFE",
     "sectors": [
       "b2b-saas",
       "ai"
@@ -12589,7 +12589,7 @@
     "deadline": null,
     "opensAt": null,
     "website": "https://www.forumvc.com",
-    "applyUrl": "https://builtin.com/job/founder-ai-labor-financial-operations/13059733",
+    "applyUrl": "https://www.forumvc.com/pitch-us",
     "contacts": [
       {
         "label": "Website",
@@ -12597,20 +12597,20 @@
       }
     ],
     "requirements": [
-      "Early-stage operator experience",
-      "B2B SaaS focus",
-      "Canada or US-based"
+      "An MVP in market, or close to it",
+      "B2B tech startup with under $500K raised",
+      "Based in North America (remote is fine)"
     ],
     "perks": [
       "Partner office hours",
       "Demo day / investor access",
       "Founder network"
     ],
-    "eligibilityNote": "Focuses primarily on B2B SaaS startups and founders based in North America.",
+    "eligibilityNote": "For B2B tech companies at pre-seed that have raised less than $500K. Works with founders across North America. Solo and first-time founders are welcome.",
     "notability": "Covered by 11 independent sources (crunchbase.com, businesswire.com, techcrunch.com, betakit.com)",
     "source": "curated",
-    "sourceUrl": "https://builtin.com/job/founder-ai-labor-financial-operations/13059733",
-    "lastVerified": "2026-12-20",
+    "sourceUrl": "https://www.forumvc.com/accelerator",
+    "lastVerified": "2026-12-23",
     "addedAt": "2026-12-20"
   },
   {

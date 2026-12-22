@@ -1,10 +1,15 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { codeEmail, paymentEmail, subscriptionEmail, welcomeEmail } from "../src/lib/email/templates";
+import { alertEmail, codeEmail, monthlyEmail, paymentEmail, subscriptionEmail, welcomeEmail } from "../src/lib/email/templates";
 
+const card = (slug: string, name: string, amount: string) => ({ slug, name, amount }) as Parameters<typeof alertEmail>[1][number]["card"];
 const messages = [
+  alertEmail("Acme", [
+    { card: card("techstars", "Health AI Grant", "Up to $50K"), kind: "deadline", when: "Closes Jan 30, 2030" },
+    { card: card("y-combinator", "Early Clinic Tech Fund", "$250K"), kind: "new", when: "No deadline" },
+  ], "00000000-0000-4000-8000-000000000000"),
+  monthlyEmail(),
   codeEmail("048219", new Date("2030-01-01T14:35:00Z"), "sign-in"),
   welcomeEmail(),
-  paymentEmail(15, 499),
   paymentEmail(null, 1900),
   subscriptionEmail(),
 ];

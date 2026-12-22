@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
-import { billingConfigured, checkoutReady, createCheckoutSession, createPortalSession } from "@/lib/billing";
+import { checkoutReady, createCheckoutSession, createPortalSession } from "@/lib/billing";
 import { findPack } from "@/lib/credit-packs";
 import { getSql } from "@/lib/db";
 import { analyticsId } from "@/lib/posthog";
@@ -18,16 +18,20 @@ export async function POST(req: Request) {
     return NextResponse.redirect(`${origin}/login?next=${encodeURIComponent(next)}`, 303);
   }
   try {
-    if (portal && billingConfigured()) {
+    if (portal && process.env.DODO_PAYMENTS_API_KEY) {
       const url = await createPortalSession(email);
       return NextResponse.redirect(url ?? `${origin}/dashboard`, 303);
     }
     const sql = getSql();
     if (!pack || !checkoutReady(pack) || !sql)
       return NextResponse.redirect(`${origin}/pricing?billing=unconfigured`, 303);
-    const [membership] = await sql`select 1 from lifetime_purchases where user_email=${email.trim().toLowerCase()} and not refunded limit 1`;
-    if (membership) return NextResponse.redirect(`${origin}/dashboard`, 303);
-    if (pack.credits !== null) await sql`select payment_id from credit_purchases limit 0`;
+    // Fails here, before anyone pays, if the purchase tables are missing.
+    const account = email.trim().toLowerCase();
+    const [owned] = await sql`select
+      exists(select 1 from lifetime_purchases where user_email=${account} and not refunded) as lifetime,
+      exists(select 1 from subscriptions where user_email=${account} and not refunded
+        and status in ('active','past_due','on_hold','paused') and paid_until > now() - interval '30 days') as monthly`;
+    if (owned.lifetime || (pack.recurring && owned.monthly)) return NextResponse.redirect(`${origin}/dashboard`, 303);
     const url = await createCheckoutSession(email, session.user?.name, origin, pack, analyticsId(form?.get("analytics_id")));
     return NextResponse.redirect(url, 303);
   } catch {

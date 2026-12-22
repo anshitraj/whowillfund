@@ -9,24 +9,23 @@ import { programPhase } from "@/lib/deadline";
 import { programKeys } from "@/lib/program-identity";
 import { getProgram } from "@/lib/programs";
 import { rateLimit } from "@/lib/rate-limit";
-import { SITE } from "@/lib/site";
 
-function denied(pro: boolean, needsConsent: boolean) {
+function denied(limit: number, needsConsent: boolean) {
   if (needsConsent) {
     return NextResponse.json(
       { error: "This draft costs one credit. Refresh and confirm before continuing." },
       { status: 409 },
     );
   }
-  if (pro) {
+  if (limit) {
     return NextResponse.json(
       {
-        error: `You’ve used your ${SITE.proMonthlyApplications} applications this month. Existing drafts are still editable.`,
+        error: `You’ve used all ${limit} applications for the last 30 days. You can still revise your existing drafts.`,
       },
       { status: 429 },
     );
   }
-  return NextResponse.json({ error: "Choose a credit pack or Lifetime to draft another application.", upgrade: true }, { status: 402 });
+  return NextResponse.json({ error: "Choose Monthly or Lifetime to draft another application.", upgrade: true }, { status: 402 });
 }
 
 export async function POST(req: Request) {
@@ -56,15 +55,15 @@ export async function POST(req: Request) {
   if (!access.available) {
     return NextResponse.json({ error: "Draft storage is temporarily unavailable. Please try again." }, { status: 503 });
   }
-  if (!access.allowed) return denied(access.pro, false);
+  if (!access.allowed) return denied(access.limit, false);
   const spendCredit = access.requiresCredit && body.spendCredit === true;
-  if (access.requiresCredit && !spendCredit) return denied(access.pro, true);
+  if (access.requiresCredit && !spendCredit) return denied(access.limit, true);
   if (!hasAI()) return NextResponse.json({ error: "AI drafting isn't configured on this server." }, { status: 503 });
 
   try {
     const draft = await draftApplication(program, parsed.data);
     const result = await saveApplication({ email, slug, pro: access.pro, spendCredit, profile: parsed.data, draft });
-    if (!result.saved) return denied(access.pro, result.needsConsent);
+    if (!result.saved) return denied(access.limit, result.needsConsent);
     return NextResponse.json({ draft, ...result });
   } catch {
     console.error("[auto-apply] Draft generation or storage failed.");

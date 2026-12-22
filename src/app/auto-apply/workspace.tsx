@@ -8,7 +8,8 @@ import { CompanyProfile } from "@/components/company-profile";
 import { PitchContact } from "@/components/pitch-contact";
 import type { Company, Draft } from "@/lib/auto-apply";
 import { readJson } from "@/lib/read-json";
-import { PACKS } from "@/lib/credit-packs";
+import { Water } from "@/components/water";
+import { LIFETIME, MONTHLY, PACKS } from "@/lib/credit-packs";
 import type { ApplicationAccess } from "@/lib/application-access";
 import { DraftView } from "./draft-view";
 import { CheckoutForm } from "@/components/checkout-form";
@@ -89,8 +90,8 @@ export function Workspace({
           </h1>
         </div>
         <Link href="/dashboard" className="text-sm text-muted hover:underline">
-          {access.lifetime ? "Lifetime · Unlimited applications · Dashboard ↗" : access.available
-            ? `${credits} paid credits · ${access.free && !revise ? "First application free · " : ""}Dashboard ↗`
+          {access.limit ? `${Math.max(0, access.limit - access.used)} of ${access.limit} applications left · Dashboard ↗` : access.available
+            ? `${credits ? `${credits} paid applications · ` : ""}${access.free && !revise ? "First application free · " : ""}Dashboard ↗`
             : "Dashboard ↗"}
         </Link>
       </div>
@@ -140,7 +141,7 @@ export function Workspace({
               </ul>
 
               {ended && !revise ? (
-                <p className="mt-5 text-sm text-muted">This application round has ended. Choose another program. No credit was used.</p>
+                <p className="mt-5 text-sm text-muted">This application round has ended. Choose another program. This didn’t use an application.</p>
               ) : !access.available ? (
                 <p className="mt-5 text-sm text-danger">Couldn’t verify your balance. Refresh the page to retry.</p>
               ) : access.allowed ? (
@@ -149,24 +150,30 @@ export function Workspace({
                     type="button"
                     onClick={draft}
                     disabled={!company || busy}
-                    className="action action-dark mt-6 w-full disabled:opacity-55"
+                    aria-busy={busy}
+                    className="action action-dark relative isolate mt-6 w-full disabled:opacity-55 aria-busy:cursor-progress aria-busy:opacity-100"
                   >
+                    {busy && <Water seconds={18} />}
                     {busy
-                      ? "Preparing your draft…"
+                      ? revise ? "Rewriting your draft…" : "Writing your draft…"
                       : revise
                         ? "Revise draft for free"
-                        : `Prepare ${program.type === "venture" ? "pitch email" : "application"}${spendCredit ? " · 1 credit" : access.free ? " for free" : ""}`}
+                        : `Prepare ${program.type === "venture" ? "pitch email" : "application"}${spendCredit ? " · uses 1 of " + credits : access.free ? " for free" : ""}`}
                   </button>
                   <p className="mt-3 text-center text-sm text-muted">
-                    {company ? "You’ll get an editable email and application prompt. Nothing is sent automatically." : "Save your pitch profile first. Setting it up is free."}
+                    {busy ? "Writing it, then checking every claim against your profile. Usually about 20 seconds." : company ? "You’ll get an editable email and application prompt. Nothing is sent automatically." : "Save your pitch profile first. Setting it up is free."}
                   </p>
                 </>
               ) : (
                 <div className="mt-6 border-t border-line pt-5">
-                  <h3 className="font-medium">Choose a plan</h3>
-                  <p className="mt-2 text-sm text-muted">Use a credit per new program or get unlimited applications for life.</p>
+                  <h3 className="font-medium">{access.limit ? "You’ve reached your limit" : "Choose a plan"}</h3>
+                  <p className="mt-2 text-sm text-muted">
+                    {access.limit
+                      ? `You’ve prepared ${access.limit} new programs in the last 30 days. More open up as those pass 30 days. You can still revise saved drafts.`
+                      : `Prepare ${MONTHLY.monthly} new programs a month, or ${LIFETIME.monthly} a month for life.`}
+                  </p>
                   <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                    {PACKS.map((pack) => (
+                    {PACKS.filter((pack) => !access.lifetime && !(pack.recurring && access.limit)).map((pack) => (
                       <CheckoutForm key={pack.id} pack={pack} ready={availablePacks.includes(pack.id)} compact />
                     ))}
                   </div>

@@ -5,13 +5,13 @@ import { existsSync } from "node:fs";
 import { CompactSign, exportJWK, generateKeyPair } from "jose";
 import { POST } from "../src/app/api/webhooks/neon/route";
 import { SITE } from "../src/lib/site";
-import { codeEmail, paymentEmail, subscriptionEmail, welcomeEmail } from "../src/lib/email/templates";
+import { codeEmail, paymentEmail, subscriptionEmail, welcomeEmail, monthlyEmail } from "../src/lib/email/templates";
 
 test("messages read well without images or HTML and distinguish the products", () => {
   const code = codeEmail("001927", new Date("2030-01-01T14:18Z"), "sign-in");
   const credits = paymentEmail(15, 499);
   const lifetime = paymentEmail(null, 1900);
-  for (const mail of [code, welcomeEmail(), subscriptionEmail(), credits, lifetime]) {
+  for (const mail of [code, welcomeEmail(), subscriptionEmail(), monthlyEmail(), credits, lifetime]) {
     assert.match(mail.html, /<h1/);
     assert.doesNotMatch(mail.html, /<script/);
     // Only our own images. The GitHub icon is decorative; the rest say what they show.
@@ -30,7 +30,8 @@ test("messages read well without images or HTML and distinguish the products", (
   assert.match(code.html, /001927/);
   assert.doesNotMatch(code.subject, /001927/);
   assert.match(credits.text, /15 credits[\s\S]+\$4\.99 USD/);
-  assert.match(lifetime.text, /Lifetime[\s\S]+\$19\.00 USD/);
+  assert.match(lifetime.text, /100 new programs a month, for life[\s\S]+\$19\.00 USD/);
+  assert.match(monthlyEmail().text, /30 new programs a month[\s\S]+renews every month/);
   assert.match(subscriptionEmail().text, /subscription is active/);
   assert.match(welcomeEmail().text, /Find my matches/);
 });

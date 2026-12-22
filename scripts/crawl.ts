@@ -7,13 +7,13 @@ import { config } from "dotenv";
 config({ path: ".env.local" });
 
 async function main() {
-  const { runCrawl } = await import("../src/lib/crawler");
+  const { runCrawl, RUN_EVERY_MS } = await import("../src/lib/crawler");
   const arg = (name: string, fallback: number) => {
     const i = process.argv.indexOf(`--${name}`);
     return i > -1 ? Number(process.argv[i + 1]) : fallback;
   };
   const started = Date.now();
-  const report = await runCrawl({ maxPages: arg("pages", 15), verify: arg("verify", 10), runIndex: arg("run", Math.floor(Date.now() / 21_600_000)) });
+  const report = await runCrawl({ maxPages: arg("pages", 15), verify: arg("verify", 10), runIndex: arg("run", Math.floor(Date.now() / RUN_EVERY_MS)) });
   console.log(report.log.join("\n"));
   // --save: keep accepted finds for `npm run merge:research` (works without a database).
   if (process.argv.includes("--save") && report.accepted.length) {

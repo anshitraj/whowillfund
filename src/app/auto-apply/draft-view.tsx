@@ -7,6 +7,7 @@ import { applicationPrompt } from "@/lib/application-prompt";
 import type { Program } from "@/lib/types";
 import { track } from "@/lib/analytics";
 import { readConsent, subscribeConsent } from "@/lib/consent";
+import { Water } from "@/components/water";
 import Link from "next/link";
 
 const agents = [
@@ -85,10 +86,10 @@ export function DraftView({
   const route = program.pitch;
   const findPerson = (email?: string) => people.find((person) => person.email === email);
   const [lastSaved, setLastSaved] = useState(() => {
-    const format = draft.edits?.format ?? draft.format ?? defaultFormat(profile);
+    const format = draft.edits?.format ?? draft.format ?? defaultFormat(profile, draft.pitch);
     const partner = findPerson(draft.edits?.partner)?.email ?? "";
     const extra: OutreachExtras = draft.edits?.extra ?? {};
-    const content = draft.edits ?? renderPitch(program, profile, format, draft.fit, findPerson(partner), extra);
+    const content = draft.edits ?? renderPitch(program, profile, format, draft.fit, findPerson(partner), extra, draft.pitch);
     return {
       format, partner, extra,
       prompt: draft.edits?.prompt ?? applicationPrompt(program, profile, draft),
@@ -126,11 +127,11 @@ export function DraftView({
   const dm = format === 6;
 
   function reformat(next: Partial<Pick<typeof edits, "format" | "partner" | "extra">>) {
-    const current = renderPitch(program, profile, format, draft.fit, selected, extra);
+    const current = renderPitch(program, profile, format, draft.fit, selected, extra, draft.pitch);
     if ((current.subject !== subject || current.body !== body) &&
       !window.confirm("Replace the edited message with a fresh version from your profile?")) return;
     const values = { ...edits, ...next };
-    setEdits({ ...values, ...renderPitch(program, profile, values.format, draft.fit, findPerson(values.partner), values.extra) });
+    setEdits({ ...values, ...renderPitch(program, profile, values.format, draft.fit, findPerson(values.partner), values.extra, draft.pitch) });
     setConfirmed(false);
     setNotice("");
   }
@@ -268,12 +269,13 @@ export function DraftView({
       </div>
       {draft.missing.length > 0 && (
         <div className="border-l-2 border-fellowship pl-3 text-sm">
-          <h3 className="font-medium">Still needed from you</h3>
+          <h3 className="font-medium">What would make this stronger</h3>
           <ul className="mt-2 list-disc wrap-anywhere space-y-1 pl-4 text-muted">
             {draft.missing.map((m, i) => (
               <li key={i}>{m}</li>
             ))}
           </ul>
+          <p className="mt-2 text-muted">Add what you have in Edit profile, then revise this draft for free.</p>
         </div>
       )}
       {program.type === "venture" ? emailPanel : promptPanel}
@@ -288,7 +290,8 @@ export function DraftView({
         ))}
       </details>
       {program.type === "venture" ? promptPanel : emailPanel}
-      {dirty && <button className="action action-dark w-full" onClick={saveEdits} disabled={saving || !prompt.trim()}>
+      {dirty && <button className="action action-dark relative isolate w-full" aria-busy={saving} onClick={saveEdits} disabled={saving || !prompt.trim()}>
+        {saving && <Water seconds={2} />}
         {saving ? "Saving…" : "Save edits for free"}
       </button>}
       {notice && <p role="status" className="text-sm text-muted">{notice}</p>}

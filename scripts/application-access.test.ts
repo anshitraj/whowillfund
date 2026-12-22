@@ -4,6 +4,7 @@ import test from "node:test";
 import { getApplicationAccess, getSavedApplication, saveApplication } from "../src/lib/application-access";
 import { CompanySchema, type Draft } from "../src/lib/auto-apply";
 import { getSql } from "../src/lib/db";
+import { LIFETIME, MONTHLY } from "../src/lib/credit-packs";
 import { SITE } from "../src/lib/site";
 import { localPostgres } from "./test-postgres";
 
@@ -29,11 +30,13 @@ test("draft access and billing transactions", async (t) => {
   const email = `free-${id}@example.invalid`;
   const lifetimeEmail = `lifetime-${id}@example.invalid`;
   const proEmail = `pro-${id}@example.invalid`;
+  const monthlyEmail = `monthly-${id}@example.invalid`;
   process.env.PRO_EMAILS = proEmail;
   t.after(async () => {
     await sql`delete from lifetime_purchases where user_email=${lifetimeEmail}`;
-    await sql`delete from applications where lower(user_email) in (${email}, ${proEmail}, ${lifetimeEmail})`;
-    await sql`delete from credit_purchases where user_email in (${email}, ${proEmail}, ${lifetimeEmail})`;
+    await sql`delete from subscriptions where user_email=${monthlyEmail}`;
+    await sql`delete from applications where lower(user_email) in (${email}, ${proEmail}, ${lifetimeEmail}, ${monthlyEmail})`;
+    await sql`delete from credit_purchases where user_email in (${email}, ${proEmail}, ${lifetimeEmail}, ${monthlyEmail})`;
     await close?.();
   });
   const profile = CompanySchema.parse({
@@ -97,22 +100,49 @@ test("draft access and billing transactions", async (t) => {
     assert.equal((await getApplicationAccess(email, "paid")).requiresCredit, false);
   });
 
-  await t.test("lifetime bypasses monthly limits, preserves credits and ends on refund", async () => {
+  await t.test("lifetime has its own monthly limit, then uses credits, and ends on refund", async () => {
     const owner = { email: lifetimeEmail };
     assert.equal((await save("first", owner)).free, true);
     await buy(lifetimeEmail, 15);
     await sql`insert into lifetime_purchases(payment_id, user_email) values(${randomUUID()}, ${lifetimeEmail})`;
-    for (let i = 0; i <= SITE.proMonthlyApplications; i++) {
-      assert.equal((await save("program-" + i, owner)).saved, true);
-    }
+    assert.equal((await save("program-1", owner)).saved, true);
     const active = await getApplicationAccess(lifetimeEmail.toUpperCase());
     assert.ok(active.lifetime && active.allowed && !active.requiresCredit);
+    assert.deepEqual([active.limit, active.used], [LIFETIME.monthly, 1]);
+    await sql`insert into applications(user_email,program_slug,billing_source)
+      select ${lifetimeEmail}, 'filler-' || n, 'pro' from generate_series(1, ${LIFETIME.monthly - 1}::int) n`;
+    assert.equal((await getApplicationAccess(lifetimeEmail)).requiresCredit, true);
+    assert.equal((await getApplicationAccess(lifetimeEmail, "program-1")).requiresCredit, false);
     assert.equal(active.credits, 15);
     await sql`update lifetime_purchases set refunded=true where user_email=${lifetimeEmail}`;
     const revoked = await getApplicationAccess(lifetimeEmail);
     assert.ok(!revoked.lifetime && revoked.requiresCredit);
     assert.equal((await save("program-1", owner)).saved, true);
     assert.equal((await getApplicationAccess(lifetimeEmail)).credits, 15);
+  });
+
+  await t.test("monthly includes 30 new programs in 30 days and stops when it lapses or is refunded", async () => {
+    const owner = { email: monthlyEmail };
+    await sql`insert into subscriptions(subscription_id,user_email,customer_id,status,paid_until)
+      values (${randomUUID()},${monthlyEmail},'c1','active',now() + interval '20 days')`;
+    const start = await getApplicationAccess(monthlyEmail);
+    assert.ok(start.monthly && start.allowed && !start.lifetime);
+    assert.equal(start.limit, MONTHLY.monthly);
+    await sql`insert into applications(user_email,program_slug,billing_source)
+      select ${monthlyEmail}, 'month-' || n, 'pro' from generate_series(1, ${MONTHLY.monthly - 1}::int) n`;
+    const race = await Promise.all([save("last-a", owner), save("last-b", owner)]);
+    assert.equal(race.filter((row) => row.saved).length, 1);
+    assert.equal((await getApplicationAccess(monthlyEmail)).allowed, false);
+    assert.equal((await save("month-1", owner)).saved, true);
+    await sql`update applications set created_at=now() - interval '31 days' where user_email=${monthlyEmail} and program_slug='month-2'`;
+    assert.equal((await getApplicationAccess(monthlyEmail)).allowed, true);
+    for (const change of [sql`update subscriptions set status='cancelled' where user_email=${monthlyEmail}`,
+      sql`update subscriptions set status='active', refunded=true where user_email=${monthlyEmail}`,
+      sql`update subscriptions set refunded=false, paid_until=now() - interval '4 days' where user_email=${monthlyEmail}`]) {
+      await change;
+      const ended = await getApplicationAccess(monthlyEmail);
+      assert.ok(!ended.monthly && !ended.allowed && ended.limit === 0);
+    }
   });
 
   await t.test("legacy drafts are never billed to a pack, Pro uses credits only after the cap", async () => {

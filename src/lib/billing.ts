@@ -1,11 +1,13 @@
 import DodoPayments from "dodopayments";
 import { analyticsId } from "./posthog";
 
-import { RECEIPT_PRODUCTS, type CreditPack, type ReceiptProduct } from "./credit-packs";
+import { MONTHLY, PACKS, RECEIPT_PRODUCTS, type Plan, type ReceiptProduct } from "./credit-packs";
+import { getSql } from "./db";
 import type { Payment } from "dodopayments/resources/payments";
 import type { Product } from "dodopayments/resources/products";
+import type { Subscription } from "dodopayments/resources/subscriptions";
 
-// Keep existing subscribers' access and portal, but sell only one-time packs.
+// The retired Pro subscription. Its subscribers keep their access and billing portal.
 export const billingConfigured = () => Boolean(process.env.DODO_PAYMENTS_API_KEY && process.env.DODO_PRO_PRODUCT_ID);
 
 let client: DodoPayments | null = null;
@@ -54,31 +56,33 @@ export async function getPlan(email: string): Promise<{ pro: boolean; customerId
   return { pro, customerId };
 }
 
-export function productId(pack: ReceiptProduct) {
+export function productId(pack: Plan | ReceiptProduct) {
   return process.env[pack.productKey]?.trim();
 }
 
-export function checkoutReady(pack: CreditPack) {
+export function checkoutReady(pack: Plan) {
   return Boolean(
     process.env.DODO_PAYMENTS_API_KEY &&
     process.env.DODO_PAYMENTS_WEBHOOK_KEY &&
     process.env.DATABASE_URL &&
     productId(pack) &&
-    RECEIPT_PRODUCTS.filter((p) => productId(p) === productId(pack)).length === 1,
+    ![...PACKS, ...RECEIPT_PRODUCTS].some((p) => p.id !== pack.id && productId(p) === productId(pack)),
   );
 }
 
-export function matchesProduct(pack: CreditPack, { price, brand_id }: Product, brand = process.env.DODO_BRAND_ID) {
+export function matchesProduct(pack: Plan, { price, brand_id }: Product, brand = process.env.DODO_BRAND_ID) {
   return (!brand || brand_id === brand) &&
-    price.type === "one_time_price" && price.price === pack.cents && price.currency === "USD" &&
-    !price.pay_what_you_want && !price.discount_bps && !price.discount && !price.purchasing_power_parity;
+    (pack.recurring
+      ? price.type === "recurring_price" && price.payment_frequency_interval === "Month" && price.payment_frequency_count === 1
+      : price.type === "one_time_price" && !price.pay_what_you_want) &&
+    price.type !== "usage_based_price" && price.price === pack.cents && price.currency === "USD" && !price.discount_bps && !price.discount && !price.purchasing_power_parity;
 }
 
 export async function createCheckoutSession(
   email: string,
   name: string | null | undefined,
   origin: string,
-  pack: CreditPack,
+  pack: Plan,
   visitor?: string,
 ) {
   const product_id = productId(pack);
@@ -136,8 +140,21 @@ export function packReceipt(payment: Receipt) {
   return { paymentId: payment.payment_id, email, credits: pack.credits, refunded: payment.refund_status === "full" };
 }
 
+/** The account and paid period behind a Monthly subscription, or null if it is some other product. */
+export function monthlySubscription(sub: Pick<Subscription,
+  "subscription_id" | "product_id" | "customer" | "metadata" | "status" | "next_billing_date">) {
+  const email = sub.customer?.email?.trim().toLowerCase();
+  const owner = sub.metadata?.app_user_email;
+  if (!email || !productId(MONTHLY) || sub.product_id !== productId(MONTHLY) || (owner && owner !== email)) return null;
+  return { id: sub.subscription_id, email, customerId: sub.customer.customer_id, status: sub.status, paidUntil: sub.next_billing_date };
+}
+
 export async function createPortalSession(email: string) {
-  const { customerId } = await getPlan(email);
+  const sql = getSql();
+  const [monthly] = sql
+    ? await sql`select customer_id from subscriptions where user_email=${email.trim().toLowerCase()} order by updated_at desc limit 1`
+    : [];
+  const customerId = (monthly?.customer_id as string | undefined) ?? (await getPlan(email)).customerId;
   if (!customerId) return null;
   const portal = await dodo().customers.customerPortal.create(customerId);
   return portal.link;

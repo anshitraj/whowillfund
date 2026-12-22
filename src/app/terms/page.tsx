@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LIFETIME, MONTHLY } from "@/lib/credit-packs";
 import { SITE } from "@/lib/site";
 
 export const metadata = { title: "Terms of service" };
@@ -29,16 +30,18 @@ export default function TermsPage() {
         External sites and agents have their own terms. Do not impersonate others, send spam, interfere with
         the service or bypass usage limits. We may restrict accounts that misuse the service.
       </p>
-      <h2>Credits and Lifetime access</h2>
+      <h2>Monthly and Lifetime plans</h2>
       <p>
-        Your first program draft is free. Each additional program on a credit plan uses one credit when
-        its first draft is saved. Revisions for the same program are free. Unused credits do not expire.
-        Lifetime provides unlimited drafting for one account for the operating life of {SITE.name}.
-        It preserves existing credits. Short-term rate limits apply to all plans.
+        Your first program draft is free. Monthly includes {MONTHLY.monthly} new programs in any 30 days and renews
+        every month until you cancel. Lifetime is one payment and includes {LIFETIME.monthly} new programs in any 30 days
+        for one account, for the operating life of {SITE.name}. Revisions of a saved draft don’t count, and unused
+        applications don’t carry over. Credits bought earlier don’t expire. Short-term rate limits apply to all plans.
+        Paid plans include email alerts, which you can turn off at any time. We don’t promise that WhatsApp alerts
+        will launch by a set date, so don’t buy a plan only for them.
       </p>
       <h2>Payments and support</h2>
       <p>
-        The <Link href="/pricing">pricing page</Link> lists one-time prices in USD.
+        The <Link href="/pricing">pricing page</Link> lists prices in USD and shows which plan renews.
         Review the final total at checkout. Access starts when Dodo Payments confirms your payment.
         See our <Link href="/refund">refund and cancellation policy</Link> or{" "}
         <Link href="/contact">contact support</Link> with any questions.

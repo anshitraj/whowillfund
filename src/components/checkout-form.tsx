@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { checkoutAnalyticsId, track } from "@/lib/analytics";
-import type { CreditPack } from "@/lib/credit-packs";
+import type { Plan } from "@/lib/credit-packs";
 
-export function CheckoutForm({ pack, ready, compact = false }: { pack: CreditPack; ready: boolean; compact?: boolean }) {
+export function CheckoutForm({ pack, ready, compact = false }: { pack: Plan; ready: boolean; compact?: boolean }) {
   const id = useRef<HTMLInputElement>(null);
   const style = `action w-full ${!compact && pack.id === "lifetime" ? "action-dark" : ""}`;
   if (!ready) return (
@@ -21,7 +21,7 @@ export function CheckoutForm({ pack, ready, compact = false }: { pack: CreditPac
       <input type="hidden" name="pack" value={pack.id} />
       <input type="hidden" name="analytics_id" ref={id} />
       <button className={style} type="submit">
-        {compact ? `${pack.name} · ${pack.price}` : `Get ${pack.id === "lifetime" ? "lifetime access" : pack.name}`}
+        {compact ? `${pack.name} · ${pack.price}${pack.recurring ? "/month" : ""}` : `Get ${pack.name}`}
       </button>
     </form>
   );

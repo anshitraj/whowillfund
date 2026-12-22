@@ -1,10 +1,29 @@
-import { dodo, packReceipt } from "@/lib/billing";
+import { dodo, monthlySubscription, packReceipt } from "@/lib/billing";
 import { getSql } from "@/lib/db";
 import { after } from "next/server";
 import { analyticsId, posthogHost, projectToken } from "@/lib/posthog";
-import { findPack } from "@/lib/credit-packs";
+import { findPack, MONTHLY, type Plan } from "@/lib/credit-packs";
 import { mailConfigured, sendEmail } from "@/lib/email/resend";
-import { paymentEmail, subscriptionEmail } from "@/lib/email/templates";
+import { monthlyEmail, paymentEmail, subscriptionEmail } from "@/lib/email/templates";
+
+function trackPurchase(visitor: string | undefined, pack: Plan | undefined) {
+  if (!visitor || !pack) return;
+  after(async () => {
+    try {
+      const res = await fetch(`${posthogHost}/i/v0/e/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(3000),
+        body: JSON.stringify({
+          api_key: projectToken, event: "purchase_completed", distinct_id: visitor,
+          properties: { pack: pack.id, amount_usd: pack.cents / 100, $process_person_profile: false,
+            $geoip_disable: true, billing_mode: process.env.DODO_PAYMENTS_ENVIRONMENT ?? "test_mode" },
+        }),
+      });
+      if (!res.ok) console.warn("[analytics] Purchase event rejected", res.status);
+    } catch { console.warn("[analytics] Purchase event delivery failed."); }
+  });
+}
 
 export async function POST(request: Request) {
   const sql = getSql();
@@ -17,17 +36,29 @@ export async function POST(request: Request) {
     return new Response("Invalid webhook", { status: 400 });
   }
   const notify = process.env.DODO_PAYMENTS_ENVIRONMENT === "live_mode" && mailConfigured();
-  if (event.type === "subscription.active") {
-    // Legacy subscriptions are separate from the one-time Lifetime and credit products.
-    const proId = process.env.DODO_PRO_PRODUCT_ID;
-    if (notify && proId && event.data.product_id === proId) {
-      try {
-        const sub = await dodo().subscriptions.retrieve(event.data.subscription_id);
-        if (sub.status === "active" && sub.product_id === proId)
+  if (event.type.startsWith("subscription.") && "subscription_id" in event.data && event.data.subscription_id) {
+    try {
+      // Read the current state instead of trusting the event, so late or repeated events are harmless.
+      const sub = await dodo().subscriptions.retrieve(event.data.subscription_id);
+      const plan = monthlySubscription(sub);
+      if (plan) {
+        const [row] = await sql`insert into subscriptions (subscription_id,user_email,customer_id,status,paid_until)
+          values (${plan.id},${plan.email},${plan.customerId},${plan.status},${plan.paidUntil})
+          on conflict (subscription_id) do update set status=excluded.status, paid_until=excluded.paid_until, updated_at=now()
+          returning (xmax = 0) as created`;
+        if (event.type === "subscription.active" && plan.status === "active") {
+          if (row.created) trackPurchase(analyticsId(sub.metadata?.fundscout_visitor), MONTHLY);
+          // The key makes repeats a no-op at the mail provider. A mail failure must not undo access.
+          if (notify) await sendEmail(plan.email, monthlyEmail(), "subscription/" + plan.id)
+            .catch(() => console.warn("[billing] Subscription confirmed but email delivery failed."));
+        }
+      } else {
+        const proId = process.env.DODO_PRO_PRODUCT_ID;
+        if (event.type === "subscription.active" && notify && proId && sub.status === "active" && sub.product_id === proId)
           await sendEmail(sub.customer.email, subscriptionEmail(), "subscription/" + sub.subscription_id);
-      } catch {
-        return new Response(null, { status: 503 });
       }
+    } catch {
+      return new Response(null, { status: 503 });
     }
     return new Response(null, { status: 204 });
   }
@@ -35,6 +66,18 @@ export async function POST(request: Request) {
     return new Response(null, { status: 204 });
   try {
     const payment = await dodo().payments.retrieve(event.data.payment_id);
+    if (payment.subscription_id) {
+      // A full refund or lost dispute ends the plan. Stop the renewal too, so nobody pays without access.
+      if (event.type === "dispute.lost" || (event.type === "refund.succeeded" && !event.data.is_partial)) {
+        const [plan] = await sql`select status from subscriptions where subscription_id=${payment.subscription_id}`;
+        if (plan) {
+          if (!["cancelled", "expired", "failed"].includes(plan.status))
+            await dodo().subscriptions.update(payment.subscription_id, { status: "cancelled" });
+          await sql`update subscriptions set refunded=true, updated_at=now() where subscription_id=${payment.subscription_id}`;
+        }
+      }
+      return new Response(null, { status: 204 });
+    }
     if (!payment.metadata?.fundscout_pack) return new Response(null, { status: 204 });
     const receipt = packReceipt(payment);
     if (!receipt) return new Response("Unexpected order", { status: 422 });
@@ -62,24 +105,14 @@ export async function POST(request: Request) {
         console.warn("[billing] Purchase confirmed but email delivery failed.");
       }
     }
-    const visitor = analyticsId(payment.metadata.fundscout_visitor);
-    const pack = findPack(payment.metadata.fundscout_pack);
-    if (changes.length && visitor && pack && event.type === "payment.succeeded" && !revoked) {
-      after(async () => {
-        try {
-          const res = await fetch(`${posthogHost}/i/v0/e/`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            signal: AbortSignal.timeout(3000),
-            body: JSON.stringify({
-              api_key: projectToken, event: "purchase_completed", distinct_id: visitor,
-              properties: { pack: pack.id, amount_usd: pack.cents / 100, $process_person_profile: false,
-                $geoip_disable: true, billing_mode: process.env.DODO_PAYMENTS_ENVIRONMENT ?? "test_mode" },
-            }),
-          });
-          if (!res.ok) console.warn("[analytics] Purchase event rejected", res.status);
-        } catch { console.warn("[analytics] Purchase event delivery failed."); }
-      });
+    if (changes.length && event.type === "payment.succeeded" && !revoked)
+      trackPurchase(analyticsId(payment.metadata.fundscout_visitor), findPack(payment.metadata.fundscout_pack));
+    if (receipt.credits === null && !revoked) {
+      // Lifetime replaces Monthly: stop future renewals. A failure here makes Dodo retry the event.
+      const active = await sql`select subscription_id from subscriptions
+        where user_email=${receipt.email} and not refunded and status in ('active','past_due','on_hold','paused')`;
+      for (const { subscription_id } of active)
+        await dodo().subscriptions.update(subscription_id, { cancel_at_next_billing_date: true });
     }
     return new Response(null, { status: 204 });
   } catch {

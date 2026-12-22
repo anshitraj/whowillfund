@@ -8,27 +8,71 @@ export const outreachFormats = [
   "Angel investor", "LinkedIn or X message", "One follow-up", "Monthly update",
 ] as const;
 
+/** Each field pairs the question shown to the founder with what a strong answer contains, from the same guide. */
 export function applicationFormat(type: ProgramType) {
+  const layout = (id: number, title: string, rows: [string, string][]) =>
+    ({ id, title, fields: rows.map(([field]) => field), guide: rows.map(([, tip]) => tip) });
   switch (type) {
-    case "accelerator": return { id: 9, title: "Accelerator application", fields: [
-      "50-character description", "What are you making?", "Traction", "Why this idea and team?",
-      "Insight others miss", "Competitors", "Biggest risk",
-    ] };
-    case "grant": return { id: 10, title: "Grant proposal", fields: [
-      "Project name", "One-line summary", "Why this matters to the funder", "Work completed", "Measured impact",
-      "Comparable projects", "Milestones", "Budget", "Sustainability", "Contact at the funder",
-    ] };
-    case "fellowship": return { id: 11, title: "Fellowship application", fields: [
-      "The idea in a tweet", "Founder story", "Why now?", "Money already in and what this buys", "Sustainability",
-    ] };
-    case "venture": return { id: 1, title: "Investor pitch", fields: [
-      "What we do", "Company progress", "Team", "Why this investor?", "Round and use of funds",
-    ] };
+    case "accelerator": return layout(9, "Accelerator application", [
+      ["50-character description", "What it does and for whom, in 50 characters or fewer. No company name."],
+      ["What are you making?", "The product in plain words, starting with what a user does and gets. Then the hardest thing already built or secured."],
+      ["Traction", "Exact numbers with dates, even small ones, with honest context. Without stated users or revenue, describe only what is live."],
+      ["Why this idea and team?", "How the founder met the problem, evidence people want it, and what the founder personally built."],
+      ["Insight others miss", "One sharp, specific truth about the market that the founder has stated."],
+      ["Competitors", "Name them and say exactly what they do not do for these users."],
+      ["Biggest risk", "One candid risk, then what the company is doing about it if stated."],
+    ]);
+    case "grant": return layout(10, "Grant proposal", [
+      ["Project name", "The name only."],
+      ["One-line summary", "What it is and who uses it, in one sentence."],
+      ["Why this matters to the funder", "Use the funder's own stated priorities and vocabulary, tied to one concrete part of the project."],
+      ["Work completed", "Shipped work with dates and links."],
+      ["Measured impact", "Dated results: who did what because of this work."],
+      ["Comparable projects", "Two or three names and how this differs."],
+      ["Milestones", "One line per period, each with a deliverable someone can check."],
+      ["Budget", "One line per cost, adding up to the amount asked."],
+      ["Sustainability", "Other funding or revenue after this grant."],
+      ["Contact at the funder", "Only a person the founder named."],
+    ]);
+    case "fellowship": return layout(11, "Fellowship application", [
+      ["The idea in a tweet", "Who, what and why it should exist, in under 280 characters."],
+      ["Founder story", "First person. What the founder did and built, in order, showing persistence. Not a list of titles."],
+      ["Why now?", "What changed that makes this possible today."],
+      ["Money already in and what this buys", "One modest, specific line."],
+      ["Sustainability", "How the work continues after the money ends."],
+    ]);
+    case "venture": return layout(1, "Investor pitch", [
+      ["What we do", "One plain sentence: what it does, for whom."],
+      ["Company progress", "Hard facts with dates, strongest first: paying customers, pilots, users, then shipped product."],
+      ["Team", "Who is building it and what each person has built or done before."],
+      ["Why this investor?", "One specific link between the investor's stated focus and this company."],
+      ["Round and use of funds", "Amount being raised, then what it pays for."],
+    ]);
   }
 }
 
-export function defaultFormat(c: Company) {
+/** Email building blocks written once per draft, so every format reuses the same checked facts. */
+export type PitchCopy = {
+  intro: string; tagline: string; headline: string; background: string; whyNow: string;
+  proof: string[]; built: string[];
+};
+
+// Investor guide order: results from real users first. A live product alone is not traction.
+export function defaultFormat(c: Company, copy?: PitchCopy) {
+  if (copy) return copy.proof.length ? 1 : 2;
   return c.traction.trim() || c.growth || c.customers ? 1 : 2;
+}
+
+/** What the founder could add to make the email stronger, as plain requests. */
+export function pitchGaps(c: Company, copy: PitchCopy) {
+  return [
+    !copy.proof.length && "One real result with its month: sign-ups, weekly users, pilots or revenue. Small numbers are fine.",
+    !copy.background && "One thing you built or did before this, ideally with a number.",
+    (!c.region || c.region === "global") && "Where your company is based and registered. Many programs only fund certain countries.",
+    !c.round && "How much you’re raising, or the amount you want from this program.",
+    !c.deckUrl && "A link to your deck that anyone can open.",
+    !c.availability && "Two times you’re free for a call, with your time zone.",
+  ].filter((gap) => gap !== false);
 }
 
 const join = (xs: (string | undefined | false)[], separator = "\n\n") => xs.filter(Boolean).join(separator);
@@ -37,51 +81,62 @@ const first = (s = "") => s.split("\n").map((x) => x.trim().replace(/^[-•]\s*/
 const short = (s: string, n: number) => s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, "") + "…";
 const bullet = (lines: string[]) => [...new Set(lines.filter(Boolean))].slice(0, 4).map((s) => "- " + s).join("\n");
 
+// "Ada - Founder" says nothing the signature does not.
+const onlyTitle = (s: string) => /^[^\d.]{0,60}?[\s,(–—:-]+(co-?)?founder\b[\s&,/)and]*(ceo|cto|coo)?[\s).]*$/i.test(s);
+
 export type OutreachExtras = { sender?: string; role?: string; update?: string; ask?: string; next?: string; month?: string; original?: string };
 
 export function renderPitch(
   program: Pick<Program, "name" | "org" | "type">, c: Company, format: number,
-  fit = "", partner?: PitchPartner, extra: OutreachExtras = {},
+  fit = "", partner?: PitchPartner, extra: OutreachExtras = {}, copy?: PitchCopy,
 ) {
   const recipient = partner?.name.split(" ")[0] || (program.org || program.name) + " team";
   const hi = "Hi " + recipient;
   const name = c.founderName || c.name;
   const sign = join([name, c.website], " · ");
   const stage = STAGE_LABEL[c.stage as keyof typeof STAGE_LABEL] ?? "";
-  const product = sentence(c.oneLiner);
-  const metric = first(c.traction) || first(c.customers) || first(c.growth);
-  const track = first(c.credential) || first(c.founders);
-  const facts = bullet([metric, first(c.growth), first(c.customers), track]);
+  const product = sentence(copy?.intro || (/^(we|our|i)\b/i.test(c.oneLiner.trim()) || !c.oneLiner.trim() ? c.oneLiner : "What we do: " + c.oneLiner.trim()));
+  const results = copy ? [...copy.proof, ...copy.built] : [first(c.traction), first(c.growth), first(c.customers)].filter(Boolean);
+  const metric = results[0] || "";
+  const second = copy ? copy.proof[1] || "" : first(c.growth);
+  const track = copy ? copy.background : [first(c.credential), first(c.founders)].find((s) => s && !onlyTitle(s)) || "";
+  const done = copy ? copy.built : [metric, ...(c.milestones || "").split("\n").map(first)];
+  const facts = bullet([...results.slice(0, 3), track]);
   const focus = partner?.focus.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase()) ?? "";
   const why = partner
     ? sentence("I’m reaching out because of your interest in " +
         (/^(Central|France|European|Indian|Australian)/.test(partner.focus) ? partner.focus : focus))
     : sentence(fit);
-  const raise = c.round && program.type === "venture" ? sentence("We’re raising " + c.round +
-    (["pre-seed", "seed", "series-a"].includes(c.stage) && !/seed|series/i.test(c.round) ? " for our " + stage + " round" : "")) : "";
-  const ask = c.availability ? "Do you have 20 minutes during either of these windows? " + c.availability : "Worth a 20-minute call?";
-  const summary = join([c.name, short(metric, 65), stage], " -- ");
+  const investor = program.type === "venture" || program.type === "accelerator";
+  const raise = c.round && investor ? sentence("We’re raising " + c.round +
+    (["pre-seed", "seed", "series-a"].includes(c.stage) && !/seed|series/i.test(c.round) ? " for our " + stage.replace(/seed/i, "seed").replace("Pre", "pre") + " round" : "")) : "";
+  const ask = !investor ? "Does this fit what you fund? I can send a one-page summary if useful." : c.availability ? "Do you have 20 minutes during either of these windows? " + c.availability : "Worth a 20-minute call?";
+  const deck = c.deckUrl && (partner ? "I’m happy to share the deck if useful." : "Deck is here if useful: " + c.deckUrl);
+  const signature = join([name, join(["Founder, " + c.name, c.website], " · ")], "\n");
+  const what = copy?.tagline || short(c.oneLiner.replace(/[.!?]$/, ""), 48);
   const greeting = hi + ",";
   // Whole first sentence only, so a subject never ends partway through a second fact.
-  const headline = metric.split(/(?<=[.!?])\s/)[0].replace(/[.!?]$/, "");
+  const headline = copy?.headline || short(metric.split(/(?<=[.!?])\s/)[0].replace(/[.!?]$/, ""), 55);
+  const summary = join([c.name, headline, stage], " -- ");
   let subject = summary;
   let body: string;
   switch (format) {
     case 1:
-      subject = join([c.name, short(c.oneLiner.replace(/[.!?]$/, ""), 48), short(headline, 55), stage], " -- ");
+      subject = join([c.name, what, headline, stage], " -- ");
       body = join([greeting, join([c.founderName && `I’m ${name}, founder of ${c.name}.`, product], " "),
-        facts && "Where we are:\n" + facts, why, join([raise, c.deckUrl && (!partner ? "Deck is here if useful: " + c.deckUrl : "I’m happy to share the deck if useful.")], " "),
-        ask, join([name, join(["Founder, " + c.name, c.website], " · ")], "\n")]);
+        facts && "Where we are:\n" + facts, why, join([raise, deck], " "), ask, signature]);
       break;
     case 2:
-      subject = track ? short(track, 58) + " building " + c.name : join([c.name, short(c.oneLiner, 65)], " — ");
-      body = join([greeting, join([c.founderName && "I’m " + name + ".", track && "Our background: " + sentence(track)], " "),
-        join(["Now I’m building " + c.name + ": " + product, sentence(c.whyNow)], " "),
-        (c.milestones || metric) && "Milestones:\n" + bullet([metric, ...(c.milestones || "").split("\n").map(first)].filter(Boolean).slice(0, 2)),
-        why, "I’d need 10 minutes of your time to show you why it’s worth a deeper look. Tell me what works and I’ll fit your schedule.", name]);
+      subject = !copy && track ? short(track, 58) + " building " + c.name : join([c.name, what, headline, stage], " -- ");
+      body = join([greeting,
+        join([c.founderName && `I’m ${name}, founder of ${c.name}.`, sentence(track)], " "),
+        join([product, sentence(copy ? copy.whyNow : c.whyNow)], " "),
+        done.some(Boolean) && "What’s done so far:\n" + bullet(done.filter(Boolean).slice(0, 3)),
+        why, join([raise, deck], " "),
+        c.availability || !investor ? ask : "I’d need 10 minutes of your time to show you why it’s worth a deeper look. Tell me what works and I’ll fit your schedule.", signature]);
       break;
     case 3:
-      body = join([join([hi + " — " + c.name + ": " + product, sentence(metric), metric !== first(c.growth) && sentence(c.growth)], " "),
+      body = join([join([hi + " — I’m building " + c.name + ".", product, sentence(metric), second !== metric && sentence(second)], " "),
         join([why, raise], " "), "Worth a 20-minute call?", sign], "\n");
       break;
     case 4:
@@ -94,9 +149,9 @@ export function renderPitch(
         join(["Thanks,", extra.sender], "\n")]);
       break;
     case 5:
-      subject = extra.ask || c.name + " — " + short(c.oneLiner, 65);
+      subject = extra.ask || c.name + " — " + what;
       body = join([greeting, why, `I’m ${name}, building ${c.name}. ${product}`,
-        facts && "A few things about us:\n" + bullet([track, first(c.milestones), metric, first(c.customers)]).split("\n").slice(0, 3).join("\n"), extra.ask || join([raise, ask], " "), name]);
+        facts && "A few things about us:\n" + bullet([track, ...results, first(c.milestones)].filter(Boolean).slice(0, 3)), extra.ask || join([raise, ask], " "), name]);
       break;
     case 6:
       subject = "";
@@ -109,7 +164,7 @@ export function renderPitch(
         "Still happy to share more if it’s of interest.", name]);
       break;
     case 8:
-      subject = join([c.name, (extra.month || "Monthly") + " update"], " — ") + (metric ? ": " + short(metric, 65) : "");
+      subject = join([c.name, (extra.month || "Monthly") + " update"], " — ") + (headline ? ": " + headline : "");
       body = join([greeting, "Short update since we last spoke:\n" + bullet([extra.update || "", first(c.customers), extra.next || ""]),
         extra.ask && "One thing you could help with: " + sentence(extra.ask) + " No pressure either way.", name]);
       break;

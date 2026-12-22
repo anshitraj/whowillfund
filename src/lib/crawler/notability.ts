@@ -1,6 +1,6 @@
-import Exa from "exa-js";
 import { registrableDomain } from "@/lib/analyze/domain";
 import { getDomainRegisteredAt } from "@/lib/analyze/rdap";
+import { getExa } from "./exa";
 
 /**
  * Quality gate for auto-discovered programs. Who Will Fund only lists programs
@@ -30,12 +30,14 @@ export interface NotabilityResult {
 const OFFICIAL_HOST =
   /(^|\.)(gov|mil|edu|gc\.ca|canada\.ca|europa\.eu|gouv\.fr|bund\.de|admin\.ch|govt\.nz|ukri\.org|nic\.in|gov\.[a-z]{2}|go\.[a-z]{2}|ac\.[a-z]{2}|edu\.[a-z]{2})$/;
 
+export const isOfficialHost = (host: string) => OFFICIAL_HOST.test(host);
+
 /** Hosts that don't count as independent coverage. */
 const NOT_INDEPENDENT =
   /(^|\.)(x\.com|twitter\.com|reddit\.com|linkedin\.com|facebook\.com|instagram\.com|youtube\.com|medium\.com|substack\.com|beehiiv\.com|t\.co|lu\.ma|luma\.com|eventbrite\.com|meetup\.com|github\.com|f6s\.com|gust\.com|notion\.site|bsky\.app|vercel\.app|netlify\.app|t\.me|tg\.me|typeform\.com|google\.com|forms\.gle|tally\.so|threads\.(com|net)|ashbyhq\.com|lever\.co|greenhouse\.io|workable\.com)$/;
 
 /** Listing / aggregator sites that repost anything — not evidence anyone has heard of a program. */
-const AGGREGATOR = /(opportunit|universe|atlas|fellowships\.com|scholarship|grant|fundsforngos|startupdeal|founder-?nav|builduplabs|incubatorpro|xraze|startuplinkx|directory|listing|nitter|xitter|causo|questbook|proposals\.app|ethstars|earnkit|perks|openfundingdata|yespress|thebatchroom|heydormy|dapp\.ing|advance\.to|hacklist|risein|startupperk|saasoffer|openvc|vcinfo|akta\.pro|globalvcconnect|mentornity|stayclued|hashtagweb3|techbloat|itechguides|aipromonow)/i;
+const AGGREGATOR = /(jobs|career|remotew|remoteok|remotenex|himalayas|jobrona|remoshift|vc4a|findmymoney|getfund|fundraisingfox|investordatabase|opportunit|universe|atlas|fellowships\.com|scholarship|grant|fundsforngos|startupdeal|founder-?nav|builduplabs|incubatorpro|xraze|startuplinkx|directory|listing|nitter|xitter|causo|questbook|proposals\.app|ethstars|earnkit|perks|openfundingdata|yespress|thebatchroom|heydormy|dapp\.ing|advance\.to|hacklist|risein|startupperk|saasoffer|openvc|vcinfo|akta\.pro|globalvcconnect|mentornity|stayclued|hashtagweb3|techbloat|itechguides|aipromonow)/i;
 
 const MIN_DOMAIN_AGE_DAYS = 365;
 const MIN_INDEPENDENT_SOURCES = 6;
@@ -49,12 +51,6 @@ const hostOf = (u: string) => {
   } catch {
     return "";
   }
-};
-
-let exa: Exa | null | undefined;
-const getExa = () => {
-  if (exa === undefined) exa = process.env.EXA_API_KEY ? new Exa(process.env.EXA_API_KEY) : null;
-  return exa;
 };
 
 /** Registrable domains of everything already in the index — new programs from these orgs pass. */

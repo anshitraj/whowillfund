@@ -1,0 +1,47 @@
+/* Water that slides across a button or panel while it works. Only transforms move, so it stays smooth. */
+.water {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* The real finish time is unknown: move quickly at first, then keep creeping, and never claim to be full. */
+.fill {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform: translateX(-94%);
+  animation: slide var(--seconds) cubic-bezier(0.12, 0.6, 0.3, 1) forwards;
+}
+.fill::after {
+  content: "";
+  position: absolute;
+  top: -32px;
+  bottom: 0;
+  left: calc(100% - 1px);
+  width: 9px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 64' preserveAspectRatio='none'%3E%3Cpath d='M0 0H7C15 11 15 21 7 32S-1 53 7 64H0z'/%3E%3C/svg%3E") 0 0 / 9px 32px repeat-y;
+  animation: ripple 0.9s linear infinite;
+}
+/* A lighter wave runs just ahead of the main one. */
+.ahead {
+  opacity: 0.45;
+  margin-left: 9px;
+}
+.ahead::after {
+  animation-duration: 1.4s;
+  animation-direction: reverse;
+}
+@keyframes slide {
+  to {
+    transform: translateX(-7%);
+  }
+}
+@keyframes ripple {
+  to {
+    transform: translateY(32px);
+  }
+}

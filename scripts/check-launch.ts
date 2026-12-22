@@ -33,7 +33,7 @@ async function main() {
   if (!sql) return check("Database", false, "Set DATABASE_URL and run db:migrate");
   const [row] = await sql`
     select count(*)::int as runs, max(finished_at) as latest,
-      coalesce(max(finished_at) > now() - interval '7 hours', false) as recent,
+      coalesce(max(finished_at) > now() - interval '13 hours', false) as recent,
       (select count(*) from support_requests where resolved_at is null) as tickets,
       (select count(*) from programs where not published) as pending,
       (select count(*) from applications) as drafts,

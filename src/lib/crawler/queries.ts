@@ -32,6 +32,14 @@ const WEB: string[] = [
   "EIC Horizon Europe call open for startups and SMEs",
   "foundation announces open call for startup applications",
   "big tech company launches startup accelerator program applications",
+  "small business innovation grant competition open for applications",
+  "Innovate UK funding competition open for startups",
+  "Canada startup grant funding applications open",
+  "Australia startup grant program applications open",
+  "Southeast Asia startup grant or accelerator applications open",
+  "Middle East startup accelerator or grant applications open",
+  "social enterprise founder grant applications open",
+  "agriculture and food startup grant applications open",
 ];
 
 /** X API v2 query syntax. */
@@ -55,14 +63,9 @@ export const ALL_QUERIES: CrawlQuery[] = [
   ...REDDIT.map((q) => ({ q, source: "reddit" as const })),
 ];
 
-/** Rotates through the query set so each run covers a different slice. */
-export function pickQueries(runIndex: number, perRun = 10): CrawlQuery[] {
-  const out: CrawlQuery[] = [];
-  for (let i = 0; i < perRun; i++) out.push(ALL_QUERIES[(runIndex * perRun + i) % ALL_QUERIES.length]);
-  // Always include one social query of each kind per run.
-  const x = X[runIndex % X.length];
-  const r = REDDIT[runIndex % REDDIT.length];
-  if (!out.some((o) => o.source === "x")) out.push({ q: x, source: "x" });
-  if (!out.some((o) => o.source === "reddit")) out.push({ q: r, source: "reddit" });
-  return out;
+/** Rotates through the query set so two runs a day cover all of it. X and Reddit need their own API access. */
+export function pickQueries(runIndex: number, perRun = 18): CrawlQuery[] {
+  const usable = ALL_QUERIES.filter((q) => q.source === "exa"
+    || (q.source === "x" ? process.env.X_BEARER_TOKEN : process.env.REDDIT_CLIENT_ID && process.env.REDDIT_CLIENT_SECRET));
+  return Array.from({ length: Math.min(perRun, usable.length) }, (_, i) => usable[(runIndex * perRun + i) % usable.length]);
 }

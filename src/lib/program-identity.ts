@@ -47,8 +47,11 @@ export function mergeProgram(seed: Program | undefined, snapshot: Program, statu
   const date = new Date(verified).toISOString().slice(0, 10);
   if (!seed) return { ...snapshot, status, lastVerified: date };
   if (seed.lastVerified > date) return seed;
+  if (snapshot.lastVerified <= seed.lastVerified) return { ...seed, status, lastVerified: date };
+  // The crawler fills an amount only where the listing had none.
+  const amount = !/\d/.test(seed.amount) && /\d/.test(snapshot.amount ?? "") && { amount: snapshot.amount, amountUsd: snapshot.amountUsd };
   return {
-    ...seed, status, lastVerified: date,
-    deadline: snapshot.lastVerified > seed.lastVerified ? snapshot.deadline ?? seed.deadline : seed.deadline,
+    ...seed, ...amount, status, lastVerified: date,
+    deadline: snapshot.deadline ?? seed.deadline, opensAt: snapshot.opensAt ?? seed.opensAt,
   };
 }

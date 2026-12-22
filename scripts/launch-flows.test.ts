@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
 import test from "node:test";
 import { Webhook } from "standardwebhooks";
-import { PACKS } from "../src/lib/credit-packs";
+import { LIFETIME, MONTHLY } from "../src/lib/credit-packs";
 import { dodo, productId } from "../src/lib/billing";
 import { getSql } from "../src/lib/db";
 import { getApplicationAccess, getSavedApplication } from "../src/lib/application-access";
@@ -22,11 +22,12 @@ test("support, draft edits, checkout and signed payment events on an isolated da
   Object.assign(process.env, {
     DODO_PAYMENTS_API_KEY: "test-only", DODO_PAYMENTS_ENVIRONMENT: "test_mode",
     DODO_PAYMENTS_WEBHOOK_KEY: "whsec_" + randomBytes(32).toString("base64"),
-    DODO_BRAND_ID: "test", DODO_15_PRODUCT_ID: "starter-id", DODO_LIFETIME_PRODUCT_ID: "lifetime-id",
+    DODO_BRAND_ID: "test", DODO_MONTHLY_PRODUCT_ID: "monthly-id", DODO_LIFETIME_PRODUCT_ID: "lifetime-id",
   });
   delete process.env.PRO_EMAILS;
   delete process.env.DODO_PRO_PRODUCT_ID;
   delete process.env.DODO_40_PRODUCT_ID;
+  delete process.env.DODO_15_PRODUCT_ID;
   await t.test("refund requests return a reference only after saving, without changing access", async () => {
     const { POST } = await import("../src/app/api/support/route");
     const submit = (topic: string) => POST(new Request(site + "/api/support", {
@@ -89,7 +90,62 @@ test("support, draft edits, checkout and signed payment events on an isolated da
   const { POST: checkout } = await import("../src/app/api/billing/checkout/route");
   const { POST: webhook } = await import("../src/app/api/billing/webhook/route");
   const signer = new Webhook(process.env.DODO_PAYMENTS_WEBHOOK_KEY!);
-  for (const pack of PACKS) {
+  const send = async (type: string, data: object) => {
+    const body = JSON.stringify({ type, data });
+    const id = randomUUID();
+    const now = new Date();
+    return (await webhook(new Request(site + "/api/billing/webhook", {
+      method: "POST", body, headers: {
+        "webhook-id": id, "webhook-timestamp": String(Math.floor(now.getTime() / 1000)),
+        "webhook-signature": signer.sign(id, now, body),
+      },
+    }))).status;
+  };
+
+  await t.test("Monthly follows Dodo's current state, renews, and a refund ends it for good", async (sub) => {
+    const client = dodo();
+    const mails: { to: string[]; text: string }[] = [];
+    sub.mock.method(globalThis, "fetch", async (url: string, options: RequestInit) => {
+      assert.equal(url, "https://api.resend.com/emails");
+      mails.push(JSON.parse(String(options.body)));
+      return Response.json({ id: "fixture" });
+    });
+    Object.assign(process.env, { DODO_PAYMENTS_ENVIRONMENT: "live_mode", RESEND_API_KEY: "fixture", EMAIL_FROM: "test@example.invalid" });
+    const plan = { subscription_id: "sub-1", product_id: "monthly-id", status: "active", metadata: { app_user_email: email },
+      customer: { email, customer_id: "c1" }, next_billing_date: new Date(Date.now() + 30 * 86_400_000).toISOString() };
+    sub.mock.method(client.subscriptions, "retrieve", async () => plan);
+    const update = sub.mock.method(client.subscriptions, "update", async () => plan);
+    sub.mock.method(client.payments, "retrieve", async () => ({ payment_id: "p-sub", subscription_id: "sub-1", metadata: {} }));
+    sub.mock.method(client.products, "retrieve", async () => ({ brand_id: "test", price: { type: "recurring_price", price: 499,
+      currency: "USD", payment_frequency_interval: "Month", payment_frequency_count: 1 } }));
+    sub.mock.method(client.checkoutSessions, "create", async () => ({ checkout_url: "https://checkout.example.invalid/pay" }));
+    const buy = () => checkout(new Request(site + "/api/billing/checkout", { method: "POST", body: new URLSearchParams({ pack: "monthly" }) }));
+    assert.equal((await buy()).headers.get("location"), "https://checkout.example.invalid/pay");
+    assert.equal((await getApplicationAccess(email)).monthly, false);
+    assert.equal(await send("subscription.active", { subscription_id: "sub-1" }), 204);
+    assert.equal(await send("payment.succeeded", { payment_id: "p-sub" }), 204);
+    const access = await getApplicationAccess(email);
+    assert.ok(access.monthly && access.allowed);
+    assert.equal(access.limit, MONTHLY.monthly);
+    assert.deepEqual(mails[0].to, [email]);
+    assert.match(mails[0].text, /30 new programs a month[\s\S]+\$4\.99/);
+    assert.equal((await buy()).headers.get("location"), site + "/dashboard");
+    plan.status = "on_hold";
+    // A late "active" event must not restore a plan whose payment has since failed.
+    assert.equal(await send("subscription.active", { subscription_id: "sub-1" }), 204);
+    assert.equal((await getApplicationAccess(email)).monthly, false);
+    plan.status = "active";
+    assert.equal(await send("subscription.renewed", { subscription_id: "sub-1" }), 204);
+    assert.equal((await getApplicationAccess(email)).monthly, true);
+    assert.equal(await send("refund.succeeded", { payment_id: "p-sub", is_partial: true }), 204);
+    assert.equal((await getApplicationAccess(email)).monthly, true);
+    assert.equal(await send("refund.succeeded", { payment_id: "p-sub", is_partial: false }), 204);
+    assert.deepEqual(update.mock.calls[0].arguments, ["sub-1", { status: "cancelled" }]);
+    assert.equal(await send("subscription.updated", { subscription_id: "sub-1" }), 204);
+    assert.equal((await getApplicationAccess(email)).monthly, false);
+  });
+
+  for (const pack of [LIFETIME]) {
     await t.test(pack.name + " requires confirmation and stays revoked after delayed payment retries", async (sub) => {
       const client = dodo();
       const notifications: { to: string[]; text: string }[] = [];
@@ -113,6 +169,9 @@ test("support, draft edits, checkout and signed payment events on an isolated da
       const start = () => checkout(new Request(site + "/api/billing/checkout", {
         method: "POST", body: new URLSearchParams({ pack: pack.id }),
       }));
+      const renewals = sub.mock.method(client.subscriptions, "update", async () => ({}));
+      await sql`insert into subscriptions(subscription_id,user_email,customer_id,status,paid_until)
+        values ('sub-2',${email},'c1','on_hold',now())`;
       assert.equal((await start()).headers.get("location"), "https://checkout.example.invalid/pay");
       assert.equal((await getApplicationAccess(email)).allowed, false);
       async function deliver(type: string) {
@@ -129,9 +188,10 @@ test("support, draft edits, checkout and signed payment events on an isolated da
       }
       await deliver("payment.succeeded");
       await deliver("payment.succeeded");
+      assert.deepEqual(renewals.mock.calls[0].arguments, ["sub-2", { cancel_at_next_billing_date: true }]);
       const access = await getApplicationAccess(email);
-      assert.equal(access.lifetime, pack.credits === null);
-      assert.equal(access.credits, pack.credits ?? 0);
+      assert.equal(access.lifetime, true);
+      assert.equal(access.limit, LIFETIME.monthly);
       assert.equal(access.allowed, true);
       if (access.lifetime) assert.equal((await start()).headers.get("location"), site + "/dashboard");
       await deliver("refund.succeeded");

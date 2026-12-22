@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import type { Company } from "@/lib/auto-apply";
 import { readJson } from "@/lib/read-json";
 import { track } from "@/lib/analytics";
+import { Water } from "@/components/water";
 
 export function DeckImport({ onImport, busy, setBusy }: {
   onImport: (patch: Partial<Company>) => void;
@@ -33,13 +34,14 @@ export function DeckImport({ onImport, busy, setBusy }: {
   }
   return (
     <div>
-      <label className="relative flex cursor-pointer items-center gap-4 rounded-lg border border-dashed border-line-strong bg-white/60 px-4 py-4 hover:border-fg focus-within:outline-2 focus-within:outline-accent-dark">
+      <label aria-busy={busy} className="relative isolate flex cursor-pointer aria-busy:cursor-progress items-center gap-4 rounded-lg border border-dashed border-line-strong bg-white/60 px-4 py-4 hover:border-fg focus-within:outline-2 focus-within:outline-accent-dark">
+        {busy && <Water seconds={5} className="text-[#cfddfa]" />}
         <svg className="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
           <path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/>
         </svg>
         <span className="text-sm font-medium" role="status">
           {busy ? "Reading your deck…" : "Add pitch deck"}
-          <span className="mt-0.5 block text-xs font-normal text-muted">Optional PDF · Up to 4 MB</span>
+          <span className="mt-0.5 block text-xs font-normal text-muted">{busy ? "Finding your team, progress and funding details" : "Optional PDF · Up to 4 MB"}</span>
         </span>
         <input type="file" className="sr-only" aria-describedby={id} accept="application/pdf,.pdf" disabled={busy}
           onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file) void read(file); }} />

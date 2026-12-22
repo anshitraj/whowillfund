@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
-import { PACKS } from "@/lib/credit-packs";
+import { Suspense, type ReactNode } from "react";
+import { MailIcon, WhatsAppIcon } from "@/components/channel-icons";
+import { LIFETIME, MONTHLY, PACKS } from "@/lib/credit-packs";
 import { PricingNotice } from "./notice";
+import { PlanPictures, SoonTag } from "./pictures";
 import { checkoutReady } from "@/lib/billing";
 import { CheckoutForm } from "@/components/checkout-form";
 
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Your first application is free. Buy 15 application credits for $4.99 or unlimited applications for life for $19 with a one-time payment.",
+    `Your first application is free. Monthly is ${MONTHLY.price} for ${MONTHLY.monthly} applications a month. Lifetime is ${LIFETIME.price} once for ${LIFETIME.monthly} a month.`,
 };
 
 export default function PricingPage() {
@@ -20,7 +22,7 @@ export default function PricingPage() {
           Your first application is free.
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-lg max-sm:mt-2.5 max-sm:text-[15px] text-balance text-muted">
-          Prepare a pitch or application for each program. Pay per program or get unlimited access for life.
+          Then get handcrafted pitch formats, personalised to your startup, and alerts when a new program fits.
         </p>
       </header>
       <Suspense fallback={null}>
@@ -32,7 +34,7 @@ export default function PricingPage() {
           <p className="mt-6 max-sm:mt-1.5 font-display text-5xl max-sm:text-[32px] max-sm:leading-tight font-semibold tracking-tight">$0</p>
           <p className="mt-2 max-sm:mt-0.5 text-sm max-sm:text-[13px] text-muted">1 application included</p>
           <Benefits
-            items={["Unlimited searches and matches", "Import your pitch deck", "Try a tailored pitch or application"]}
+            items={["Unlimited searches and matches", "Import your pitch deck", "One tailored pitch or application, with free revisions"]}
           />
           <Link className="action w-full" href="/auto-apply">
             Start for free
@@ -54,36 +56,43 @@ export default function PricingPage() {
               <s className="text-xl max-sm:text-base text-subtle decoration-[1.5px]">{pack.listPrice}</s>
               <span className="sr-only">Launch price</span>
               <span className="font-display text-5xl max-sm:text-[32px] max-sm:leading-tight font-semibold tracking-tight">{pack.price}</span>
+              {pack.recurring && <span className="sm:-ml-1.5 text-muted">a month</span>}
             </div>
             <p className="mt-2 max-sm:mt-0.5 text-sm max-sm:text-[13px] text-muted">
-              One payment · {pack.credits === null ? "No renewals" : `$${(pack.cents / pack.credits / 100).toFixed(2)} per program`}
+              {pack.recurring ? "Renews monthly. Cancel anytime." : "One payment. No renewals."}
             </p>
             <Benefits
               items={[
-                pack.credits === null ? "Unlimited applications for life" : `Prepare ${pack.credits} new applications`,
-                "Personalized agent prompts",
-                "VC pitch email drafts",
+                <b key="limit" className="font-medium text-fg">{pack.monthly} applications a month{pack.recurring ? "" : ", for life"}</b>,
+                "VC email drafts in formats founders used to reach a16z and YC",
+                "Handcrafted formats, personalised to your startup",
+                "Prompts for your own AI agent",
               ]}
+              alerts
             />
             <CheckoutForm pack={pack} ready={checkoutReady(pack)} />
           </section>
         ))}
       </div>
       <p className="mt-5 text-center text-sm max-sm:text-xs text-muted">
-        Launch pricing in USD. Crossed-out amounts are planned regular prices. No subscription.
+        Launch pricing in USD. Crossed-out amounts are planned regular prices. An application is one new program. Revisions are free.
         {" "}<Link className="underline" href="/terms">Terms</Link> · <Link className="underline" href="/refund">Refund policy</Link>
       </p>
+      <PlanPictures />
       <section className="mt-14 grid gap-8 border-t border-line pt-9 max-sm:mt-8 max-sm:gap-5 max-sm:pt-6 md:grid-cols-3">
         {[
           [
-            "When is a credit used?",
-            "With a credit pack, you spend one credit when we save your first draft for a new program. Revisions are free and unused credits never expire.",
+            "What counts as an application?",
+            "The first draft we save for a new program or investor. Your limit covers any 30 days. Revisions don’t count, and unused applications don’t carry over.",
           ],
           [
             "Who submits the application?",
             "You review the answers and submit on the official site. You can also copy a prompt for your own browser agent.",
           ],
-          ["What does Lifetime include?", "Pay $19 once to prepare unlimited applications and pitch emails for life. There’s no monthly limit, and you keep any credits you already bought."],
+          [
+            "Can I cancel or switch?",
+            `Cancel Monthly from your dashboard and keep it until the month ends. If you buy Lifetime for ${LIFETIME.price}, we stop your Monthly renewal.`,
+          ],
         ].map(([q, a]) => (
           <div key={q}>
             <h2 className="font-medium">{q}</h2>
@@ -95,17 +104,29 @@ export default function PricingPage() {
   );
 }
 
-function Benefits({ items }: { items: string[] }) {
+function Benefits({ items, alerts = false }: { items: ReactNode[]; alerts?: boolean }) {
   return (
-    <ul className="mt-7 mb-9 max-sm:mt-3 max-sm:mb-4 flex-1 space-y-3 max-sm:space-y-1 text-[15px] max-sm:text-sm text-muted">
-      {items.map((item) => (
-        <li key={item} className="flex gap-2.5">
+    <ul className="mt-7 mb-9 max-sm:mt-3 max-sm:mb-4 flex-1 space-y-3 max-sm:space-y-1.5 text-[15px] max-sm:text-sm text-muted">
+      {items.map((item, i) => (
+        <li key={i} className="flex gap-2.5">
           <svg viewBox="0 0 16 16" className="mt-1 max-sm:mt-0.5 size-4 shrink-0 text-grant" aria-hidden>
             <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
-          {item}
+          <span>{item}</span>
         </li>
       ))}
+      {alerts && (
+        <>
+          <li className="flex gap-2.5">
+            <MailIcon className="mt-1 size-4 shrink-0 max-sm:mt-0.5" />
+            <span>Email alerts for new matches and deadlines</span>
+          </li>
+          <li className="flex gap-2.5">
+            <WhatsAppIcon className="mt-1 size-4 shrink-0 max-sm:mt-0.5" />
+            <span>WhatsApp alerts<SoonTag /></span>
+          </li>
+        </>
+      )}
     </ul>
   );
 }

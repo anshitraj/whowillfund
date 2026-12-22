@@ -1,4 +1,4 @@
-import { STARTER, LIFETIME } from "@/lib/credit-packs";
+import { LIFETIME, MONTHLY } from "@/lib/credit-packs";
 import { Reveal } from "./reveal";
 
 export const FAQS: { q: string; a: string }[] = [
@@ -23,8 +23,8 @@ export const FAQS: { q: string; a: string }[] = [
     a: "No. We draft answers from your company profile. Review them, then copy a prompt for your AI agent or a pitch email for a VC. You decide what to send and submit it yourself.",
   },
   {
-    q: "How much does each application cost?",
-    a: `Your first application is free. Get ${STARTER.credits} more for ${STARTER.price} or pay ${LIFETIME.price} once for unlimited applications for life. Revisions are always free.`,
+    q: "How much does it cost?",
+    a: `Your first application is free. Monthly is ${MONTHLY.price} a month for ${MONTHLY.monthly} applications. Lifetime is ${LIFETIME.price} once for ${LIFETIME.monthly} applications a month. Revisions are always free.`,
   },
   {
     q: "I don't have a website yet. Can I still use it?",

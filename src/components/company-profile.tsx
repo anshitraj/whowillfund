@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import type { Company } from "@/lib/auto-apply";
 import { readJson } from "@/lib/read-json";
+import { Water } from "./water";
 import { normalizeDomain } from "@/lib/analyze/domain";
 import { DeckImport } from "@/app/auto-apply/deck-import";
 import { STAGES, STAGE_LABEL, REGIONS, REGION_LABEL, SECTORS, SECTOR_LABEL } from "@/lib/types";
@@ -198,7 +199,8 @@ function ProfileDialog({ initial, account, onSaved, fallback, close }: Props & {
           {error && <p role="alert" className="text-sm text-danger">{error}</p>}
           <div className="flex items-center justify-between gap-3">
             {review && <button type="button" className="text-sm underline underline-offset-4" onClick={() => changeStep(false)}>Back to deck</button>}
-            <button type="submit" className="action action-dark flex-1" disabled={saving || busy}>
+            <button type="submit" className="action action-dark relative isolate flex-1 aria-busy:cursor-progress" aria-busy={saving || busy} disabled={saving || busy}>
+              {(saving || busy) && <Water seconds={saving ? 2 : 5} />}
               {saving ? "Saving…" : busy ? "Reading deck…" : review ? "Save profile" : "Review details →"}
             </button>
           </div>
