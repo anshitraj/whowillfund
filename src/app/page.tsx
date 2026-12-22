@@ -5,6 +5,10 @@ import { Faq, FAQS } from "@/components/faq";
 import { ProgramCard } from "@/components/program-card";
 import { FundingHeadline } from "@/components/funding-headline";
 import { HowItWorks } from "@/components/how-it-works";
+import { JsonLd } from "@/components/json-ld";
+import { absoluteUrl } from "@/lib/seo";
+import { SITE } from "@/lib/site";
+import { TYPE_TOPIC } from "@/lib/topics";
 import { getIndexStats, getProgramCards } from "@/lib/programs";
 
 const FEATURED = [
@@ -33,19 +37,33 @@ export default async function Home() {
   return (
     <>
       <BrandIntro />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
+      <JsonLd
+        graph={[
+          {
+            "@type": "Organization",
+            "@id": absoluteUrl("/#organization"),
+            name: SITE.name,
+            url: absoluteUrl("/"),
+            logo: absoluteUrl("/icon.svg"),
+            description: SITE.description,
+          },
+          {
+            "@type": "WebSite",
+            "@id": absoluteUrl("/#website"),
+            name: SITE.name,
+            alternateName: "whowillfund.me",
+            url: absoluteUrl("/"),
+            publisher: { "@id": absoluteUrl("/#organization") },
+          },
+          {
             "@type": "FAQPage",
             mainEntity: FAQS.map((f) => ({
               "@type": "Question",
               name: f.q,
               acceptedAnswer: { "@type": "Answer", text: f.a },
             })),
-          }),
-        }}
+          },
+        ]}
       />
       <section className="mx-auto max-w-6xl px-5 pt-16 pb-16 text-center sm:pt-22 sm:pb-23 lg:pt-26">
         <FundingHeadline programs={highlights} />
@@ -76,7 +94,7 @@ export default async function Home() {
           ).map(([label, n, type]) => (
             <Link
               key={type}
-              href={`/programs?type=${type}`}
+              href={`/funding/${TYPE_TOPIC[type]}`}
               className="flex flex-wrap items-center justify-between gap-1 bg-bg p-4 text-sm hover:bg-surface-2 sm:px-6 sm:text-base"
             >
               {label} <span className="font-mono text-sm text-muted">{n} ↗</span>

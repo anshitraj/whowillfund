@@ -73,3 +73,33 @@ test("program type fixes the application layout even when answers are missing", 
     assert.ok(prompt.includes(company.oneLiner) && prompt.includes(program.applyUrl));
   }
 });
+
+test("claims the profile does not support are cut before a draft is returned", async () => {
+  const { CompanySchema, draftApplication } = await import("../src/lib/auto-apply");
+  const company = CompanySchema.parse({ name: "Example", oneLiner: "We schedule appointments.", round: "$120K" });
+  const program = SEED_PROGRAMS.find((p) => p.type === "fellowship")!;
+  const prompts: string[] = [];
+  const original = model.doGenerate;
+  const base = await model.doGenerate({ prompt: [] } as never);
+  const reply = (money: string | null) => ({
+    ...base,
+    content: [{ type: "text" as const, text: JSON.stringify({
+      answers: { answer0: "We schedule appointments.", answer1: null, answer2: null, answer3: money, answer4: null }, fit: null, missing: [],
+    }) }],
+  });
+  model.doGenerate = async (options) => {
+    prompts.push(JSON.stringify(options.prompt));
+    return reply(prompts.length === 1 ? "We have secured $120K." : null);
+  };
+  try {
+    const draft = await draftApplication(program, company);
+    assert.equal(prompts.length, 2);
+    assert.match(prompts[0], /amountSoughtNotYetReceived/);
+    assert.match(prompts[1], /We have secured/);
+    assert.equal(draft.answers[0].answer, "We schedule appointments.");
+    assert.equal(draft.answers[3].answer, "Not provided");
+    assert.ok(draft.missing.includes(draft.answers[3].question));
+  } finally {
+    model.doGenerate = original;
+  }
+});

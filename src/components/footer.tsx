@@ -7,11 +7,12 @@ const COLS = [
   {
     title: "Funding",
     links: [
-      { href: "/programs?type=grant", label: "Grants" },
-      { href: "/programs?type=fellowship", label: "Fellowships" },
-      { href: "/programs?type=accelerator", label: "Accelerators" },
-      { href: "/programs?type=venture", label: "VC funds" },
+      { href: "/funding/startup-grants", label: "Grants" },
+      { href: "/funding/startup-fellowships", label: "Fellowships" },
+      { href: "/funding/startup-accelerators", label: "Accelerators" },
+      { href: "/funding/vc-funds", label: "VC funds" },
       { href: "/countries", label: "Countries" },
+      { href: "/deadlines", label: "Deadlines" },
     ],
   },
   {
@@ -26,10 +27,11 @@ const COLS = [
   {
     title: "Sectors",
     links: [
-      { href: "/programs?sector=ai", label: "AI" },
-      { href: "/programs?sector=web3", label: "Web3" },
-      { href: "/programs?sector=climate", label: "Climate" },
-      { href: "/programs?sector=open-source", label: "Open source" },
+      { href: "/funding/ai", label: "AI" },
+      { href: "/funding/web3", label: "Web3" },
+      { href: "/funding/climate", label: "Climate" },
+      { href: "/funding/open-source", label: "Open source" },
+      { href: "/funding", label: "All topics" },
     ],
   },
 ];

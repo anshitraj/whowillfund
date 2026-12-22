@@ -62,11 +62,13 @@ export function renderPitch(
   const ask = c.availability ? "Do you have 20 minutes during either of these windows? " + c.availability : "Worth a 20-minute call?";
   const summary = join([c.name, short(metric, 65), stage], " -- ");
   const greeting = hi + ",";
+  // Whole first sentence only, so a subject never ends partway through a second fact.
+  const headline = metric.split(/(?<=[.!?])\s/)[0].replace(/[.!?]$/, "");
   let subject = summary;
   let body: string;
   switch (format) {
     case 1:
-      subject = join([c.name, short(c.oneLiner.replace(/[.!?]$/, ""), 48), short(metric, 55), stage], " -- ");
+      subject = join([c.name, short(c.oneLiner.replace(/[.!?]$/, ""), 48), short(headline, 55), stage], " -- ");
       body = join([greeting, join([c.founderName && `I’m ${name}, founder of ${c.name}.`, product], " "),
         facts && "Where we are:\n" + facts, why, join([raise, c.deckUrl && (!partner ? "Deck is here if useful: " + c.deckUrl : "I’m happy to share the deck if useful.")], " "),
         ask, join([name, join(["Founder, " + c.name, c.website], " · ")], "\n")]);

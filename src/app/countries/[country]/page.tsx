@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Browse } from "@/app/programs/browse";
 import { Flag } from "@/components/places";
+import { JsonLd } from "@/components/json-ld";
 import { ProgramCardSkeleton } from "@/components/program-card";
 import { SEED_PROGRAMS } from "@/data/programs";
-import { COUNTRIES, countryFromSlug, countrySlug, programsIn } from "@/lib/countries";
+import { COUNTRIES, countryFromSlug, countrySlug, inSentence, programsIn } from "@/lib/countries";
 import { getCountryStats, getProgramCards } from "@/lib/programs";
+import { breadcrumbs, itemList } from "@/lib/seo";
 
 export function generateStaticParams() {
   return Object.keys(COUNTRIES)
@@ -18,9 +20,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/countries/[country]">): Promise<Metadata> {
   const code = countryFromSlug((await params).country);
   if (!code) return { title: "Country not found" };
+  const stats = (await getCountryStats()).countries.find((c) => c.code === code);
   return {
-    title: `${COUNTRIES[code]}: startup grants, accelerators and VC funds`,
-    description: `Startup grants, fellowships, accelerators and VC funds for founders. Country: ${COUNTRIES[code]}. See who can apply, amounts and deadlines.`,
+    title: `Startup funding in ${inSentence(code)}: grants, accelerators and VC funds`,
+    description: `${stats?.count ?? 0} grants, fellowships, accelerators and VC funds open to founders in ${inSentence(code)}. Compare amounts, who can apply and deadlines. Free.`,
+    // Pages that only repeat a region's programs would be near copies of each other.
+    ...(stats?.own ? {} : { robots: { index: false, follow: true } }),
   };
 }
 
@@ -48,11 +53,17 @@ async function Country({ params }: { params: Promise<{ country: string }> }) {
   if (!cards.length) notFound();
   return (
     <>
+      <JsonLd
+        graph={[
+          breadcrumbs([["Home", "/"], ["Countries", "/countries"], [COUNTRIES[code], `/countries/${countrySlug(code)}`]]),
+          itemList(cards, `Startup funding in ${inSentence(code)}`),
+        ]}
+      />
       <Link href="/countries" className="text-sm text-muted hover:text-fg">
         ← All countries
       </Link>
       <h1 className="mt-4 flex items-center gap-4 font-display text-[34px] font-medium tracking-tight sm:text-[42px]">
-        <Flag code={code} width={48} /> {COUNTRIES[code]}
+        <Flag code={code} width={48} /> Startup funding in {inSentence(code)}
       </h1>
       <p className="mt-2 max-w-2xl text-muted">
         {cards.length} {cards.length === 1 ? "program" : "programs"} for founders here, plus{" "}

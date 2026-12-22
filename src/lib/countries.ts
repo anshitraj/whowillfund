@@ -97,6 +97,11 @@ export function placesOf(p: Located): string[] {
 export const placeName = (place: string) =>
   place === "global" ? "Global" : (COUNTRIES[place] ?? AREAS[place]?.name ?? place);
 
+/** "the United States", "India": the name as it reads after "in". */
+export const inSentence = (code: string) =>
+  /^(United|European|Netherlands|Philippines|Bahamas|Gambia|Maldives|Comoros|Seychelles|Dominican Republic|Central African|Solomon|Marshall|DR )/.test(COUNTRIES[code])
+    ? `the ${COUNTRIES[code]}` : COUNTRIES[code];
+
 /** Flag file for a place, or null for areas that have no flag. */
 export const placeFlag = (place: string) => (place === "eu" ? "EU" : COUNTRIES[place] ? place : null);
 

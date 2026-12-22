@@ -1,3 +1,6 @@
+import { JsonLd } from "@/components/json-ld";
+import { programFacts, programJsonLd } from "@/lib/seo";
+import { TYPE_TOPIC } from "@/lib/topics";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Flag, WhoCanApply } from "@/components/places";
@@ -25,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/p/[slug]">): Prom
   return {
     title:
       p.amount.length <= 24 ? `${p.name} — ${TYPE_LABEL[p.type]} (${p.amount})` : `${p.name} — ${TYPE_LABEL[p.type]}`,
-    description: `${p.summary} Requirements, eligibility, contacts and how to apply.`,
+    description: programFacts(p),
   };
 }
 
@@ -67,6 +70,12 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
   const logo = { slug, name: p.name, url: p.website };
   return (
     <>
+      <JsonLd
+        graph={programJsonLd(p, [
+          ["Home", "/"], ["Programs", "/programs"],
+          [TYPE_PLURAL[p.type], `/funding/${TYPE_TOPIC[p.type]}`], [p.name, `/p/${p.slug}`],
+        ])}
+      />
       <ProgramBand card={p}>
         <nav className="mx-auto flex min-h-34 max-w-6xl flex-wrap items-start gap-x-3 px-5 pt-6 pb-14 text-sm font-medium text-white sm:min-h-40">
           <Link href="/" className="hover:underline">
@@ -77,7 +86,7 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
             Programs
           </Link>{" "}
           /
-          <Link href={`/programs?type=${p.type}`} className="hover:underline">
+          <Link href={`/funding/${TYPE_TOPIC[p.type]}`} className="hover:underline">
             {TYPE_PLURAL[p.type]}
           </Link>
         </nav>

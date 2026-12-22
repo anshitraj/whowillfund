@@ -18,12 +18,10 @@ export const metadata: Metadata = {
     template: `%s · ${SITE.name}`,
   },
   description: SITE.description,
-  openGraph: {
-    title: `${SITE.name} — Find funding for your startup`,
-    description: SITE.description,
-    siteName: SITE.name,
-    type: "website",
-  },
+  // "./" is the current page without its query, so filtered lists share one address.
+  alternates: { canonical: "./" },
+  // No title here: shared links then use each page's own title and description.
+  openGraph: { siteName: SITE.name, type: "website", url: "./" },
   twitter: { card: "summary_large_image" },
 };
 

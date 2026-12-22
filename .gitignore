@@ -50,3 +50,6 @@ next-env.d.ts
 
 # Stray nested build output
 /grants-builders/
+
+# Growth plan and outreach drafts
+/marketing/
