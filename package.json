@@ -25,7 +25,6 @@
   "dependencies": {
     "@ai-sdk/google": "^4.0.146",
     "@ai-sdk/google-vertex": "^5.0.169",
-    "@neondatabase/auth": "^0.7.0-beta",
     "@neondatabase/serverless": "^1.2.2",
     "@simplewebauthn/browser": "^13.3.0",
     "@simplewebauthn/server": "^13.3.3",
@@ -55,10 +54,5 @@
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",
     "typescript": "^5"
-  },
-  "overrides": {
-    "@neondatabase/auth": {
-      "better-auth": "1.7.31"
-    }
   }
 }

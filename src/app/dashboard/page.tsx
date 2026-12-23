@@ -50,7 +50,7 @@ async function Dashboard({ searchParams }: Pick<PageProps<"/dashboard">, "search
       ? sql`select program_slug, status, updated_at from applications
             where lower(user_email) = ${email.trim().toLowerCase()} order by updated_at desc`.catch(() => null)
       : null,
-    sql && session.method === "neon"
+    sql && session.method === "primary"
       ? sql`select 1 from fundscout_passkeys where user_id = ${session.user.id} limit 1`.catch(() => null)
       : null,
     getCompanyProfile(email).catch(() => null),

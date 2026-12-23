@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LoginCompleted } from "./consent";
 
-type User = { initial: string; image: string | null; method: "neon" | "passkey" };
+type User = { initial: string; image: string | null; method: "primary" | "passkey" };
 
 export function UserMenu() {
   const [user, setUser] = useState<User | null>(null);

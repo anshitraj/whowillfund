@@ -15,10 +15,10 @@ async function main() {
   const origin = URL.parse(env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000");
   const hosted = origin?.protocol === "https:" && !["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname);
   check("Public site", hosted, hosted ? "HTTPS origin configured" : "Choose an HTTPS origin");
-  const neon = !!env.NEON_AUTH_BASE_URL && (env.NEON_AUTH_COOKIE_SECRET?.length ?? 0) >= 32;
-  check("Neon Auth", neon, neon ? "Configuration present" : "Check the base URL and cookie secret");
+  const google = !!(env.GOOGLE_CLIENT_ID?.trim() && env.GOOGLE_CLIENT_SECRET?.trim());
+  check("Google sign-in", google, google ? "Client ID and secret present" : "Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET");
   const mail = !!(env.RESEND_API_KEY?.trim() && env.EMAIL_FROM?.trim());
-  check("Resend", mail, mail ? "Check the Neon webhook and verify the sender" : "Set RESEND_API_KEY and EMAIL_FROM");
+  check("Resend", mail, mail ? "Check that the sender is verified" : "Set RESEND_API_KEY and EMAIL_FROM");
   const { hasAI } = await import("../src/lib/ai");
   const ai = hasAI();
   check("AI", ai, ai ? "Provider configured" : "Set up a model for drafts");
@@ -37,11 +37,11 @@ async function main() {
       (select count(*) from support_requests where resolved_at is null) as tickets,
       (select count(*) from programs where not published) as pending,
       (select count(*) from applications) as drafts,
-      (select count(*) from fundscout_passkeys) as passkeys
+      (select count(*) from users) as people
     from crawl_runs where finished_at is not null`;
-  check("Database", true, `${row.drafts} drafts · ${row.passkeys} passkeys · ${row.tickets} open support requests`);
+  check("Database", true, `${row.drafts} drafts · ${row.people} accounts · ${row.tickets} open support requests`);
   check("Catalog refresh", row.recent, `${row.runs} completed runs · last ${row.latest?.toISOString() ?? "never"} · ${row.pending} pending review`);
-  console.log("Verify sign-in, passkeys, checkout, webhook delivery, analytics and scheduled runs on the deployed site.");
+  console.log("Verify Google, email code and passkey sign-in, checkout, webhook delivery, analytics and scheduled runs on the deployed site.");
 }
 
 main().catch(() => {

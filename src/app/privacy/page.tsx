@@ -43,8 +43,8 @@ export default function PrivacyPage() {
             <li>
               <strong>Account.</strong> You can sign in with a code sent to your email. Google sign-in gives us your
               name, email and profile picture. We use Resend to deliver codes, welcome messages and purchase
-              confirmations to your email address. A secure cookie
-              keeps you signed in. If you add a passkey, we store its public key, identifier and sign-in counter.
+              confirmations to your email address. A secure cookie keeps you signed in for up to 30 days.
+              If you add a passkey, we store its public key, identifier and sign-in counter.
               Your fingerprint, face scan or PIN stays on your device.
             </li>
             <li>
@@ -117,7 +117,8 @@ export default function PrivacyPage() {
           <ul>
             <li>Vercel (hosting, analytics and AI Gateway when enabled)</li>
             <li>PostHog (optional product analytics in the US)</li>
-            <li>Neon (database and sign-in)</li>
+            <li>Neon (database)</li>
+            <li>Google (sign-in)</li>
             <li>Resend (sign-in codes and account emails)</li>
             <li>Google Gemini or Vertex AI (matching and drafting)</li>
             <li>Exa (public website search)</li>

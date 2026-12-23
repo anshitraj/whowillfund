@@ -12,7 +12,7 @@ Free to search and draft five applications per rolling 30 days. Revisions are fr
 | Eligibility matching | `src/lib/match.ts` | Pure function, runs in the browser so profile edits re-match instantly. Gates on stage (domain age caps stage), sector, region, audience. |
 | Crawler | `src/lib/crawler/*` | Exa (web), plus Reddit and X when their keys are set → Gemini extraction → official site lookup → dedupe → Postgres. Re-reads the oldest listings and updates status, dates and missing amounts, each backed by a quote found on the page. |
 | Schedule | `vercel.json` → `schedules.refresh-programs` | Every 12 h (00:00 and 12:00 UTC), private function target (`src/app/api/cron/refresh/route.ts`). |
-| Auth | `src/lib/auth/*`, `src/auth.ts` | Neon Auth with Google, email codes and optional app-managed passkeys. Browsing and matching are public. |
+| Auth | `src/lib/auth/*`, `src/auth.ts` | Google, email codes and optional passkeys. Users and sessions live in our own Postgres. Browsing and matching are public. |
 | Billing | `src/lib/billing.ts` | Dodo checkout, verified receipts, legacy subscriptions and customer portal. |
 | Auto-apply | `src/lib/auto-apply.ts`, `/auto-apply` | Gemini drafts program-specific answers from the founder profile and saves them in `applications`. |
 
@@ -48,16 +48,18 @@ With `LOCAL_PROGRAM_REFRESH=1`, the dev server checks up to 25 listings every 12
 
 ## Sign-in
 
-Enable Google in Neon Auth and set `NEXT_PUBLIC_SITE_URL` to the exact Who Will Fund origin. Use `http://localhost:3000` locally and HTTPS on a public domain. Run `npm run db:migrate` on the same database as Neon Auth.
+People sign in with Google or a six-digit email code, and can add a passkey from the dashboard. The same address opens the same account either way. In the Google Cloud Console, open **Google Auth Platform → Clients**, create a **Web application** client and add `https://your-domain/api/auth/callback/google` (plus `http://localhost:3000/api/auth/callback/google` for local use) as authorized redirect URIs. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, run `npm run db:migrate`, and publish the app under **Audience** so anyone can sign in.
 
-Sign in with Google or a six-digit email code. From the dashboard, choose **Add passkey**. Return to the same domain to sign in with a passkey. Managing passkeys requires a verified primary sign-in. Removing all passkeys also invalidates their sessions. The app uses SimpleWebAuthn with user verification and seven-day database sessions linked to the Neon user ID.
+Email codes need `RESEND_API_KEY` and `EMAIL_FROM`. A code lasts 10 minutes, works once, only in the browser that asked for it, and allows five tries. An address can request 5 an hour and 12 a day.
+
+Sessions last 30 days, or 7 with a passkey. The cookie holds a random token and the `sessions` table holds only its hash. Removing all passkeys ends the sessions they started. Passkeys work only on the exact `NEXT_PUBLIC_SITE_URL` origin.
 
 ### Transactional email
 
 1. Verify your sending domain in [Resend](https://resend.com/domains). Set server variables `RESEND_API_KEY` and `EMAIL_FROM` (for example `Who Will Fund <hello@whowillfund.me>`). Set `NEXT_PUBLIC_SITE_URL` to the actual HTTPS site and deploy.
-2. In [Neon Settings → Better Auth → Webhooks](https://neon.com/docs/auth/guides/webhooks) configure the matching branch to send **send.otp** and **user.created** to `https://your-domain/api/webhooks/neon`. Use email OTP for sign-in. Enable the hook after the server can send email. An unreachable or unconfigured handler prevents code delivery. The route checks the signed event against the branch's public keys. Neon generates and verifies the codes, and a verified new account receives a welcome email.
+2. A first sign-in sends the welcome email.
 3. Confirmed live Dodo purchases trigger Monthly or Lifetime confirmations independently of analytics consent. The existing Pro subscription email uses `subscription.active` when `DODO_PRO_PRODUCT_ID` is configured. Enable that event on the existing billing webhook if you still support Pro. Test purchases never send receipts through Resend. One-time purchases remain available if email delivery fails.
-4. Run `node --import tsx scripts/preview-emails.ts` and open `previews/whowillfund-emails.html` to preview all messages locally. Tests use synthetic events and mocked delivery. Never log codes or raw auth webhook bodies.
+4. Run `node --import tsx scripts/preview-emails.ts` and open `previews/whowillfund-emails.html` to preview all messages locally. Tests use synthetic events and mocked delivery.
 
 ## Payments and alerts
 
@@ -89,7 +91,7 @@ Works with **zero keys** (seed data + heuristic matching). Each key unlocks more
 | `REDDIT_CLIENT_ID` / `REDDIT_CLIENT_SECRET` | Reddit discovery (create a free "script" app at reddit.com/prefs/apps) |
 | `X_BEARER_TOKEN` | X discovery (X API plan with recent search) |
 | `DATABASE_URL` | Crawler writes, auto-apply queue, dashboard. Then run `npm run db:migrate` |
-| `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET` | Neon Auth. URL from Neon Console → Auth → Configuration; secret 32+ chars, needed at build time too. Google provider is configured in the Neon Console. |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Sign-in. Also needs `DATABASE_URL`, and the Resend settings for email codes. |
 | `DODO_PAYMENTS_API_KEY`, `DODO_PAYMENTS_WEBHOOK_KEY`, `DODO_BRAND_ID`, `DODO_MONTHLY_PRODUCT_ID`, `DODO_LIFETIME_PRODUCT_ID`, `DODO_PAYMENTS_ENVIRONMENT` | Monthly and Lifetime plans |
 | `DODO_40_PRODUCT_ID` | Optional retired pack for delayed payment and refund events |
 | `DODO_PRO_PRODUCT_ID` | Optional legacy monthly subscriber access |

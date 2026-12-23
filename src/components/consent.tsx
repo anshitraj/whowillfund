@@ -10,7 +10,7 @@ import { onOpenConsentSettings, openConsentSettings, readConsent, saveConsent, s
 /** undefined = not read yet (server / before hydration), null = no choice made. */
 const useConsent = () => useSyncExternalStore(subscribeConsent, readConsent, () => undefined);
 
-export function LoginCompleted({ provider }: { provider: "neon" | "passkey" }) {
+export function LoginCompleted({ provider }: { provider: "primary" | "passkey" }) {
   useEffect(() => {
     try {
       const method = sessionStorage.getItem("fs:login-start");

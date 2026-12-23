@@ -6,16 +6,10 @@ import { auth, authConfigured } from "@/auth";
 import { LoginButtons } from "./login-buttons";
 import { Lettering } from "@/components/wordmark";
 import { SITE } from "@/lib/site";
+import { safeNext } from "@/lib/safe-next";
 import Link from "next/link";
 
 export const metadata: Metadata = { title: "Sign in", robots: { index: false } };
-
-function safeNext(v: string | string[] | undefined) {
-  const s = Array.isArray(v) ? v[0] : v;
-  if (!s || !s.startsWith("/") || s.startsWith("//") || s.includes("\\")) return "/dashboard";
-  const path = URL.parse(s, "https://fundscout.invalid");
-  return path?.origin === "https://fundscout.invalid" ? s : "/dashboard";
-}
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
@@ -50,11 +44,11 @@ async function LoginForm({ searchParams }: { searchParams: PageProps<"/login">["
   if (!authConfigured()) {
     return (
       <div className="rounded-xl border border-fellowship/30 bg-fellowship/5 p-4 text-left text-sm text-muted">
-        Sign-in isn&apos;t configured yet. Set <code className="font-mono text-fg">NEON_AUTH_BASE_URL</code> and{" "}
-        <code className="font-mono text-fg">NEON_AUTH_COOKIE_SECRET</code> in your environment.
+        Sign-in isn&apos;t configured yet. Set <code className="font-mono text-fg">GOOGLE_CLIENT_ID</code> and{" "}
+        <code className="font-mono text-fg">GOOGLE_CLIENT_SECRET</code> in your environment.
       </div>
     );
   }
 
-  return <LoginButtons next={next} />;
+  return <LoginButtons next={next} googleError={sp.error === "cancelled" || sp.error === "failed" ? sp.error : undefined} />;
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { authClient } from "@/lib/auth/client";
 import { usePasskey, PasskeyIcon } from "@/components/passkeys";
 import { track, type LoginProvider } from "@/lib/analytics";
 import { readConsent } from "@/lib/consent";
@@ -13,7 +12,16 @@ function started(provider: LoginProvider) {
   }
 }
 
-export function LoginButtons({ next }: { next: string }) {
+const GOOGLE_ERRORS = {
+  cancelled: "Google sign-in was cancelled. You can try again.",
+  failed: "We couldn’t sign you in with Google. Please try again.",
+};
+
+const post = (body: { email: string } | { code: string }) => fetch("/api/auth/email", {
+  method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+});
+
+export function LoginButtons({ next, googleError }: { next: string; googleError?: keyof typeof GOOGLE_ERRORS }) {
   const passkey = usePasskey();
   const [pending, setPending] = useState(false);
   const [email, setEmail] = useState("");
@@ -22,8 +30,15 @@ export function LoginButtons({ next }: { next: string }) {
   const [busy, setBusy] = useState<"send" | "verify" | null>(null);
   const [cooldown, setCooldown] = useState(0);
   const codeField = useRef<HTMLInputElement>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(googleError ? GOOGLE_ERRORS[googleError] : null);
   const disabled = !!busy || pending || passkey.pending;
+  useEffect(() => {
+    if (googleError) track("sign_in_failed", { provider: "google" });
+    // Coming back with the browser's Back button restores the page as it was left.
+    const reset = () => setPending(false);
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, [googleError]);
   useEffect(() => {
     if (address && !busy) codeField.current?.focus();
   }, [address, busy]);
@@ -42,23 +57,23 @@ export function LoginButtons({ next }: { next: string }) {
     if (!address) started("email");
     try {
       if (action === "send") {
-        const { data, error } = await authClient.emailOtp.sendVerificationOtp({ email: target, type: "sign-in" });
-        if (error?.status === 429) {
+        const { ok, status } = await post({ email: target });
+        if (status === 429) {
           setCooldown(60);
-          setError("Too many requests. Wait a minute before trying again.");
+          setError("Too many codes requested. Wait a while, or use another sign-in option.");
           return;
         }
-        if (error || !data?.success) throw new Error();
+        if (!ok) throw new Error();
         setAddress(target);
         setCode("");
         setCooldown(30);
       } else {
-        const { data, error } = await authClient.signIn.emailOtp({ email: target, otp: code });
-        if (error?.status === 429) {
+        const { ok, status } = await post({ code });
+        if (status === 429) {
           setError("Too many attempts. Wait a minute, then request a new code.");
           return;
         }
-        if (error || !data?.user?.emailVerified) throw new Error();
+        if (!ok) throw new Error();
         window.location.assign(next);
       }
     } catch {
@@ -71,20 +86,13 @@ export function LoginButtons({ next }: { next: string }) {
     }
   }
 
-  async function go() {
+  function go() {
     passkey.clearMessage();
     started("google");
     setPending(true);
     setError(null);
-    try {
-      const result = await authClient.signIn.social({ provider: "google", callbackURL: new URL(next, window.location.origin).href });
-      if (result.error || !result.data?.url) throw new Error();
-    } catch {
-      track("sign_in_failed", { provider: "google" });
-      try { sessionStorage.removeItem("fs:login-start"); } catch {}
-      setError("Google sign-in couldn’t start. Please try again.");
-      setPending(false);
-    }
+    // A full page load: this address answers with a redirect to Google.
+    window.location.assign(new URL(`/api/auth/google?next=${encodeURIComponent(next)}`, window.location.origin));
   }
 
   return (

@@ -93,7 +93,17 @@ create table if not exists lifetime_purchases (
 );
 create index if not exists lifetime_purchases_active_user_idx on lifetime_purchases (user_email) where not refunded;
 
--- Passkeys belong to the stable Neon identity, independent of email changes.
+-- One account per verified email, which also keys applications and purchases.
+create table if not exists users (
+  id uuid primary key default gen_random_uuid(),
+  email text not null,
+  name text,
+  image text,
+  created_at timestamptz not null default now()
+);
+alter table users drop column if exists google_id;
+create unique index if not exists users_email_idx on users (email);
+
 create table if not exists fundscout_passkeys (
   credential_id text primary key,
   user_id uuid not null,
@@ -111,12 +121,26 @@ create table if not exists passkey_challenges (
 );
 create index if not exists passkey_challenges_expiry on passkey_challenges (expires_at);
 
-create table if not exists passkey_sessions (
+-- Only a hash of the cookie is stored. Removing a passkey ends the sessions it started.
+create table if not exists sessions (
   token_hash text primary key,
-  credential_id text not null references fundscout_passkeys(credential_id) on delete cascade,
-  expires_at timestamptz not null default now() + interval '7 days'
+  user_id uuid not null references users(id) on delete cascade,
+  expires_at timestamptz not null
 );
-create index if not exists passkey_sessions_expiry on passkey_sessions (expires_at);
+alter table sessions add column if not exists credential_id text references fundscout_passkeys(credential_id) on delete cascade;
+create index if not exists sessions_expiry on sessions (expires_at);
+
+-- Sign-in codes. Rows stay for a day to limit how many an address can request.
+create table if not exists email_codes (
+  token_hash text primary key,
+  email text not null,
+  code_hash text not null,
+  attempts int not null default 0,
+  used_at timestamptz,
+  created_at timestamptz not null default now(),
+  expires_at timestamptz not null
+);
+create index if not exists email_codes_recent on email_codes (email, created_at);
 
 -- Private inbox. No public query endpoint or automatic account changes.
 create table if not exists support_requests (
