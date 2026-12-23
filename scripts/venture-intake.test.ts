@@ -1,15 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { SEED_PROGRAMS } from "../src/data/programs";
-import routes from "../src/data/pitch-routes.json";
+import { contactFile, contactsUnlocked } from "../src/lib/contact-vault";
 import { withPitchRoute } from "../src/data/venture-intake";
 import type { PitchRoute } from "../src/lib/types";
 
+const paid = { skip: !contactsUnlocked && "needs CONTACTS_KEY" };
+const routes = contactFile<PitchRoute>("pitch-routes");
 const ventures = SEED_PROGRAMS.filter((p) => p.type === "venture");
 const bySlug = new Map(ventures.map((p) => [p.slug, p]));
 
-test("every pitch destination has a source and belongs to an existing venture listing", () => {
-  for (const [slug, route] of Object.entries<PitchRoute>(routes)) {
+test("every pitch destination has a source and belongs to an existing venture listing", paid, () => {
+  for (const [slug, route] of Object.entries(routes)) {
     const program = bySlug.get(slug);
     assert.ok(program, slug);
     assert.equal(new URL(route.source).protocol, "https:", slug);
@@ -25,7 +27,7 @@ test("every pitch destination has a source and belongs to an existing venture li
   }
 });
 
-test("a feed cannot supply or replace a reviewed pitch inbox", () => {
+test("a feed cannot supply or replace a reviewed pitch inbox", paid, () => {
   const generic = { label: "Office", url: "mailto:office@example.org" };
   const seed = bySlug.get("openspace")!;
   const merged = { ...seed, contacts: [...seed.contacts, generic], pitch: { email: "office@example.org", source: seed.website } };
@@ -41,7 +43,7 @@ test("a feed cannot supply or replace a reviewed pitch inbox", () => {
 });
 
 
-test("direct investors come from reviewed program-specific invitations, including aliases", () => {
+test("direct investors come from reviewed program-specific invitations, including aliases", paid, () => {
   for (const venture of ventures) {
     const recipients = new Set<string>();
     for (const person of venture.pitchPartners ?? []) {

@@ -5,13 +5,15 @@
  * against the curated list and against each other, and its URLs are fetched.
  * Rejected entries are listed with reasons in research/merge-report.md.
  *
- * Usage: npm run merge:research
+ * Usage: npm run merge:research, then npm run contacts:seal
+ * Emails and profiles go to private/contacts, never into the public file.
  * The output is rebuilt from scratch each run, so it is safe to re-run.
  */
 import { execFile } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
+import { hasPrivateFiles, readPrivate, splitListings, writePrivate } from "./contact-files";
 import { CURATED_PROGRAMS, DEFAULT_PERKS, DEFAULT_REQUIREMENTS } from "../src/data/programs";
 import {
   PROGRAM_TYPES,
@@ -236,6 +238,7 @@ function toProgram(r: RawEntry, file: string): Program {
 }
 
 async function main() {
+  if (!hasPrivateFiles()) throw new Error("Run npm run contacts:open first, so existing contacts are kept.");
   const files = readdirSync(RAW_DIR).filter((f) => f.endsWith(".json")).sort();
   const rejected: string[] = [];
   const accepted: Program[] = [];
@@ -339,7 +342,10 @@ async function main() {
     void _file;
     return rest;
   });
-  writeFileSync(OUT, `${JSON.stringify(out, null, 2)}\n`);
+  const { open, paid } = splitListings(out);
+  writeFileSync(OUT, `${JSON.stringify(open, null, 2)}\n`);
+  const kept = Object.entries(readPrivate("listings")).filter(([slug]) => curatedSlugs.has(slug));
+  writePrivate("listings", { ...Object.fromEntries(kept), ...paid });
 
   const byType = Object.fromEntries(PROGRAM_TYPES.map((t) => [t, out.filter((p) => p.type === t).length]));
   const report = [

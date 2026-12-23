@@ -1,12 +1,11 @@
 import type { PitchPartner, PitchRoute, Program } from "@/lib/types";
 import { programId } from "@/lib/program-identity";
-import routes from "./pitch-routes.json";
-import partners from "./pitch-partners.json";
+import { contactFile } from "@/lib/contact-vault";
 
 // The public contact list may also contain press, careers or LP addresses.
 // Only this reviewed list can supply a recipient for startup fundraising.
-const intake = new Map<string, PitchRoute>(Object.entries(routes));
-const directory = new Map<string, PitchPartner[]>(Object.entries(partners));
+const intake = new Map(Object.entries(contactFile<PitchRoute>("pitch-routes")));
+const directory = new Map(Object.entries(contactFile<PitchPartner[]>("pitch-partners")));
 
 export function withPitchRoute(program: Program): Program {
   if (program.type !== "venture") return program;

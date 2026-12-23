@@ -1,14 +1,15 @@
-import ventureContacts from "@/data/contact-venture.json";
-import grantContacts from "@/data/contact-grants.json";
-import acceleratorContacts from "@/data/contact-accelerators.json";
-import round4Contacts from "@/data/contact-round4.json";
-import type { ContactOptions, PitchPartner, PitchRoute, Program } from "./types";
+import { contactFile } from "./contact-vault";
+import type { ContactOptions, ContactPerson, PitchPartner, PitchRoute, Program } from "./types";
 import { programId } from "./program-identity";
 
 interface Reviewed {
   source: string;
   email?: string;
+  emailSource?: string;
   purpose?: string;
+  linkedin?: string;
+  linkedinSource?: string;
+  people?: ContactPerson[];
   phone?: string;
   phoneSource?: string;
   x?: string;
@@ -17,9 +18,17 @@ interface Reviewed {
   bookingSource?: string;
 }
 
-const reviewed = new Map<string, Reviewed>(Object.entries({
-  ...round4Contacts, ...ventureContacts, ...grantContacts, ...acceleratorContacts,
-}));
+const found = contactFile<Reviewed>("directory");
+const checked: Record<string, Reviewed> = {
+  ...contactFile<Reviewed>("round4"),
+  ...contactFile<Reviewed>("venture"),
+  ...contactFile<Reviewed>("grants"),
+  ...contactFile<Reviewed>("accelerators"),
+};
+// Entries checked by hand win. The directory fills what they leave empty.
+const reviewed = new Map<string, Reviewed>(
+  [...new Set([...Object.keys(found), ...Object.keys(checked)])].map((slug) => [slug, { ...found[slug], ...checked[slug] }]),
+);
 
 export type ContactTier = "free" | "monthly" | "lifetime";
 export type ProgramContacts = {
@@ -27,6 +36,8 @@ export type ProgramContacts = {
   pitch?: PitchRoute;
   partners?: PitchPartner[];
   inbox?: { email: string; purpose: string; source: string };
+  linkedin?: { url: string; source: string };
+  people?: ContactPerson[];
   direct?: { label: string; url: string; source: string }[];
 };
 
@@ -51,28 +62,43 @@ function channels(p: Program) {
     direct.push({ label: "Book a call", url: entry.booking, source: entry.bookingSource ?? entry.source });
   const existing = p.contacts.find((c) => /^mailto:/i.test(c.url))?.url.slice(7);
   const email = entry?.email ?? existing;
-  const inbox = p.type !== "venture" && email && mail.test(email) ? {
-    email, purpose: entry?.purpose ?? "Program enquiries", source: entry?.email ? entry.source : p.sourceUrl || p.website,
+  // A firm's general inbox is shown as exactly that, never as its pitch address.
+  const inbox = email && mail.test(email) && (p.type !== "venture" || (entry?.email && email !== p.pitch?.email)) ? {
+    email, purpose: entry?.purpose ?? "Program enquiries",
+    source: entry?.email ? entry.emailSource ?? entry.source : p.sourceUrl || p.website,
   } : undefined;
-  return { inbox, direct };
+  const linkedin = entry?.linkedin ? { url: entry.linkedin, source: entry.linkedinSource ?? entry.source } : undefined;
+  const invited = new Set(p.pitchPartners?.map((person) => person.name.toLowerCase()));
+  const people = (entry?.people ?? []).filter((person) => !invited.has(person.name.toLowerCase()));
+  return { inbox, direct, linkedin, people };
 }
 
 export function contactOptions(p: Program): ContactOptions {
-  const { inbox, direct } = channels(p);
+  const { inbox, direct, linkedin, people } = channels(p);
+  const peopleEmails = people.filter((person) => person.email).length;
+  const pitch = p.type === "venture" && Boolean(p.pitch?.email || p.pitchPartners?.length);
   return {
-    email: Boolean(inbox || (p.type === "venture" && (p.pitch?.email || p.pitchPartners?.length))),
+    email: Boolean(inbox || peopleEmails || pitch),
     purpose: inbox?.purpose,
+    ...(pitch ? { pitch } : {}),
     x: direct.some((d) => social.test(d.url)),
     call: direct.some((d) => !social.test(d.url)),
+    ...(linkedin ? { linkedin: true } : {}),
+    ...(people.length ? { people: people.length, peopleEmails } : {}),
   };
 }
 
 export function contactsFor(p: Program, tier: ContactTier): ProgramContacts {
   if (tier === "free") return { tier };
-  const { inbox, direct } = channels(p);
+  const { inbox, direct, linkedin, people } = channels(p);
+  // Personal X profiles follow the same rule as official ones: Lifetime only.
+  const shown = tier === "lifetime" ? people : people.map((person) => ({ ...person, x: undefined }));
   return {
     tier,
-    ...(p.type === "venture" ? { pitch: p.pitch, partners: p.pitchPartners } : { inbox }),
+    ...(p.type === "venture" ? { pitch: p.pitch, partners: p.pitchPartners } : {}),
+    ...(inbox ? { inbox } : {}),
+    ...(linkedin ? { linkedin } : {}),
+    ...(shown.length ? { people: shown } : {}),
     ...(tier === "lifetime" ? { direct } : {}),
   };
 }

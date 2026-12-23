@@ -11,6 +11,7 @@ import type {
 } from "@/lib/types";
 import discovered from "./discovered.json";
 import { withPlaces } from "./program-places";
+import { withListedContacts } from "@/lib/contact-vault";
 import { withPitchRoute } from "./venture-intake";
 import newGrants from "./new-grants.json";
 import newVentures from "./new-ventures.json";
@@ -41,8 +42,6 @@ interface Seed {
   deadline?: string | null;
   website: string;
   applyUrl?: string;
-  x?: string;
-  email?: string;
   requirements?: string[];
   perks?: string[];
   eligibilityNote?: string;
@@ -90,8 +89,6 @@ function slugify(s: string) {
 
 function make(s: Seed): Program {
   const contacts: Contact[] = [{ label: "Website", url: s.website }];
-  if (s.x) contacts.push({ label: `@${s.x}`, url: `https://x.com/${s.x}` });
-  if (s.email) contacts.push({ label: s.email, url: `mailto:${s.email}` });
   return {
     slug: slugify(s.name),
     name: s.name,
@@ -1153,7 +1150,7 @@ export const CURATED_PROGRAMS: Program[] = [
   ...fellowships,
   ...grants,
   ...venture,
-].map(make).map(withPitchRoute);
+].map(make).map(withListedContacts).map(withPitchRoute);
 
 /**
  * Curated list + programs found and verified by research agents
@@ -1162,5 +1159,5 @@ export const CURATED_PROGRAMS: Program[] = [
 export const SEED_PROGRAMS: Program[] = [
   ...CURATED_PROGRAMS,
   ...([...newGrants, ...newVentures, ...newRound4] as Program[]).map(withPitchRoute),
-  ...(discovered as unknown as Program[]).map(withPitchRoute),
+  ...(discovered as unknown as Program[]).map(withListedContacts).map(withPitchRoute),
 ].map(withPlaces);

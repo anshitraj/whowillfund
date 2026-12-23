@@ -9,6 +9,7 @@ import { Logo } from "./program-logo";
 import type { ProgramCard } from "@/lib/types";
 import type { ProgramContacts } from "@/lib/program-contacts";
 import { MailIcon, PhoneIcon, XIcon } from "./channel-icons";
+import { LinkedInIcon, PeopleContacts } from "./people-contacts";
 import { PitchContact } from "./pitch-contact";
 
 type Listing = Pick<ProgramCard, "slug" | "type" | "name" | "contactOptions" | "applyUrl" | "website">;
@@ -24,7 +25,7 @@ function Lock() {
 export function ContactUnlock({ program, compact = false }: { program: Listing; compact?: boolean }) {
   const [open, setOpen] = useState(false);
   const options = program.contactOptions;
-  const available = options?.email || options?.x || options?.call;
+  const available = options?.email || options?.x || options?.call || options?.linkedin || options?.people;
   const label = options?.email ? "Unlock email" : available ? "Unlock contacts" : "Contact options";
   if (compact && !available && program.type !== "venture" && program.type !== "grant") return null;
   return (
@@ -51,7 +52,8 @@ function ContactDialog({ program, onClose }: { program: Listing; onClose: () => 
   const { name, slug, contactOptions: options } = program;
   const email = options?.email;
   const direct = options?.call || options?.x;
-  const available = !!(email || direct);
+  const basics = !!(email || options?.linkedin || options?.people);
+  const available = !!(basics || direct);
 
   useEffect(() => {
     const modal = ref.current!;
@@ -85,7 +87,7 @@ function ContactDialog({ program, onClose }: { program: Listing; onClose: () => 
   const loaded = data || result === "signin";
   const locked = !data || data.tier === "free";
   const showPlans = available && (locked || (data.tier === "monthly" && direct));
-  const showPro = locked && email;
+  const showPro = locked && basics;
   const offers = PACKS.filter((pack) => !pack.recurring || showPro);
   return (
     <dialog ref={ref} aria-labelledby={title} onCancel={onClose} onClick={(e) => { if (e.target === ref.current) onClose(); }}
@@ -103,7 +105,7 @@ function ContactDialog({ program, onClose }: { program: Listing; onClose: () => 
             </svg>
           </button>
         </div>
-        {!email && <p className="mt-4 text-muted">No confirmed {program.type === "venture" ? "pitch " : ""}email. Use the official application page to apply.</p>}
+        {!email && !options?.people && <p className="mt-4 text-muted">No confirmed {program.type === "venture" ? "pitch " : ""}email. Use the official application page to apply.</p>}
         {available && !result && <p className="my-4 text-muted" role="status">Checking your access…</p>}
         {result === "error" && <p className="my-4" role="alert">Couldn’t load contacts. <button className="underline" onClick={() => { setResult(undefined); setAttempt(attempt + 1); }}>Try again</button></p>}
         {data?.inbox && <div className="my-4 space-y-1">
@@ -111,7 +113,14 @@ function ContactDialog({ program, onClose }: { program: Listing; onClose: () => 
           <a className="block wrap-anywhere underline" href={"mailto:" + data.inbox.email}>{data.inbox.email}</a>
           <Evidence href={data.inbox.source} />
         </div>}
-        {data && !locked && email && <PitchContact program={{ type: program.type, pitch: data.pitch, pitchPartners: data.partners }} />}
+        {data && !locked && (data.pitch || data.partners?.length) && <PitchContact program={{ type: program.type, pitch: data.pitch, pitchPartners: data.partners }} />}
+        {!!data?.people?.length && <PeopleContacts people={data.people} heading={program.type === "venture" ? "People who invest here" : "Program team"} />}
+        {data?.linkedin && <div className="my-4">
+          <a className="inline-flex items-center gap-2 font-medium underline" href={data.linkedin.url} target="_blank" rel="noreferrer">
+            <LinkedInIcon className="size-4" />LinkedIn page
+          </a>
+          <div><Evidence href={data.linkedin.source} /></div>
+        </div>}
         {data?.direct?.map((channel) => (
           <div key={channel.url} className="my-4">
             <a className="inline-flex items-center gap-2 font-medium underline" href={channel.url} target="_blank" rel="noreferrer">
@@ -124,11 +133,28 @@ function ContactDialog({ program, onClose }: { program: Listing; onClose: () => 
         {loaded && showPlans && (
           <div>
             <ul className="space-y-4 border-b border-line py-5">
-              {showPro && (
+              {showPro && !!options?.people && (
+                <li className="flex items-start gap-2.5">
+                  <LinkedInIcon className="mt-0.5 size-[18px] shrink-0" />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium">{options.people} {program.type === "venture" ? (options.people === 1 ? "investor" : "investors") : (options.people === 1 ? "team contact" : "team contacts")}</p>
+                    <p className="text-[13px] leading-snug text-muted">{options.peopleEmails ? `Names and profiles, ${options.peopleEmails} with a work email` : "Names, roles and profiles"}</p>
+                  </div>
+                  <span className="mt-0.5 text-xs text-muted">Pro or Lifetime</span>
+                </li>
+              )}
+              {showPro && options?.linkedin && (
+                <li className="flex items-center gap-2.5">
+                  <LinkedInIcon className="size-[18px] shrink-0" />
+                  <span className="flex-1 font-medium">LinkedIn page</span>
+                  <span className="text-xs text-muted">Pro or Lifetime</span>
+                </li>
+              )}
+              {showPro && (options?.pitch || options?.purpose) && (
                 <li className="flex items-start gap-2.5">
                   <MailIcon className="mt-0.5 size-[18px] shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium">{program.type === "venture" ? "Pitch email" : "Email"}</p>
+                    <p className="font-medium">{options.pitch ? "Pitch email" : "Email"}</p>
                     {options?.purpose && <p className="text-[13px] leading-snug text-muted">{options.purpose}</p>}
                   </div>
                   <span className="mt-0.5 text-xs text-muted">Pro or Lifetime</span>

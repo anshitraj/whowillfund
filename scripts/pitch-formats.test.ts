@@ -4,6 +4,7 @@ import { MockLanguageModelV4 } from "ai/test";
 import { applicationFormat, defaultFormat, outreachFormats, pitchGaps, renderPitch, type PitchCopy } from "../src/lib/pitch-formats";
 import { applicationPrompt } from "../src/lib/application-prompt";
 import { SEED_PROGRAMS } from "../src/data/programs";
+import { contactsUnlocked } from "../src/lib/contact-vault";
 import type { ProgramType } from "../src/lib/types";
 
 const noPitch = Object.fromEntries(["intro", "tagline", "headline", "proof0", "proof1", "proof2", "built0", "built1", "built2",
@@ -26,7 +27,7 @@ require.cache[require.resolve("../src/lib/ai")] = {
   exports: { getModel: () => model }, loaded: true,
 } as NodeJS.Module;
 
-test("the eight outreach formats use only supplied facts and the selected recipient", async () => {
+test("the eight outreach formats use only supplied facts and the selected recipient", { skip: !contactsUnlocked && "needs CONTACTS_KEY" }, async () => {
   const { CompanySchema } = await import("../src/lib/auto-apply");
   const company = CompanySchema.parse({ name: "Example", founderName: "Ada", oneLiner: "We schedule appointments.",
     traction: "200 bookings in May", growth: "10% monthly growth", round: "$120K",

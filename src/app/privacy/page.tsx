@@ -82,6 +82,16 @@ export default function PrivacyPage() {
         </section>
 
         <section>
+          <h2>Contacts we list</h2>
+          <p>
+            We show paying members professional contacts for funding programs: names, roles, work emails, office phone
+            numbers and public LinkedIn or X profiles. They come from official websites, public search results and business
+            contact services. We don’t list private phone numbers or home addresses. If you’re listed,{" "}
+            <Link className="underline" href="/contact?topic=privacy">ask us to correct or remove your details</Link>.
+          </p>
+        </section>
+
+        <section>
           <h2>Cookies and similar storage</h2>
           <ul>
             <li>

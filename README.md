@@ -96,6 +96,12 @@ Works with **zero keys** (seed data + heuristic matching). Each key unlocks more
 | `PRO_EMAILS` | Comma-separated emails treated as Pro (testing/admins) |
 | `CRON_SECRET` | Manual crawl: `POST /api/admin/crawl` with `Authorization: Bearer …` |
 
+## Paid contacts
+
+This repository is public and contacts are what a paid plan unlocks, so they are committed only in encrypted form (`src/data/contacts.sealed.json`). `CONTACTS_KEY` opens them on the server. Without the key everything else runs and no contacts are shown. A production deployment on Vercel stops if the key is missing.
+
+To change contacts, run `npm run contacts:open`, edit the files in `private/contacts` (ignored by Git), then run `npm run contacts:seal` and commit the sealed file. `npm test` fails if a readable contact is about to be committed.
+
 ## Scripts
 
 ```bash

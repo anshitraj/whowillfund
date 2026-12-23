@@ -56,3 +56,11 @@ next-env.d.ts
 
 # The ebook. Pages live in the database because this repository is public.
 /research/playbook/
+
+# Readable contacts. Only the encrypted src/data/contacts.sealed.json is committed.
+/private/
+
+# Raw research, which includes contacts
+/research/raw/
+/research/sources/
+/research/exa-sweep-unreviewed.json

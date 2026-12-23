@@ -62,7 +62,28 @@ export interface Contact {
 }
 
 /** Only availability is included in the public index. */
-export type ContactOptions = { email: boolean; purpose?: string; x: boolean; call: boolean };
+export type ContactOptions = {
+  email: boolean; purpose?: string; x: boolean; call: boolean; linkedin?: boolean;
+  /** How many named people a paid plan shows, and how many of them have an email. */
+  people?: number; peopleEmails?: number;
+  /** The firm publishes an address for pitches, or an investor invites them. */
+  pitch?: boolean;
+};
+
+/** Someone who works on the program now, reached through professional channels only. */
+export interface ContactPerson {
+  name: string;
+  title: string;
+  focus?: string;
+  linkedin?: string;
+  x?: string;
+  email?: string;
+  /** Public page that prints this address. */
+  emailSource?: string;
+  /** Date the mailbox was confirmed, for an address found through a business contact service. */
+  checkedAt?: string;
+  source: string;
+}
 
 export interface PitchPartner {
   name: string;
