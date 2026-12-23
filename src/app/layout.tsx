@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Google_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { ConsentManager } from "@/components/consent";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         <RevealObserver />
         <ConsentManager />
+        <Analytics />
       </body>
     </html>
   );
