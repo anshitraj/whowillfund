@@ -1,0 +1,47 @@
+/**
+ * Published acceptance rates, each from a page we read (2026-12-26). `pct` is accepted / applicants * 100.
+ * A figure published as "<X%" is stored as X. `note` says what was counted when it is not a plain batch rate.
+ */
+export interface PublishedRate { pct: number; period: string; source: string; note?: string }
+
+export const PUBLISHED_RATES: Record<string, PublishedRate> = {
+  "y-combinator": { pct: 0.96, period: "W24 batch", source: "https://www.ycombinator.com/blog/meet-the-yc-winter-2024-batch" },
+  "a16z-speedrun": { pct: 0.4, period: "SR006, Jan 2026", source: "https://speedrun.substack.com/p/what-we-look-for-in-applications" },
+  "techstars": { pct: 1.0, period: "2023", source: "https://www.techstars.com/newsroom/techstars-2-0-supercharging-founder-success" },
+  "antler": { pct: 2.6, period: "Fall 2024", source: "https://mondaymorning.substack.com/p/fall-2024", note: "Admission to the residency; far fewer are funded" },
+  "500-global-accelerator": { pct: 2.0, period: "2018, Batch 24", source: "https://500.co/content/persistence-is-key-advice-from-a-former-500-founder", note: "Older data (2018)" },
+  "masschallenge": { pct: 9.64, period: "2026 cohort", source: "https://masschallenge.org/news/switzerland-uk-2026-cohort" },
+  "seedcamp": { pct: 1.18, period: "cumulative 2007-2013 (old)", source: "https://seedcamp.com/views/seedcamp-results-2013/", note: "Older data (2007\u20132013)" },
+  "google-for-startups-accelerator": { pct: 0.58, period: "Class 10, 2026", source: "https://blog.google/intl/en-africa/company-news/meet-the-15-startups-joining-the-google-for-startups-accelerator-africa-class-10", note: "Africa class" },
+  "founder-institute": { pct: 30.0, period: "current FAQ", source: "https://fi.co/faq", note: "Admission to the program" },
+  "neo-accelerator": { pct: 3.5, period: "2022 cohort", source: "https://neo.substack.com/p/neo-deploys-125-million-into-20-new" },
+  "alchemist-accelerator": { pct: 2.0, period: "Jan 2026 cohort", source: "https://ferruvia.com/en/selected-by-alchemist-accelerator/" },
+  "station-f-founders-program": { pct: 5.0, period: "May 2023 batch", source: "https://stationf.co/news/discover-the-latest-18-startups-selected-for-station-f-founders-program-2-0" },
+  "peak-xv-surge": { pct: 0.27, period: "Surge 09, Oct 2023", source: "https://www.moneycontrol.com/news/business/peak-xv-picks-13-startups-in-ninth-cohort-of-surge-11580931.html" },
+  "accel-atoms": { pct: 0.12, period: "2026 AI cohort", source: "https://www.moneycontrol.com/news/business/funding/accel-google-ai-futures-fund-pick-five-startups-for-2026-atoms-ai-cohort-13861943.html" },
+  "alliance": { pct: 1.4, period: "ALL12, 2024", source: "https://techcrunch.com/2024/05/02/alliance-dao-batch-12" },
+  "outlier-ventures-base-camp": { pct: 2.0, period: "2024-25", source: "https://outlierventures.io/article/outlier-ventures-ntdp-and-neom-conclude-the-first-deep-tech-web3-accelerator-program-in-riyadh" },
+  "berkeley-skydeck": { pct: 0.4, period: "Batch 22, 2026", source: "https://skydeck.berkeley.edu/newsletter-may-13-2026" },
+  "100xvc": { pct: 0.95, period: "Class 12, Jan 2025", source: "https://inc42.com/buzz/meet-the-18-startups-backed-by-100x-vc-in-its-12th-cohort/" },
+  "indiebio": { pct: 1.67, period: "5th cohort, fall 2022", source: "https://esd.ny.gov/sites/default/files/Life-Science-Initative-Annual-Report-2022.pdf" },
+  "start-up-chile": { pct: 4.55, period: "BIG 12, Jul 2026", source: "https://startupchile.org/en/blog/big-12-get-to-know-the-new-batch" },
+  "south-park-commons-founder-fellowship": { pct: 1.6, period: "inaugural 2021", source: "https://blog.southparkcommons.com/p/kicking-off-the-inaugural-spc-founder-fellowship" },
+  "neo-scholars": { pct: 3.2, period: "2023", source: "https://neo.substack.com/p/meet-the-2023-neo-scholars" },
+  "thiel-fellowship": { pct: 0.71, period: "2015", source: "https://qz.com/420535/dreams-of-entrepreneurial-success-are-luring-students-away-from-college", note: "Older data (2015)" },
+  "echoing-green-fellowship": { pct: 0.44, period: "2026", source: "https://echoinggreen.org/news/eighteen-trailblazing-social-entrepreneurs-named-as-echoing-green-fellows" },
+  "emergent-ventures": { pct: 10.0, period: "May 2020", source: "https://tonykulesa.com/p/tyler-cowen-is-the-best-curator-of", note: "Approximate, 2020" },
+  "tony-elumelu-foundation-programme": { pct: 1.21, period: "2026 cohort", source: "https://www.tonyelumelufoundation.org/press-releases/the-tony-elumelu-foundation-announces-2026-cohort-of-3200-african-entrepreneurs" },
+  "mit-solve": { pct: 1.07, period: "2025 Solver Class", source: "https://solve.mit.edu/articles/mit-solve-awards-over-15-million-in-funding-to-tech-based-innovators-addressing-global-challenges" },
+  "activate-fellowship": { pct: 5.88, period: "Cohort 2026", source: "https://activate.org/news/activate-welcomes-50-new-fellows-to-cohort-2026" },
+  "nsf-sbir-sttr-americas-seed-fund": { pct: 15.0, period: "historical range 10-20% (midpoint used)", source: "https://seedfund.nsf.gov/apply/review-decision", note: "Phase I, NSF says 10\u201320%" },
+  "nih-sbir-sttr": { pct: 7.81, period: "FY2025", source: "https://report.nih.gov/nihdatabook/report/115", note: "Phase I" },
+  "innovate-uk-funding-competitions": { pct: 2.8, period: "Sept 2024 round", source: "https://venturenomix.com/smart-grant-success-rate-drops-below-3/", note: "Innovate UK Smart grants" },
+  "birac-big-biotechnology-ignition-grant": { pct: 6.07, period: "BIG Call 22, Aug 2023", source: "https://www.birac.nic.in/webcontent/1707284301_BIRACNewsletter.pdf" },
+  "optimism-grants-retro-funding": { pct: 8.6, period: "Season 7, 2025", source: "https://gov.optimism.io/t/grants-council-wider-picture-season-6-7/9977", note: "Grants Council Season 7" },
+  "arbitrum-foundation-grants": { pct: 14.82, period: "Season 3, final report 7 Nov 2026", source: "https://thearch.consulting/en/web3-grant-acceptance-rate" },
+  "stellar-community-fund": { pct: 26.29, period: "SCF #44, Jul 2026", source: "https://thearch.consulting/en/web3-grant-acceptance-rate" },
+  "base-builder-grants": { pct: 1.55, period: "Season 1, Oct 2026", source: "https://thearch.consulting/en/web3-grant-acceptance-rate" },
+  "project-catalyst": { pct: 10.26, period: "Catalyst Pilot, Aug 2026", source: "https://thearch.consulting/en/web3-grant-acceptance-rate", note: "Catalyst pilot round" },
+  "hustle-fund": { pct: 1.0, period: "current", source: "https://www.hustlefund.vc/interview-prep" },
+  "precursor-ventures": { pct: 1.0, period: "~2023", source: "https://mercury.com/blog/charles-hudson" },
+};

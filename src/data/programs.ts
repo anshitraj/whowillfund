@@ -16,6 +16,7 @@ import { withPitchRoute } from "./venture-intake";
 import newGrants from "./new-grants.json";
 import newVentures from "./new-ventures.json";
 import newRound4 from "./new-round4.json";
+import newRound5 from "./new-round5.json";
 
 /**
  * Curated seed index. Every entry links to the program's official page.
@@ -1158,6 +1159,6 @@ export const CURATED_PROGRAMS: Program[] = [
  */
 export const SEED_PROGRAMS: Program[] = [
   ...CURATED_PROGRAMS,
-  ...([...newGrants, ...newVentures, ...newRound4] as Program[]).map(withPitchRoute),
+  ...([...newGrants, ...newVentures, ...newRound4, ...newRound5] as Program[]).map(withPitchRoute),
   ...(discovered as unknown as Program[]).map(withListedContacts).map(withPitchRoute),
 ].map(withPlaces);

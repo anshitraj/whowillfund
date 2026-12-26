@@ -1,4 +1,5 @@
 import { programPhase } from "./deadline";
+import { estimateChance, type Chance } from "./odds";
 import { programId } from "./program-identity";
 import {
   AUDIENCE_LABEL,
@@ -15,6 +16,8 @@ export interface Match {
   score: number;
   reasons: string[];
   warnings: string[];
+  /** Estimated chance of getting in, from the program's acceptance rate and this fit. */
+  chance: Chance;
 }
 
 /** Audiences that restrict who may apply (vs. "solo" which only widens it). */
@@ -149,7 +152,13 @@ export function matchPrograms(profile: StartupProfile, cards: ProgramCard[], now
     if (card.amountUsd) score += Math.min(8, Math.log10(card.amountUsd) - 2);
 
     if (phase.phase === "upcoming") warnings.unshift(phase.text);
-    out.push({ card, score: Math.round(score) - warnings.length * 20, reasons, warnings });
+    out.push({
+      card,
+      score: Math.round(score) - warnings.length * 20,
+      reasons,
+      warnings,
+      chance: estimateChance(card, score, warnings.length),
+    });
   }
   if (rank) out.sort((a, b) => rank.get(programId(a.card.slug))! - rank.get(programId(b.card.slug))!);
   else out.sort((a, b) => b.score - a.score || a.card.name.localeCompare(b.card.name));

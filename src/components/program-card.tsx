@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatPct } from "@/lib/odds";
 import { ContactUnlock } from "./contact-unlock";
 import { WhoCanApply } from "./places";
 import { DeadlineValue } from "./program-phase";
@@ -131,6 +132,12 @@ export function ProgramCard({ card, match, showContacts = true }: { card: Card; 
         </div>
         {match && (
           <div className="mb-4 text-[13px] leading-5 text-muted max-md:-mt-2 max-md:mb-2">
+            <p className="mb-2 flex flex-wrap items-baseline gap-x-2" title={match.chance.explain}>
+              <span className="eyebrow">Your chance</span>
+              <span className="font-mono text-sm font-medium text-fg">~{formatPct(match.chance.pct)}</span>
+              <span>{match.chance.label}</span>
+              {match.chance.basis === "typical" && <span className="text-subtle">(estimate)</span>}
+            </p>
             {match.warnings.map((w) => (
               <p key={w} className="mb-1 text-fellowship">
                 {w}
@@ -147,6 +154,17 @@ export function ProgramCard({ card, match, showContacts = true }: { card: Card; 
                 {match.reasons.map((r) => (
                   <li key={r}>{r}</li>
                 ))}
+                <li>
+                  {match.chance.explain}
+                  {match.chance.source && (
+                    <>
+                      {" "}
+                      <a href={match.chance.source} target="_blank" rel="noopener noreferrer" className="underline">
+                        source
+                      </a>
+                    </>
+                  )}
+                </li>
               </ul>
             </details>
           </div>

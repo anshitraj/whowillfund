@@ -1,0 +1,630 @@
+[
+  {
+    "slug": "sentient-open-source-agi-grants",
+    "name": "Open Source AGI Grant Program",
+    "org": "Sentient Foundation",
+    "type": "grant",
+    "summary": "Rolling grants for open-source AI builders, researchers and public-goods projects, with a separate investment track for open-AI companies built to scale.",
+    "amount": "Varies ($42M committed to the program)",
+    "equity": "None for the grant track; investment track on founder-friendly terms",
+    "sectors": [
+      "ai",
+      "open-source"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "audience": [
+      "open-source",
+      "researchers"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://sentient.foundation/grants",
+    "applyUrl": "https://form.typeform.com/to/IRj7WaKH",
+    "contacts": [],
+    "requirements": [
+      "Building AI in the open (open-source code or open weights)",
+      "Open-source maintainers, researchers, public-goods builders, or open-AI companies",
+      "Product should run on hardware people own and keep data private by default",
+      "One application covers both the grant and investment tracks"
+    ],
+    "perks": [
+      "Compute credits",
+      "Hands-on engineering support from the team behind ROMA and Open Deep Search",
+      "Distribution help",
+      "Global open-source AI builder community and events"
+    ],
+    "eligibilityNote": "No cohorts or deadlines; reviewed on a rolling basis by a technical panel.",
+    "notability": "Young program (launched 2026) from the Sentient Foundation, launch partners shown include Alibaba, Princeton and IISc; $42M committed. Surfaced on X Dec 2026.",
+    "source": "x",
+    "sourceUrl": "https://sentient.foundation/grants",
+    "lastVerified": "2026-12-26",
+    "addedAt": "2026-12-26"
+  },
+  {
+    "slug": "do-good-x-pre-accelerator-2027",
+    "name": "DO GOOD X Pre-Accelerator",
+    "org": "DO GOOD X",
+    "type": "accelerator",
+    "summary": "Free 12-week online pre-accelerator for 10 faith-rooted US founders with early traction; every founder is eligible for a $10,000 non-dilutive grant.",
+    "amount": "$10K",
+    "amountUsd": 10000,
+    "equity": "None",
+    "sectors": [
+      "social-impact"
+    ],
+    "stages": [
+      "pre-seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "places": [
+      "US"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-29",
+    "opensAt": null,
+    "website": "https://dogoodx.org/pre-accelerator",
+    "applyUrl": "https://fteleaders.secure-platform.com/dogoodx/solicitations/106008/home",
+    "contacts": [],
+    "requirements": [
+      "Building in the United States",
+      "Evidence that customers outside your network pay for or use the product",
+      "No more than $500K of equity investment raised",
+      "Revenue and impact come from the same activity",
+      "Primary founder attends every session, March to late May 2027"
+    ],
+    "perks": [
+      "Matched mentor for the full program",
+      "1:1 sessions on your numbers",
+      "Impact measurement framework",
+      "Pitch for Good with a $10K non-dilutive award"
+    ],
+    "eligibilityNote": "Christian-rooted program for faith-driven founders; no statement of faith required. Earned-revenue nonprofits may apply.",
+    "notability": "Running since at least 2019 (Jumpstart program); smaller program without widely known alumni, included as a clear, fully funded official program. Surfaced on X Dec 2026.",
+    "source": "x",
+    "sourceUrl": "https://dogoodx.org/pre-accelerator",
+    "lastVerified": "2026-12-26",
+    "addedAt": "2026-12-26"
+  },
+  {
+    "slug": "ipi-global-ai-accelerator-for-media-2027",
+    "name": "Global AI Accelerator for Media",
+    "org": "International Press Institute (IPI)",
+    "type": "accelerator",
+    "summary": "Eight-month funding and advisory programme for small and mid-sized independent news outlets in Global Majority countries adopting AI in their products and business.",
+    "amount": "Up to $14K",
+    "amountUsd": 14000,
+    "equity": "None",
+    "sectors": [
+      "ai"
+    ],
+    "stages": [
+      "seed"
+    ],
+    "regions": [
+      "africa",
+      "asia",
+      "latam",
+      "mena"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-10",
+    "opensAt": null,
+    "website": "https://ipi.media/innovation/global-ai-accelerator-for-media",
+    "applyUrl": "https://form.jotform.com/263293744332358",
+    "contacts": [],
+    "requirements": [
+      "Independent, consumer-facing news organisation with 3–50 staff",
+      "Based in Africa, Asia, Latin America, the Caribbean or the Middle East",
+      "Fully operational for at least three years with a verifiable online presence",
+      "Already experimenting with or investigating AI",
+      "At least one technical person on the project, or a plan to get one",
+      "Application in English via Jotform"
+    ],
+    "perks": [
+      "Expert-led training and workshops over 8 months",
+      "Biweekly personalised advisory coaching",
+      "Alumni AI working group and IPI event speaking slots",
+      "Possible supplementary funding for commercialisation"
+    ],
+    "eligibilityNote": "For news media organisations, not general startups; hardware costs are not eligible.",
+    "notability": "Run by the International Press Institute (founded 1950), funded by the Patrick J. McGovern Foundation; second edition. Surfaced on X via @gijnAfrica: https://x.com/gijnAfrica/status/2136000170609275257",
+    "source": "x",
+    "sourceUrl": "https://ipi.media/innovation/global-ai-accelerator-for-media",
+    "lastVerified": "2026-12-26",
+    "addedAt": "2026-12-26"
+  },
+  {
+    "slug": "builders-backers-from-service-to-startup",
+    "name": "From Service to Startup",
+    "org": "Builders + Backers with Bank of America",
+    "type": "accelerator",
+    "summary": "Free, virtual 8-week idea accelerator for US veterans, service members and military spouses to test a business idea with real customers.",
+    "amount": "Up to $5K (Pebble Fund awards)",
+    "amountUsd": 5000,
+    "equity": "None",
+    "sectors": [],
+    "stages": [
+      "idea"
+    ],
+    "regions": [
+      "us"
+    ],
+    "places": [
+      "US"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-29",
+    "opensAt": null,
+    "website": "https://buildersandbackers.com/veterans",
+    "applyUrl": "https://apply.buildersandbackers.com/veterans2027",
+    "contacts": [],
+    "requirements": [
+      "Veteran, active duty, transitioning, Guard/Reserve member, or military spouse",
+      "Based anywhere in the US",
+      "A business idea; no company, business plan or deck needed",
+      "Join one live 1-hour session a week for 8 weeks"
+    ],
+    "perks": [
+      "Builders Studio AI-powered work platform",
+      "Two Bank of America sessions on finance and capital",
+      "Office hours with Builders in Residence",
+      "Builder Showcase week of March 29, 2027"
+    ],
+    "eligibilityNote": "30 seats; aimed at people with an idea, not established businesses.",
+    "notability": "Run with Bank of America as partner. Surfaced on X Dec 2026.",
+    "source": "x",
+    "sourceUrl": "https://buildersandbackers.com/veterans",
+    "lastVerified": "2026-12-26",
+    "addedAt": "2026-12-26"
+  },
+  {
+    "slug": "rubik-hub-healthtech-accelerator-2027",
+    "name": "HealthTech Accelerator 2027",
+    "org": "Rubik Hub",
+    "type": "accelerator",
+    "summary": "Equity-free, no-fee 15-week programme for up to 15 early-stage European HealthTech startups preparing their next investment round, ending in an investor Demo Day.",
+    "amount": "No cash; equity-free support",
+    "equity": "None",
+    "sectors": [
+      "health"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "europe",
+      "uk"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-31",
+    "opensAt": null,
+    "website": "https://rubikhub.com/programs/healthtech-accelerator-2027/",
+    "applyUrl": "https://rubikhub.com/programs/healthtech-accelerator-2027/",
+    "contacts": [],
+    "requirements": [
+      "Early-stage HealthTech startup building in Europe",
+      "MVP, functional prototype or preclinical validation",
+      "Founding team of at least two",
+      "At least TRL 5 for digital medical devices, with a regulatory pathway identified",
+      "4–8 hours a week of commitment"
+    ],
+    "perks": [
+      "Tailored roadmap and 1:1 mentoring",
+      "Access to 20+ investors and Demo Day (27 May 2027)",
+      "In-person Founders Bootcamp in Italy",
+      "Six months of follow-on support for top startups"
+    ],
+    "eligibilityNote": "Rolling review, so places may fill before 31 Jan 2027; travel to in-person events is at the startup's cost.",
+    "notability": "Operating since 2017, 600+ startups supported; listed in FT/Sifted/Statista Europe's Leading Start-up Hubs 2026. Surfaced on X Dec 2026.",
+    "source": "x",
+    "sourceUrl": "https://rubikhub.com/programs/healthtech-accelerator-2027/",
+    "lastVerified": "2026-12-26",
+    "addedAt": "2026-12-26"
+  },
+  {
+    "slug": "dev3pack-bridge-accelerator",
+    "name": "The Bridge",
+    "org": "Dev3pack",
+    "type": "accelerator",
+    "summary": "Free, remote 8-week accelerator powered by Solana that takes underrepresented builders from hackathon project or early idea toward a product launch.",
+    "amount": "No cash; 0% equity",
+    "equity": "None",
+    "sectors": [
+      "web3",
+      "ai"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "audience": [
+      "underrepresented"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-04",
+    "opensAt": null,
+    "website": "https://bridge.dev3pack.xyz",
+    "applyUrl": "https://bridge.dev3pack.xyz/bridge/apply",
+    "contacts": [],
+    "requirements": [
+      "Open to underrepresented talent",
+      "Hackathon project or early-stage idea",
+      "Commit to a 4-week Founder School and 4-week Product Sprint",
+      "Dev3pack Global Hackathon winners are fast-tracked"
+    ],
+    "perks": [
+      "1:1 mentorship",
+      "Cloud credits, RPC nodes and partner discounts (Alchemy, QuickNode and others)",
+      "Weekly expert workshops",
+      "Ecosystem intros and IRL gatherings"
+    ],
+    "notability": "Young program; powered by the Solana ecosystem (top blockchain) with partners incl. Solana Mobile and Alchemy. Surfaced on X Dec 2026.",
+    "source": "x",
+    "sourceUrl": "https://bridge.dev3pack.xyz",
+    "lastVerified": "2026-12-26",
+    "addedAt": "2026-12-26"
+  },
+  {
+    "slug": "getaccelerated-2027-cohort-5",
+    "name": "GETAccelerated 2027 (Cohort 5)",
+    "org": "Grooming Endowment Trust",
+    "type": "accelerator",
+    "summary": "Five-month accelerator for five Nigerian deeptech startups with ₦55M in non-dilutive funding, a Lagos bootcamp, lab access and mentoring.",
+    "amount": "₦55M non-dilutive pool (₦1M bootcamp grants; ₦30M and ₦20M showcase awards)",
+    "equity": "None",
+    "sectors": [
+      "deeptech",
+      "ai",
+      "robotics",
+      "climate",
+      "biotech",
+      "hardware"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "africa"
+    ],
+    "places": [
+      "NG"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-17",
+    "opensAt": null,
+    "website": "https://getgrantprogram.groomingendowment.org/acceleratedEvents",
+    "applyUrl": "https://getgrantprogram.groomingendowment.org/acceleratedEvents",
+    "contacts": [],
+    "requirements": [
+      "Nigerian startup building deeptech (science, engineering or proprietary tech)",
+      "Proof of concept, prototype or lab validation",
+      "Rights to the core technology",
+      "Pure AI software applications do not qualify"
+    ],
+    "perks": [
+      "Five-day bootcamp in Lagos",
+      "Specialist labs and prototyping support",
+      "University hackathons on your technical challenges",
+      "Industry partner and follow-on funding intros"
+    ],
+    "eligibilityNote": "Only five startups are selected; university spinouts encouraged.",
+    "notability": "Fifth cohort of the Grooming Endowment Trust's flagship programme. Surfaced on X Dec 2026 via All Things Ventures.",
+    "source": "x",
+    "sourceUrl": "https://getgrantprogram.groomingendowment.org/acceleratedEvents",
+    "lastVerified": "2026-12-26",
+    "addedAt": "2026-12-26"
+  },
+  {
+    "slug": "gateway-x-founder-fellowship",
+    "name": "Gateway X Founder Fellowship",
+    "org": "Gateway X",
+    "type": "accelerator",
+    "summary": "12-week in-person fellowship in St. Louis that funds AI-native services and LLM-distribution businesses with one round aimed at reaching profitability.",
+    "amount": "Up to $1M (two $500K tranches at $5M post)",
+    "amountUsd": 1000000,
+    "equity": "About 20% (SAFE then Series Profit Preferred)",
+    "sectors": [
+      "ai"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "us"
+    ],
+    "places": [
+      "US"
+    ],
+    "cadence": "batch",
+    "status": "upcoming",
+    "deadline": null,
+    "opensAt": "2027-01-04",
+    "website": "https://www.gateway.xyz/build",
+    "applyUrl": "https://forms.gateway.xyz/founder-application-gateway-x",
+    "contacts": [],
+    "requirements": [
+      "Full-time founders able to attend 12 weeks in person in St. Louis",
+      "Focus on AI-native services or LLM distribution plays",
+      "Unique insight and unfair advantage, with the aim of reaching profitability",
+      "Second tranche unlocks at $500K trailing 3-month revenue and $25K EBITDA"
+    ],
+    "perks": [
+      "Weekly hands-on GTM, product and talent support",
+      "Direct access to Jesse Pujji and the Gateway X network",
+      "Free no-equity Residency for pre-idea founders"
+    ],
+    "eligibilityNote": "Very selective: 1–3 teams per fellowship; studio-track deals run larger (about $2M for about 40%).",
+    "notability": "Founded by Jesse Pujji (Ampush founder); closed a $50M inaugural fund in Dec 2026. Surfaced on X: https://x.com/jspujji/status/2135385243745997196",
+    "source": "x",
+    "sourceUrl": "https://www.gateway.xyz/build",
+    "lastVerified": "2026-12-26",
+    "addedAt": "2026-12-26"
+  },
+  {
+    "slug": "superteam-usa-gulfstream-residency",
+    "name": "Gulfstream Residency",
+    "org": "Superteam USA",
+    "type": "accelerator",
+    "summary": "Three-month Miami residency (Feb–May 2027) where each founder is paired with a mentor company, with rent and a desk at Superteam HQ covered and no equity taken.",
+    "amount": "No cash; rent and desk covered",
+    "equity": "None",
+    "sectors": [
+      "web3"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "batch",
+    "status": "open",
+    "deadline": "2027-01-14",
+    "opensAt": null,
+    "website": "https://gulfstreamresidency.com",
+    "applyUrl": "https://gulfstreamresidency.com",
+    "contacts": [],
+    "requirements": [
+      "Live in Miami from Feb 8 to May 8, 2027",
+      "Work from Superteam HQ in Wynwood",
+      "Early-stage founder building a company"
+    ],
+    "perks": [
+      "Three months of rent at Flow Wynwood",
+      "Weekly time with a mentor company (e.g. CoinGecko, MoonPay, QuickNode)",
+      "Legal support from Givner Law",
+      "Direct line to the Solana Foundation and a Demo Day on May 3"
+    ],
+    "eligibilityNote": "First cohort; in-person in Miami.",
+    "notability": "Young program (Cohort 01) run by Superteam USA in the Solana ecosystem, with the Solana Foundation as a partner. Surfaced on X Dec 2026.",
+    "source": "x",
+    "sourceUrl": "https://gulfstreamresidency.com",
+    "lastVerified": "2026-12-26",
+    "addedAt": "2026-12-26"
+  },
+  {
+    "slug": "nosana-grants",
+    "name": "Nosana Grants Program",
+    "org": "Nosana",
+    "type": "grant",
+    "summary": "Year-round, milestone-based grants for teams building AI apps, infrastructure or tooling that run on Nosana's decentralized GPU network.",
+    "amount": "$5K–$50K",
+    "amountUsd": 50000,
+    "equity": "None",
+    "sectors": [
+      "ai",
+      "web3",
+      "devtools"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "global"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://nosana.com/grants",
+    "applyUrl": "https://forms.gle/1CzV4UdkiFov1Bhp8",
+    "contacts": [],
+    "requirements": [
+      "Project must use or plan to use Nosana's GPU network",
+      "Project overview, roadmap and team details",
+      "Pitch deck, demo and roadmap",
+      "Milestones verified before each tranche"
+    ],
+    "perks": [
+      "Paid in USDC, NOS and Nosana GPU credits",
+      "Marketing visibility across Nosana channels",
+      "Community access"
+    ],
+    "eligibilityNote": "Decision in about two weeks; light mentorship only, no engineering support.",
+    "notability": "Official ecosystem grants from Nosana (Solana-based decentralized GPU network); mid-size ecosystem, not a top-tier foundation. Surfaced on X Dec 2026.",
+    "source": "x",
+    "sourceUrl": "https://nosana.com/grants",
+    "lastVerified": "2026-12-26",
+    "addedAt": "2026-12-26"
+  },
+  {
+    "slug": "uk-sovereign-ai-fund",
+    "name": "Sovereign AI",
+    "org": "UK Government (Sovereign AI Unit)",
+    "type": "venture",
+    "summary": "UK state-backed venture fund investing £1M–£10M in British AI startups alongside co-investors, plus funded supercomputer access, visas and government-as-customer routes.",
+    "amount": "£1M–£10M",
+    "amountUsd": 13500000,
+    "equity": "Equity on market terms",
+    "sectors": [
+      "ai",
+      "deeptech",
+      "health",
+      "biotech",
+      "robotics",
+      "security"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed",
+      "series-a",
+      "growth"
+    ],
+    "regions": [
+      "uk"
+    ],
+    "places": [
+      "GB"
+    ],
+    "cadence": "always",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://www.sovereignai.gov.uk",
+    "applyUrl": "https://www.sovereignai.gov.uk/about#contact",
+    "contacts": [],
+    "requirements": [
+      "AI startup building and scaling in the UK",
+      "Priority sectors: compute, foundation models, health and life sciences, scientific discovery, trust and safety, physical AI",
+      "Invests alongside leading co-investors"
+    ],
+    "perks": [
+      "Up to 1 million GPU hours on UK AI supercomputers",
+      "Fast-track visa decisions and 10 cost-free visas",
+      "Access to national datasets and research base",
+      "Early government procurement opportunities"
+    ],
+    "eligibilityNote": "UK-based AI companies only; approach via the contact form.",
+    "notability": "UK government fund (£600M+), .gov.uk official site. Surfaced on X Dec 2026.",
+    "source": "x",
+    "sourceUrl": "https://www.sovereignai.gov.uk",
+    "lastVerified": "2026-12-26",
+    "addedAt": "2026-12-26"
+  },
+  {
+    "slug": "rubix-studio-qatar",
+    "name": "Rubix Studio Program",
+    "org": "Rubix Studio (Rubix Holding)",
+    "type": "venture",
+    "summary": "Qatar corporate venture studio that co-builds early-stage, mainly AI-driven B2B SaaS startups with Rubix Holding's companies, with up to $750K investment for approved startups.",
+    "amount": "Up to $750K",
+    "amountUsd": 750000,
+    "equity": "Equity",
+    "sectors": [
+      "ai",
+      "b2b-saas"
+    ],
+    "stages": [
+      "idea",
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "mena"
+    ],
+    "places": [
+      "QA"
+    ],
+    "cadence": "rolling",
+    "status": "open",
+    "deadline": null,
+    "opensAt": null,
+    "website": "https://rubixstudio.com.qa",
+    "applyUrl": "https://rubixstudio.com.qa",
+    "contacts": [],
+    "requirements": [
+      "Early stage, from idea to early revenue",
+      "Priority on AI-driven and B2B SaaS solutions",
+      "Willing to test and sell in the Qatari market",
+      "Pitch deck PDF with the application"
+    ],
+    "perks": [
+      "Direct access to Rubix Holding's corporate customers",
+      "Hands-on co-building",
+      "Investment readiness with local VCs",
+      "Hackathon and Bootcamp entry tracks (early 2027)"
+    ],
+    "eligibilityNote": "Investment is potential and only for approved Studio Program startups.",
+    "notability": "Young studio (launched 2026) developed with strategic partners Qatar Development Bank and Rasmal Ventures. Surfaced on X Dec 2026.",
+    "source": "x",
+    "sourceUrl": "https://rubixstudio.com.qa",
+    "lastVerified": "2026-12-26",
+    "addedAt": "2026-12-26"
+  },
+  {
+    "slug": "ufi-voctech-activate-2027",
+    "name": "VocTech Activate 2027",
+    "org": "Ufi VocTech Trust",
+    "type": "grant",
+    "summary": "UK grants of £30K–£60K for organisations developing technology in new ways to improve adult vocational learning and workforce skills.",
+    "amount": "£30K–£60K",
+    "amountUsd": 81000,
+    "equity": "None",
+    "sectors": [
+      "edtech"
+    ],
+    "stages": [
+      "pre-seed",
+      "seed"
+    ],
+    "regions": [
+      "uk"
+    ],
+    "places": [
+      "GB"
+    ],
+    "cadence": "rounds",
+    "status": "upcoming",
+    "deadline": "2027-01-25",
+    "opensAt": "2027-01-05",
+    "website": "https://ufi.co.uk/grant-funding/voctech-activate/",
+    "applyUrl": "https://ufict.my.site.com/myufi",
+    "contacts": [],
+    "requirements": [
+      "UK organisation (company, charity, CIC, learning provider, employer)",
+      "Proven concept or emerging solution for adult (16+) vocational learning",
+      "Evidenced workforce skills need and pathway to employment",
+      "Direct access to intended learners and committed employer partners",
+      "Technical capability in-house or via a partner"
+    ],
+    "perks": [
+      "Expert support from Ufi",
+      "Pre-application workshops",
+      "Possible VocTech Ignite route if unsuccessful at Stage 2"
+    ],
+    "eligibilityNote": "Two-stage process; Stage 1 closes 25 Jan 2027 at 5pm GMT. Large public bodies and HE-led projects excluded.",
+    "notability": "Ufi VocTech Trust, an established UK charity and the UK's grant funder for vocational technology. Surfaced on X Dec 2026.",
+    "source": "x",
+    "sourceUrl": "https://ufi.co.uk/grant-funding/voctech-activate/",
+    "lastVerified": "2026-12-26",
+    "addedAt": "2026-12-26"
+  }
+]
