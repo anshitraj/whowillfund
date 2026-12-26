@@ -178,3 +178,23 @@ test("a program that needs a move abroad is never a top pick", () => {
   assert.deepEqual(all.find((m) => m.card.slug === "abroad")?.warnings, ["Requires moving or setting up locally"]);
   assert.deepEqual(topPicks(all).map((m) => m.card.slug), ["y-combinator"]);
 });
+
+test("chance starts from the published rate and stays in a narrow band around it", async () => {
+  const { estimateChance } = await import("../src/lib/odds");
+  const loose = estimateChance(yc, 50);
+  const tight = estimateChance(yc, 120);
+  assert.equal(loose.basis, "published");
+  assert.ok(loose.pct < tight.pct);
+  assert.ok(tight.pct <= loose.basePct * 3);
+  assert.equal(tight.label, "Long shot");
+  assert.ok(estimateChance(yc, 120, 1).pct < tight.pct);
+  const unknown = estimateChance({ ...yc, slug: "no-such-program", type: "grant", sectors: ["web3"] }, 90);
+  assert.equal(unknown.basis, "typical");
+  assert.match(unknown.explain, /publishes no rate/);
+});
+
+test("every match carries a chance", () => {
+  for (const m of matchPrograms(tally, SEED_PROGRAMS, today)) {
+    assert.ok(m.chance.pct > 0 && m.chance.pct <= 60, m.card.slug);
+  }
+});
